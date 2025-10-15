@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "y4IWnIKt+rQ=",
+  "dgSpecHash": "sdhaNM7XQ7g=",
   "success": true,
-  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/IoC/IoC.csproj",
+  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/IoC/IoC.csproj",
   "expectedPackageFiles": [
     "/Users/ezzelden/.nuget/packages/anglesharp/1.0.7/anglesharp.1.0.7.nupkg.sha512",
     "/Users/ezzelden/.nuget/packages/anglesharp.css/1.0.0-alpha-99/anglesharp.css.1.0.0-alpha-99.nupkg.sha512",
@@ -261,9 +261,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'Imageflow.Server' 0.8.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-7vpr-3ppw-qrpj",
-      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/IoC/IoC.csproj",
+      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/IoC/IoC.csproj",
       "warningLevel": 1,
-      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/IoC/IoC.csproj",
+      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/IoC/IoC.csproj",
       "libraryId": "Imageflow.Server",
       "targetGraphs": [
         "net7.0"

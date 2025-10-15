@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "zqwCiKb7cPQ=",
+  "dgSpecHash": "mvWK0CHP3hE=",
   "success": true,
-  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Admin/Admin.csproj",
+  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Admin/Admin.csproj",
   "expectedPackageFiles": [
     "/Users/ezzelden/.nuget/packages/anglesharp/1.0.7/anglesharp.1.0.7.nupkg.sha512",
     "/Users/ezzelden/.nuget/packages/anglesharp.css/1.0.0-alpha-99/anglesharp.css.1.0.0-alpha-99.nupkg.sha512",
@@ -272,9 +272,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'SixLabors.ImageSharp' 3.1.6 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8",
-      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Admin/Admin.csproj",
+      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Admin/Admin.csproj",
       "warningLevel": 1,
-      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Admin/Admin.csproj",
+      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Admin/Admin.csproj",
       "libraryId": "SixLabors.ImageSharp",
       "targetGraphs": [
         "net7.0"
@@ -284,9 +284,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "Package 'SixLabors.ImageSharp' 3.1.6 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc",
-      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Admin/Admin.csproj",
+      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Admin/Admin.csproj",
       "warningLevel": 1,
-      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Admin/Admin.csproj",
+      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Admin/Admin.csproj",
       "libraryId": "SixLabors.ImageSharp",
       "targetGraphs": [
         "net7.0"

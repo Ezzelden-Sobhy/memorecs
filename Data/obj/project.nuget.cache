@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "i+wxdj2cA/E=",
+  "dgSpecHash": "+4qH2u4xl6Q=",
   "success": true,
-  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Data/Data.csproj",
+  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Data/Data.csproj",
   "expectedPackageFiles": [
     "/Users/ezzelden/.nuget/packages/anglesharp/0.17.1/anglesharp.0.17.1.nupkg.sha512",
     "/Users/ezzelden/.nuget/packages/anglesharp.css/0.17.0/anglesharp.css.0.17.0.nupkg.sha512",
@@ -229,9 +229,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "Package 'System.IdentityModel.Tokens.Jwt' 7.0.3 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-59j7-ghrg-fj52",
-      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Data/Data.csproj",
+      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Data/Data.csproj",
       "warningLevel": 1,
-      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Data/Data.csproj",
+      "filePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Data/Data.csproj",
       "libraryId": "System.IdentityModel.Tokens.Jwt",
       "targetGraphs": [
         "net7.0"

@@ -11532,11 +11532,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Presentation/Presentation.csproj",
+      "projectUniqueName": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Presentation/Presentation.csproj",
       "projectName": "Presentation",
-      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Presentation/Presentation.csproj",
+      "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Presentation/Presentation.csproj",
       "packagesPath": "/Users/ezzelden/.nuget/packages/",
-      "outputPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Presentation/obj/",
+      "outputPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Presentation/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/ezzelden/.nuget/NuGet/NuGet.Config"
@@ -11551,17 +11551,17 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Application/Application.csproj": {
-              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Application/Application.csproj"
+            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Application/Application.csproj": {
+              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Application/Application.csproj"
             },
-            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Data/Data.csproj": {
-              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Data/Data.csproj"
+            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Data/Data.csproj": {
+              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Data/Data.csproj"
             },
-            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Domain/Domain.csproj": {
-              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Domain/Domain.csproj"
+            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Domain/Domain.csproj": {
+              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Domain/Domain.csproj"
             },
-            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/IoC/IoC.csproj": {
-              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/IoC/IoC.csproj"
+            "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/IoC/IoC.csproj": {
+              "projectPath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/IoC/IoC.csproj"
             }
           }
         }

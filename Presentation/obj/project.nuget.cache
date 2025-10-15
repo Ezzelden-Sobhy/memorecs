@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "TBymwKoEzzc=",
+  "dgSpecHash": "xGuYJg2oZOw=",
   "success": true,
-  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs/Presentation/Presentation.csproj",
+  "projectFilePath": "/Users/ezzelden/Work/ezz/WORK/DEVE/DEVE_git/memorecs_gifts/Presentation/Presentation.csproj",
   "expectedPackageFiles": [
     "/Users/ezzelden/.nuget/packages/anglesharp/1.0.7/anglesharp.1.0.7.nupkg.sha512",
     "/Users/ezzelden/.nuget/packages/anglesharp.css/1.0.0-alpha-99/anglesharp.css.1.0.0-alpha-99.nupkg.sha512",
