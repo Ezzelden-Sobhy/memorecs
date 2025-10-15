@@ -1,0 +1,15 @@
+
+.record__tabs{
+    position: sticky; top:0; z-index:1050;
+    display:flex; flex-wrap:nowrap;
+    gap:30px;
+    overflow-x:auto; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
+    background:#fff;
+}
+
+.record__tabs .record__item{ flex:0 0 auto; }
+.record__tabs{ scroll-snap-type:x proximity; }
+.record__tabs .record__item{ scroll-snap-align:center; }
+

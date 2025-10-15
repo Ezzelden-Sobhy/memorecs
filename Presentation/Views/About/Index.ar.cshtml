@@ -1,0 +1,43 @@
+﻿@using Application.ViewModels.AboutUs
+@{
+    ViewData["Title"] = "من نحن";
+    ViewData["HomeBanner"] = "false";
+    var aboutUsList = (List<AboutUsWebVM>?)ViewData["AboutUsList"] ;
+
+}
+
+<div>
+    @if (aboutUsList != null)
+    {
+        @foreach (var aboutus in aboutUsList)
+        {
+            <div class="about__section--page py-100">
+                <div class="container position-relative wow animate__animated animate__slideInUp">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 position-relative z-2">
+                            <div class="heading d-flex gap-5">
+                                <img src="~/images/sound.png" alt="sound" width="40" class="object-fit-contain" />
+                                <h2 class="text-secondary">@aboutus.Name</h2>
+                            </div>
+                            <div class="description mt-30">
+                                @Html.Raw(aboutus.Content)
+
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="position-relative text-center">
+                                @if (aboutus.Picture != null)
+                                {
+                                    <img src="@Config.ImageflowS3Key@aboutus.Picture?w=560&h=560&mode=pad" alt="@aboutus.Name" class="mx-auto img-fluid position-relative z-2" />
+                                }
+                                <img src="~/images/about-shape.png?w=626&h=576" alt="shape" class="position-absolute top-50 end-50 translate-middle about__shape" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    }
+ 
+</div>

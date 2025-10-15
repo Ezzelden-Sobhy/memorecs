@@ -1,0 +1,130 @@
+﻿@using Application.ViewModels.Record
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Voice";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+    var record = (RecordVM?)ViewData["Record"];
+    var error = (string?)TempData["Message"];
+}
+
+@if (error != null)
+{
+    <div class="voice__page min-vh-100 d-flex flex-column gap-30 pt-50">
+        <div class="container text-center">
+            <div class="mt-100 alert alert-danger ">
+                @Html.Raw(error)
+            </div>
+        </div>
+    </div>
+}
+
+@if (record != null && error == null)
+{   
+    <input type="hidden" value="@Html.Language()" id="Lang"/>
+    <input type="hidden" value="@Html.GetId("token")" id="Id"/>
+    
+    if (record.Used)
+    {
+        <partial name="_Record_Voice_Recording_Used" model="record"/>
+        @section Scripts {
+            <script asp-append-version="true" type="module" data-type="module"
+                    src="@ViewBag.ScriptRecordJs"></script>
+        }
+    }
+    else
+    {
+        <input type="hidden" value="@(record?.RecordDuration??1)" id="Record_Limit" />
+        <div class="voice__page min-vh-100 d-flex flex-column gap-30 pt-50">
+
+            <a asp-action="Index" asp-controller="Home" asp-route-language="en" class="d-inline-block mx-auto wow animate__animated animate__slideInUp">
+                <img src="@Config.LogoPath" alt="@Config.ProjectName" width="186" />
+            </a>
+
+            <partial name="_Record_nav__pills"/>
+            <partial name="_Record_nav__pills_content"/>
+            
+        </div>
+
+        <!-- Modal -->
+        <partial name="_Record_Voice_Link_ConfirmModel"/>
+
+        @section Scripts {
+             <script asp-append-version="true" type="module" data-type="module" src="@ViewBag.ScriptVoiceRecordJs"> </script>
+
+             <script>
+
+
+                 function validateAndSave($this) {
+                     var form = document.getElementById("voice_link_form");
+                     if ($(form).valid()) {
+
+                         saveLink($this);
+                     }
+                 }
+
+
+                 function saveLink($this) {
+                     $($this).attr("disabled", true);
+                     $($this).find("span").removeClass("d-none");
+                     var linkURL = $("#LinkURL").val();
+                     var token = $("#Id").val();
+                     var url = "/ar/Voice/SaveLink";
+                     $.ajax({
+                         url: url,
+                         type: "POST",
+                         data: {linkURL, token,__RequestVerificationToken :document.querySelector( '[name="__RequestVerificationToken"]' ).value },
+                         success: function (data) {
+                             if (data.status === "success") {
+                                 $('#confirmLink').modal('hide');
+                                 $('#confirmLink').on('hidden.bs.modal', function () {
+                                     $('#voice_link_form').fadeOut();
+
+                                     setTimeout(() => {
+                                         $("#linkSaved").fadeIn()
+                                     }, 100)
+                                 });
+                             } else {
+                                 alert("Save link failed, Please try again!");
+                             }
+                         },
+                         error: function (data) {
+                         }
+                     });
+                 }
+
+                 function showModel() {
+                     var form = document.getElementById("voice_link_form");
+                     if ($(form).valid()) {
+                         $('#confirmLink').modal('show');
+                         $('#selected_link_record small').html($("#LinkURL").val());
+                     }
+                 }
+        $(document).ready(function () {
+            $(".nav-link").on("shown.bs.tab", function () {
+                if ($(".nav-link.active").length) {
+                    $(".nav__pills--record").fadeOut();
+                }
+            });
+
+            $(".btn__cancel--tabs").on("click", function (e) {
+                e.preventDefault();
+
+                $(".nav__pills--record").fadeIn();
+
+                const $tabPane = $(this).closest(".tab-pane");
+                $tabPane.removeClass("show active");
+
+                const tabPaneId = $tabPane.attr("id");
+                $(`.nav-link[data-bs-target="#${tabPaneId}"]`)
+                    .removeClass("active")
+                    .attr("aria-selected", "false");
+            });
+        });
+
+    
+             </script>
+
+        }
+    }
+}

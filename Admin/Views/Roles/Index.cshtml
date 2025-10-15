@@ -1,0 +1,51 @@
+﻿ @model IEnumerable<RoleVM>
+@{
+
+    ViewData["Title"] = "Roles";
+}
+
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+
+        <div class="card-body">
+
+
+
+            <table class="table table-striped table-bordered datatable" style="width:100%">
+                <thead>
+                    <tr>
+                        <th width="1%">Action</th>
+                        <th> @Html.DisplayNameFor(model => model.Name)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="btn-group float-right">
+                                    <div class="dropdown">
+                                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Action
+                                        </button>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                            <li class="dropdown-item" asp-controller="Manage" asp-action="Edit" asp-route-id="@item.Id">Edit </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

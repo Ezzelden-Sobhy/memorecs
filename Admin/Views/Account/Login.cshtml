@@ -1,0 +1,74 @@
+﻿
+@model Application.ViewModels.AccountViewModels.LoginViewModel
+@{
+
+    ViewData["Title"] = _localizer["Login"];
+    Layout = "_MiniLayout";
+}
+<style>
+    .container-login .wrap-login .login-logo img{
+    width:200px !important;
+    }
+</style>
+
+<!-- Main Wrapper -->
+<div class="container-login postion-relative p-4 d-flex align-items-center justify-content-center flex-wrap h-100"
+     style="background: url('/images/shared/pattern-bg.jpg') no-repeat center center/cover">
+    <div class="wrap-login">
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+
+            <span class="login-logo">
+                <img src="@Config.LogoPath" alt="@Config.ProjectName" />
+            </span>
+
+            <div class="col mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            </div>
+            
+            <div class="input">
+                <input type="email" placeholder="@_localizer["Username"]" asp-for="Email">
+                <span class="focus" data-placeholder=""></span>
+            </div>
+            <small class="text-danger"> <span asp-validation-for="Email"></span> </small>
+            <div class="input">
+                <input type="password" asp-for="Password" placeholder="@_localizer["Password"]">
+                <span class="focus" data-placeholder=""></span>
+            </div>
+            <small class="text-danger"> <span asp-validation-for="Password"></span> </small>
+
+            <div class="form-group col-12">
+                @(Html.Recaptcha<RecaptchaV3HiddenInput>(RecaptchaSettings?.Value))
+            </div>
+
+            <div class="form-group text-center mt-5">
+                <button type="submit" class="btn btn-primary px-4 py-2">@_localizer["Login"]</button>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts
+{
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdIohUqAAAAAJCb5BUOgHPl42RPafubFXw_G4SP"></script>
+    <script>
+        function reloadloadRecaptcha() {
+            if (typeof grecaptcha !== "undefined") {
+                grecaptcha.ready(function () {
+                    grecaptcha
+                        .execute("6LdIohUqAAAAAJCb5BUOgHPl42RPafubFXw_G4SP", {
+                            action: "homepage",
+                        })
+                        .then(function (token) {
+                            if ($("#g-recaptcha-response").length > 0) {
+                                document.getElementById("g-recaptcha-response").value = token;
+                            }
+                        });
+                });
+            }
+        }
+
+        $(function () {
+            reloadloadRecaptcha()
+        });
+    </script>
+
+}

@@ -1,0 +1,271 @@
+﻿@{
+    bool isAdmin = User.IsInRole(nameof(Roles.Admin));
+    bool isManageWarehouses = User.IsInRole(nameof(Roles.ManageWarehouses));
+    bool isManageInvoices = User.IsInRole(nameof(Roles.ManageInvoices));
+    bool isWebEditor = User.IsInRole(nameof(Roles.WebEditor));
+    bool isSales = User.IsInRole(nameof(Roles.Sales));
+    bool isStakeholder = User.IsInRole(nameof(Roles.Stakeholder));
+}
+
+<a href="javascript:void(0)" class="logo">
+    <img src="@Config.LogoPath" alt="@Config.ProjectName" class="logo-lg">
+    <img src="@Config.LogoPathSM" alt="@Config.ProjectName" class="logo-sm">
+</a>
+<div class="sidebar">
+    <div class="sidebar-scroll">
+
+        <ul class="sidebar-menu">
+            @if (isAdmin || isManageWarehouses || isManageInvoices || isWebEditor || isSales || isStakeholder)
+            {
+                <li class="@Html.IsSelected("Home,Manage", "Index,Create,Edit,Dashboard,ChangePassword")">
+                    <a asp-controller="Home" asp-action="Index">
+                        <i class="fa fa-earth"></i> <span>@_localizer["Overview"]</span>
+                    </a>
+                </li>
+                if (isAdmin)
+                {
+
+                    <li class="@Html.IsSelected("Configurations,Countries,Cities", "Index,Create,Edit")">
+                        <a href="javascript:void(0)" class="has-arrow">
+                            <i class="fa  fa-gears" aria-hidden="true"></i><span>@_localizer["Settings"]</span>
+                        </a>
+                        <ul>
+                            <li class="@Html.IsSelectedWithTag("Configurations", "Index,Create,Edit")"> <a asp-controller="Configurations" asp-action="Index"> <span>@_localizer["Configurations"]</span></a> </li>
+
+                            <li class="@Html.IsSelectedWithTag("Countries,Cities", "Index,Create,Edit")">
+                                <a asp-controller="Countries" asp-action="Index">
+                                    <span>@_localizer["Countries"]</span>
+                                </a>
+                            </li>
+
+                            <li class="@Html.IsSelectedWithTag("Languages", "Index,Create,Edit")">
+                                <a asp-controller="Languages" asp-action="Index">
+                                    <span>@_localizer["Languages"]</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                }
+                if (isAdmin || isWebEditor)
+                {
+                    <li class="@Html.IsSelected("Web,Countries,Cities", "Index,Create,Edit")">
+                        <a href="javascript:void(0)" class="has-arrow">
+                            <i class="fa  fa-gears" aria-hidden="true"></i><span>@_localizer["Web"]</span>
+                        </a>
+                        <ul>
+                            <li class="@Html.IsSelected("Banners", "Index,Create,Edit")">
+                                <a asp-controller="Banners" asp-action="Index">
+                                    <span>@_localizer["Banner"]</span>
+                                </a>
+                            </li>
+                            <li class="@(Html.GetId("blockType") == BlockType.BriefSteps.ToString() ?"active":"" )">
+                                <a asp-controller="Blocks" asp-action="Index" asp-route-blockType="@BlockType.BriefSteps">
+                                    <span>@_localizer[BlockType.BriefSteps.DisplayName()]</span>
+                                </a>
+                            </li>
+
+                            <li class="@Html.IsSelected("Steps", "Index,Create,Edit")">
+                                <a asp-controller="Steps" asp-action="Index">
+                                    <span>@_localizer["Steps To Use"]</span>
+                                </a>
+                            </li>
+                            <li class="@Html.IsSelected("AboutUs", "Index,Create,Edit")">
+                                <a asp-controller="AboutUs" asp-action="Index">
+                                    <span>@_localizer["List Of About Us "]</span>
+                                </a>
+                            </li>
+
+                            <li class="@Html.IsSelected("Feedback", "Index,Create,Edit")">
+                                <a asp-controller="Feedback" asp-action="Index">
+                                    <span>@_localizer["Feedback"]</span>
+                                </a>
+                            </li>
+
+                            <li class="@(Html.GetId("blockType") == BlockType.AboutUs.ToString() ?"active":"" )">
+                                <a asp-controller="Blocks" asp-action="Index" asp-route-blockType="@BlockType.AboutUs">
+                                    <span>@_localizer[BlockType.AboutUs.DisplayName()]</span>
+                                </a>
+                            </li>
+
+                            <li class="@(Html.GetId("blockType") == BlockType.Privacy.ToString() ?"active":"" )">
+                                <a asp-controller="Blocks" asp-action="Index" asp-route-blockType="@BlockType.Privacy">
+                                    <span>@_localizer[BlockType.Privacy.DisplayName()]</span>
+                                </a>
+                            </li>
+                            <li class="@(Html.GetId("blockType") == BlockType.Terms.ToString() ?"active":"" )">
+                                <a asp-controller="Blocks" asp-action="Index" asp-route-blockType="@BlockType.Terms">
+                                    <span>@_localizer[BlockType.Terms.DisplayName()]</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                }
+
+                if (isAdmin)
+                {
+                    <li class="@Html.IsSelected("Leads", "Index,Create,Edit")">
+                        <a asp-controller="Leads" asp-action="Index">
+                            <i class="fa-solid fa-users-gear"></i> <span>@_localizer["Leads"]</span>
+                        </a>
+                    </li>
+
+
+                    <li class="@Html.IsSelected("Partners,Groups", "Index,Create,Edit")">
+                        <a asp-controller="Partners" asp-action="Index">
+                            <i class="fa fa-users"></i> <span>@_localizer["Partners"]</span>
+                        </a>
+                    </li>
+
+                    <li class="@Html.IsSelected("Configurations,Countries,Cities", "Index,Create,Edit")">
+                        <a href="javascript:void(0)" class="has-arrow">
+                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>@_localizer["Material"]</span>
+                        </a>
+                        <ul>
+                            <li class="@Html.IsSelectedWithTag("MaterialCategories", "Index,Create,Edit")">
+                                <a asp-controller="MaterialCategories" asp-action="Index">
+                                    <span>@_localizer["Material Categories"]</span>
+                                </a>
+                            </li>
+
+                            <li class="@Html.IsSelectedWithTag("MaterialItems,MaterialItemSubjects", "Index,Create,Edit")">
+                                <a asp-controller="MaterialItems" asp-action="Index">
+                                    <span>@_localizer["Material Items"]</span>
+                                </a>
+                            </li>
+
+                            <li class="@Html.IsSelectedWithTag("Templates", "Index,Create,Edit")">
+                                <a asp-controller="Templates" asp-action="Index">
+                                    <span>@_localizer["Templates"]</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li class="@Html.IsSelected("Categories", "Index,Create,Edit")">
+                        <a asp-controller="Categories" asp-action="Index">
+                            <i class="fa-solid fa-table-cells"></i> <span>@_localizer["Categories"]</span>
+                        </a>
+                    </li>
+
+                }
+                if (isAdmin || isManageWarehouses)
+                {
+
+                    <li class="@Html.IsSelected("Products,ProductPrices,ProductSettings", "Index,Create,Edit")">
+                        <a asp-controller="Products" asp-action="Index">
+                            <i class="fa-solid fa-cube"></i> <span>@_localizer["Products"]</span>
+                        </a>
+                    </li>
+
+                    <li class="@Html.IsSelected("Warehouses,WarehouseItems,Records,WarehouseProductGenerateQRCodeRequests,WarehouseTransactions", "Index,Create,Edit")">
+                        <a asp-controller="Warehouses" asp-action="Index">
+                            <i class="fa-solid fa-warehouse"></i> <span>@_localizer["Warehouses"]</span>
+                        </a>
+                    </li>
+
+                }
+
+                if (isAdmin || isManageWarehouses || isManageInvoices)
+                {
+                    <li class="@Html.IsSelected("QrCode", "Index")">
+                        <a asp-controller="QrCode" asp-action="Index">
+                            <i class="fa-solid fa-receipt"></i> <span>@_localizer["QrCode"]</span>
+                        </a>
+                    </li>
+                }
+
+
+                if (isAdmin || isManageInvoices || isSales)
+                {
+
+                    <li class="@Html.IsSelected("Invoices,InvoiceTransactions", "Index,Create,Edit,ManageInvoice")">
+                        <a asp-controller="Invoices" asp-action="Index">
+                            <i class="fa-solid fa-receipt"></i> <span>@_localizer["Manage Invoices"]</span>
+                        </a>
+                    </li>
+                }
+
+                if (isAdmin)
+                {
+                    <li class="@Html.IsSelected("ManageTreasury", "Index,Create")">
+                        <a asp-controller="ManageTreasury" asp-action="Index">
+                            <i class="fa-solid fa-sack-dollar"></i> <span>@_localizer["Manage Treasury"]</span>
+                        </a>
+                    </li>
+                }
+
+                if (isAdmin || isSales)
+                {
+
+                    <li class="@Html.IsSelected("Expense,Index", "Index,Create,Edit")">
+                        <a asp-controller="Expense" asp-action="Index">
+                            <i class="fa-solid fa-cash-register"></i> <span>@_localizer["Manage Expense"]</span>
+                        </a>
+                    </li>
+                }
+
+                if (isAdmin || isStakeholder)
+                {
+
+                    <li class="@Html.IsSelected("ManageStakeholders,Index", "Index,Create,Edit,Details")">
+                        <a asp-controller="ManageStakeholders" asp-action="Index">
+                            <i class="fa-solid fa-people-group"></i> <span>@_localizer["Manage Stakeholders"]</span>
+                        </a>
+                    </li>
+                }
+
+                if (isAdmin)
+                {
+                    <li class="@Html.IsSelected("Users", "Index,Create,Edit,Details")">
+                        <a href="javascript:void(0)" class="has-arrow">
+                            <i class="fa-solid fa-user-gear"></i><span>@_localizer["Manage Users"]</span>
+                        </a>
+                        <ul>
+
+                            <li class="@Html.IsSelected("Users", "Index,Create,Edit,Details")">
+                                <a asp-controller="Users" asp-action="Index">
+                                    <span>@_localizer["Dashboard Users"]</span>
+                                </a>
+                            </li>
+
+                            
+                            <li class="@Html.IsSelected("Users,DistributorCustomers", "Distributors,CreateDistributor,EditDistributor,Details")">
+                                <a asp-controller="Users" asp-action="Distributors">
+                                    <span>@_localizer["Distributor Users"]</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li class="@Html.IsSelected("Logs", "Index")">
+                        <a asp-controller="Logs" asp-action="Index">
+                            <i class="fa-regular fa-file-lines"></i> <span>@_localizer["Logs"]</span>
+                        </a>
+                    </li>
+
+                    <li class="@Html.IsSelected("Errors", "Index")">
+                        <a asp-controller="Errors" asp-action="Index">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <span>@_localizer["Errors"]</span>
+                        </a>
+                    </li>
+                }
+            }
+
+        </ul>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+

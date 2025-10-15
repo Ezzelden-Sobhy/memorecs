@@ -1,0 +1,77 @@
+﻿@using System.Security.Claims
+@using Application.ViewModels.Product
+@using Application.ViewModels.Record
+@using Domain.Models.Constants
+@{
+    ViewData["Title"] = "Memorecs";
+    ViewData["HomeBanner"] = "false";
+    ViewData["MenuFooter"] = "false";
+    var token = Html.GetId("token");
+    var record = (RecordVM?)ViewData["Record"];
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    var settings = (ProductSettingVM?)ViewData["ProductSettings"];
+}
+
+<div class="record__page py-lg-150 py-md-100 py-80">
+    <div class="container">
+        <div class="row justify-content-center">
+            @if (record != null && settings is { RecordTypes: not null } && settings.RecordTypes.Any())
+            {
+                if (settings.RecordTypes.Any(e => e == RecordType.Voice)&& (record.OwnerById == null || record.OwnerById == currentUserId || (record.OwnerById != currentUserId && record.PublishVoice)))
+                {
+                    <div class="col-lg-3 col-md-6 col-12">
+                        <a asp-route-token="@token" asp-controller="Record" asp-action="Voice" asp-route-language="en"
+                           class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15">
+                            <img src="~/images/record.svg" width="50" height="50" alt=""/>
+                            <span>Voice Recording</span>
+                        </a>
+                    </div>
+                }
+
+                if (settings.RecordTypes.Any(e => e == RecordType.Image)&& (record.OwnerById == null || record.OwnerById == currentUserId || (record.OwnerById != currentUserId && record.PublishImage)))
+                {
+                    <div class="col-lg-3 col-md-6 col-12 mt-md-0 mt-30">
+                        <a asp-route-token="@token" asp-controller="Record" asp-action="Images" asp-route-language="en"
+                           class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15">
+                            <img src="~/images/images.svg" width="50" height="50" alt=""/>
+                            <span>Images</span>
+                        </a>
+                    </div>
+                }
+
+                if (settings.RecordTypes.Any(e => e == RecordType.Video)&& (record.OwnerById == null || record.OwnerById == currentUserId || (record.OwnerById != currentUserId && record.PublishVideo)))
+                {
+                    <div class="col-lg-3 col-md-6 col-12 mt-lg-0 mt-30">
+                        <a asp-route-token="@token" asp-controller="Record" asp-action="Video" asp-route-language="en"
+                           class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15">
+                            <img src="~/images/video.svg" width="50" height="50" alt=""/>
+                            <span>Video</span>
+                        </a>
+                    </div>
+                }
+
+                if (settings.RecordTypes.Any(e => e == RecordType.URL)&& (record.OwnerById == null || record.OwnerById == currentUserId || (record.OwnerById != currentUserId && record.PublishLink)))
+                {
+                    <div class="col-lg-3 col-md-6 col-12 mt-lg-0 mt-30">
+                        <a asp-route-token="@token" asp-controller="Record" asp-action="Link" asp-route-language="en"
+                           class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-3 py-50 gap-15">
+                            <img src="~/images/link.svg" width="50" height="50" alt=""/>
+                            <span>Link <small>(Video, Music, ..etc)</small></span>
+                        </a>
+                    </div>
+                }
+            }
+            @* <div class="col-lg-4 col-md-5 col-6 mt-30"> *@
+            @*     <a asp-controller="Record" asp-action="Voice" asp-route-language="en" class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15"> *@
+            @*         <img src="~/images/note.svg" width="50" height="50" alt="" /> *@
+            @*         <span>Note</span> *@
+            @*     </a> *@
+            @* </div> *@
+        </div>
+
+
+    </div>
+    <partial name="_AddQRCode"/>
+
+</div>

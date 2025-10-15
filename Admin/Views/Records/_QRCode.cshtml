@@ -1,0 +1,13 @@
+﻿@using System.Text
+@model string?
+
+@if (Model != null)
+{
+    var base64Code = Convert.ToBase64String(Encoding.UTF8.GetBytes(Model)).TrimEnd('=').Replace('+', '-')
+        .Replace('/', '_');;
+    var link = Config.Website + "/en/record/index/" + base64Code;
+    <div>
+        @Html.Raw(link.ToQrCode())
+    </div>
+    <a class="btn btn-dark rounded btn-sm" href="@link" target="_blank"> Visit Link</a>
+}

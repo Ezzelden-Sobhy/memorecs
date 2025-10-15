@@ -1,0 +1,558 @@
+﻿@using Newtonsoft.Json
+@model Application.ViewModels.AdminHomeVM.AdminHomeVM?
+@{
+    ViewData["Title"] = _localizer["Home Page"];
+}
+
+
+@if (Model != null)
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="row row-deck row-cards m-3">
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Leads</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.Leads</div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Partners</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.Partners</div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Products</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.Products</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Records</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.Records</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Used Records</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.UsedRecords</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Sold Records</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.SoldRecords</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Damaged Records</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.DamagedRecords</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex align-items-center">
+                                <div class="subheader">Feedbacks</div>
+                                <div class="ms-auto lh-1">
+                                </div>
+                            </div>
+                            <div class="h1 mb-3">@Model.Feedbacks</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="row row-deck row-cards m-3">
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Treasury</small>
+                                <span>@Model.MainTreasury</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small> Warehouses Cash</small>
+                                <span>@Model.WarehouseTreasuries</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Invoices</small>
+                                <span>@Model.Invoices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Completed Invoices</small>
+                                <span>@Model.InvoicesCompleted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Published Invoices</small>
+                                <span>@Model.PublishedInvoices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Canceled Invoices</small>
+                                <span>@Model.CanceledInvoices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Requests</small>
+                                <span>@Model.Requests</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-lg-3 mt-1">
+                    <div class="card rounded">
+                        <div class="card-body ">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small>Pending Requests</small>
+                                <span>@Model.RequestsPending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <hr />
+
+    <div class="row row-deck row-cards m-3">
+        <div class="col-12 ">
+            <div class="row  justify-content-start d-flex">
+                <div class="form-group col-md-4">
+                    <label class="col-form-label">Date</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">
+                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <input type="text" class="form-control form-control-sm pull-right" name="dates">
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <canvas id="ordersCanvas"></canvas>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <canvas id="activePartnersCanvas"></canvas>
+
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-xl col-lg-3 col-md-6 mb-xl-0">
+
+                    <canvas id="recordsCanvas"></canvas>
+
+                </div>
+                <div class="col-xl col-lg-3 col-md-6 mb-xl-0">
+
+                    <canvas id="leadStatusCanvas"></canvas>
+
+                </div>
+
+                <div class="col-xl col-lg-3 col-md-6 mb-xl-0">
+
+                    <canvas id="leadSourceCanvas"></canvas>
+                </div>
+                <div class="col-xl col-lg-3 col-md-6 mb-xl-0">
+
+                    <canvas id="productsCanvas"></canvas>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+
+}
+
+@section Scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            const start = moment().subtract(30, "days");
+            const end = moment();
+            $('input[name="dates"]').daterangepicker({
+                startDate: start,
+                endDate: end,
+                locale: {
+                    format: "YYYY-MM-DD",
+                },
+            });
+
+            loadCharts($('input[name="dates"]').data('daterangepicker').startDate.format('DD/MM/YYYY'), $('input[name="dates"]').data('daterangepicker').endDate.format('DD/MM/YYYY'));
+
+            $('input[name="dates"]').on('apply.daterangepicker', function (ev, picker) {
+                loadCharts(picker.startDate.format('DD/MM/YYYY'), picker.endDate.format('DD/MM/YYYY'));
+
+            });
+        })
+
+
+
+
+        function loadCharts(startDate, endDate) {
+            $.ajax({
+                url: `/Home/LoadCharts?startDate=${startDate}&endDate=${endDate}`,
+                method: 'GET',
+                success: function (data) {
+                    drawTotalOrdersBarChart(data.totalOrdersBarChart);
+                    drawTotalLeadStatusChart(data.totalLeadStatusChart);
+                    drawTotalLeadSourceChart(data.totalLeadSourceChart);
+                    drawTotalProductsChart(data.totalProductsChart);
+                    drawTotalActivePartnerBarChart(data.totalActivePartnerBarChart);
+                    drawTotalRecordsChart(data.totalRecordsChart);
+                },
+                error: function (data) {
+
+                }
+            })
+        }
+
+        let ordersBarChart;
+        let leadStatusChart;
+        let leadSourceChart;
+        let productsChart;
+        let activePartnerLineChart;
+        let recordsChart;
+
+        function drawTotalOrdersBarChart(totalOrdersBarChart) {
+            const barChartContainer = document.getElementById('ordersCanvas');
+            const months = totalOrdersBarChart.map(c => c.month);
+            const totalOrdersPermonth = totalOrdersBarChart.map(c => c.data);
+
+            const barChartResult = {
+                labels: months,
+                datasets: [{
+                    label: 'Total Completed Orders Per Month',
+                    data: totalOrdersPermonth,
+                    borderWidth: 1
+                }]
+            };
+            const barChartConfig = {
+                type: 'bar',
+                data: barChartResult,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                },
+            };
+            if (ordersBarChart) {
+
+                ordersBarChart.destroy();
+            }
+
+            ordersBarChart = new Chart(barChartContainer, barChartConfig);
+
+
+        }
+
+        function drawTotalLeadStatusChart(totalLeadStatusChart) {
+            const leadStatusChartContainer = document.getElementById('leadStatusCanvas');
+            var labels = totalLeadStatusChart.map(c => c.label);
+            var values = totalLeadStatusChart.map(c => c.values);
+            const data = {
+                labels: labels,
+                datasets: [
+                    {
+                        label: ' ',
+                        data: values,
+                    }
+                ]
+            };
+            const leadStatusChartConfig = {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Lead Status'
+                        }
+                    }
+                },
+            };
+            if (leadStatusChart) {
+
+                leadStatusChart.destroy();
+            }
+            leadStatusChart = new Chart(leadStatusChartContainer, leadStatusChartConfig);
+
+        }
+
+        function drawTotalLeadSourceChart(totalLeadSourceChart) {
+            const leadSourceChartContainer = document.getElementById('leadSourceCanvas');
+            var labels = totalLeadSourceChart.map(c => c.label);
+            var values = totalLeadSourceChart.map(c => c.values);
+            const data = {
+                labels: labels,
+                datasets: [
+                    {
+                        label: ' ',
+                        data: values,
+                    }
+                ]
+            };
+            const leadSourceChartConfig = {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Lead Source'
+                        }
+                    }
+                },
+            };
+            if (leadSourceChart) {
+
+                leadSourceChart.destroy();
+            }
+            leadSourceChart = new Chart(leadSourceChartContainer, leadSourceChartConfig);
+
+        }
+
+        function drawTotalProductsChart(totalProductsChart) {
+            const leadSourceChartContainer = document.getElementById('productsCanvas');
+            var labels = totalProductsChart.map(c => c.label);
+            var values = totalProductsChart.map(c => c.values);
+            const data = {
+                labels: labels,
+                datasets: [
+                    {
+                        label: ' ',
+                        data: values,
+                    }
+                ]
+            };
+            const leadSourceChartConfig = {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Products In Orders'
+                        }
+                    }
+                },
+            };
+            if (productsChart) {
+
+                productsChart.destroy();
+            }
+            productsChart = new Chart(leadSourceChartContainer, leadSourceChartConfig);
+
+        }
+
+
+
+        function drawTotalActivePartnerBarChart(totalActivePartnerBarChart) {
+            const lineChartContainer = document.getElementById('activePartnersCanvas');
+            const months = totalActivePartnerBarChart.map(c => c.month);
+            const totalActivePartnersPermonth = totalActivePartnerBarChart.map(c => c.data);
+
+            const lineChartResult = {
+                labels: months,
+                datasets: [{
+                    label: 'Total Active Partners Per Month',
+                    data: totalActivePartnersPermonth,
+                    fill: false
+                }]
+            };
+
+            const lineChartConfig = {
+                type: 'line',
+                data: lineChartResult,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                },
+            };
+
+            if (activePartnerLineChart) {
+                activePartnerLineChart.destroy();
+            }
+
+
+            activePartnerLineChart = new Chart(lineChartContainer, lineChartConfig);
+        }
+
+
+        function drawTotalRecordsChart(totalRecordsChart) {
+            const leadSourceChartContainer = document.getElementById('recordsCanvas');
+            var labels = totalRecordsChart.map(c => c.label);
+            var values = totalRecordsChart.map(c => c.values);
+            const data = {
+                labels: labels,
+                datasets: [
+                    {
+                        label: ' ',
+                        data: values,
+                    }
+                ]
+            };
+            const leadSourceChartConfig = {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Records'
+                        }
+                    }
+                },
+            };
+            if (recordsChart) {
+
+                recordsChart.destroy();
+            }
+            recordsChart = new Chart(leadSourceChartContainer, leadSourceChartConfig);
+
+        }
+    </script>
+
+}

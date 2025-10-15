@@ -1,0 +1,144 @@
+﻿@using System.Security.Claims
+@using Application.ViewModels.Record
+@{
+    ViewData["Title"] = "Link";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+
+    var record = (RecordVM?)ViewData["Record"];
+    var token = Html.GetId("token");
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+ 
+    var hideLink = (record == null || record.HasLink);
+}
+
+@section Links
+{
+    <link href="~/css/tabs.css" rel="stylesheet"/>
+    <style>
+        .record__page .note__container .form-control{
+            min-height: unset !important;
+        }
+    </style>
+
+}
+
+<div class="record__page min-vh-100 flex-column gap-50 pt-lg-150 pt-md-100 pt-50 text-center">
+    <a class="d-inline-block mx-auto wow animate__animated animate__slideInUp" asp-controller="Home" asp-action="Index"
+       asp-route-language="en">
+        <img src="/images/logo.svg" alt="@Config.ProjectName" width="186">
+    </a>
+
+    <partial name="_AddQRCode"/>
+
+    <partial name="_RecordTabs"/>
+    <div class="container" style="height:60vh">
+        <div class="heading text-secondary animate__animated animate__slideInUp mt-20" data-wow-delay=".2s">
+            @if (!hideLink&& !record.Used)
+            {
+                <h1>Add Link</h1>
+            }
+            else if (hideLink && record != null)
+            {
+                <h1>Preview Link</h1>
+            }
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <input type="hidden" value="@Html.Language()" id="Lang"/>
+                <input type="hidden" value="@ViewBag.Token" id="Id"/>
+
+                @if (!hideLink && !record.Used)
+                {
+                    <partial name="_Record_Voice_Link"/>
+                }
+                else if (hideLink && record != null)
+                {
+                    <div class="container text-center " id="linkSaved">
+                        <div class="">
+                            <div class="row">
+                                <div class="mt-30 alert alert-info">
+                                    @record.RecordURLLink
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+                <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 record__footer">
+                    <div class="waves__sm text-center">
+                        <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves"/>
+                    </div>
+
+                    <div class="wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+
+                        @if (!hideLink && !record.Used)
+                        {
+                            <div class="d-flex flex-md-row flex-column justify-content-center gap-30 mt-md-30 mt-0">
+                                <button type="button" onclick="showModel()"
+                                        class="btn btn-primary d-flex align-items-center gap-10">
+                                    <span>Confirm</span>
+
+                                    <span class="icon">
+                                            <img src="~/images/arrow-right.svg" alt="arrow" width="10"/>
+                                        </span>
+                                </button>
+                                <button class="btn btn-outline-primary w-100 px-60 btn__cancel--tabs">
+                                    Cancel
+                                </button>
+                            </div>
+                        }
+                        else if(record.RecordURLLink != null)
+                        {
+                            <div class="d-flex align-items-center gap-40 ">
+                                <a href="@record.RecordURLLink" target="_blank"
+                                   class="btn btn-primary d-flex align-items-center justify-content-between mx-auto gap-10 mt-30">
+                                    <span>Preview</span>
+
+                                    <span class="icon">
+                                        <img src="~/images/arrow-right.svg" alt="arrow" width="10"/>
+                                    </span>
+                                </a>
+
+
+                            </div>
+                            @* @if (!record.Used && record.PublishLink && record.OwnerById!= null & record.OwnerById == userId) *@
+                            @* { *@
+                            @*     <form id="reset_record_form" class="mt-20"> *@
+                            @* *@
+                            @*         @Html.AntiForgeryToken() *@
+                            @*         <input type="hidden" value="@token" name="token"/> *@
+                            @*         <button type="button" id="reset_link" class="bg-transparent p-0 border-0 m-auto"> *@
+                            @*             <div class="btn btn-secondary d-flex align-items-center justify-content-between gap-10"> *@
+                            @*                 <span>Reset Link</span> *@
+                            @*                 <span class="icon"> *@
+                            @*                     <img src="~/images/undo-solid.svg" alt="arrow" width="10"/> *@
+                            @*                     <i class="fa fa-refresh fa-spin fa-fw d-none text-black"></i> *@
+                            @*                 </span> *@
+                            @*             </div> *@
+                            @*         </button> *@
+                            @*     </form> *@
+                            @* } *@
+                        }
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (record != null && !record.Used)
+{
+    <partial name="_Record_Voice_Link_ConfirmModel"/>
+
+    @section Scripts
+    {
+        <script src="~/js/link.js"></script>
+        <script src="~/js/record.js"></script>
+
+    }
+}

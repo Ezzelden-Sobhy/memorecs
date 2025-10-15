@@ -1,0 +1,14 @@
+﻿<div class="profile__tabs d-flex flex-wrap justify-content-end gap-15">
+    <a class="profile__item d-flex align-items-center gap-10 @Html.IsSelected("Profile", "Index")" asp-controller="Profile" asp-action="Index" asp-route-language="ar">
+        <i class="fa-solid fa-user"></i>
+        <span>حساب </span>
+    </a>
+    <a class="profile__item d-flex align-items-center gap-10 @Html.IsSelected("Profile", "Dashboard")" asp-controller="Profile" asp-action="Dashboard" asp-route-language="ar">
+        <i class="fa-solid fa-qrcode"></i>
+        <span>لوحة القيادة</span>
+    </a>
+    <a class="profile__item d-flex align-items-center gap-10 @Html.IsSelected("Profile", "Password")" asp-controller="Profile" asp-action="Password" asp-route-language="ar">
+        <i class="fa-solid fa-lock"></i>
+        <span>تغيير كلمة المرور</span>
+    </a>
+</div>

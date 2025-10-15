@@ -1,0 +1,155 @@
+﻿@model IEnumerable<WarehouseProductGenerateQRCodeRequestVM>
+@{
+
+    ViewData["Title"] = _localizer["Manage Qr Requests"];
+    var WarehouseId = Html.GetId("warehouseId");
+    var WarehouseItemId = Html.GetId("WarehouseItemId");
+
+}
+
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+
+        <div class="card-body">
+
+            <a asp-action="Index" asp-controller="WarehouseItems" asp-route-WarehouseId="@WarehouseId" class="mr-1 btn btn-dark my_btn btn-create btn-sm">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                <span> @_localizer["Back"]</span>
+            </a>
+
+            <a asp-action="Create" asp-route-WarehouseItemId="@WarehouseItemId" asp-route-WarehouseId="@WarehouseId" class="btn btn-primary my_btn btn-create btn-sm">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span> @_localizer["Create New"]</span>
+            </a>
+
+
+            <table class="table table-striped table-bordered datatable" style="width:100%">
+                <thead>
+                    <tr>
+                        <th></th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Quantity)
+                        </th>
+                       
+                        <th>
+                            @Html.DisplayNameFor(model => model.RequestStatus)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.TimeLimit)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Message)
+                        </th>
+
+                        <th class="d-none">
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.DisplayOrder)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.CreatedByName)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.UpdatedByName)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.CreatedOnUtc)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.UpdatedOnUtc)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (item.RequestStatus == RequestStatus.Pending)
+                                {
+                                    <div class="dropdown data-table-dropdown">
+                                        <button type="button" class="btn btn-sm btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Action
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-right">
+                                            <a class="dropdown-item" asp-route-WarehouseItemId="@WarehouseItemId" asp-route-WarehouseId="@WarehouseId" asp-action="Edit" asp-route-id="@item.Id"> Edit </a>
+
+                                            <a class="dropdown-item" onclick='CancelRow("/@Html.Controller()/JsonCancel/@WarehouseId/@WarehouseItemId/@item.Id")'>Cancel Request </a>
+                                            <a class="dropdown-item" onclick='ApproveRow("/@Html.Controller()/JsonApprove/@WarehouseId/@WarehouseItemId/@item.Id")'>Approve Request </a>
+                                        </div>
+                                    </div>
+                                }
+
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Quantity)
+                            </td>
+
+                            <td>
+                                @{
+                                    switch (item.RequestStatus)
+                                    {
+                                        case RequestStatus.Pending:
+                                            <span class="badge badge-warning p-2 rounded">@RequestStatus.Pending.DisplayName()</span>
+                                            break;
+                                        case RequestStatus.Approved:
+                                            <span class="badge badge-success p-2 rounded">@RequestStatus.Approved.DisplayName()</span>
+                                            break;
+                                        case RequestStatus.Canceled:
+                                            <span class="badge badge-danger p-2 rounded">@RequestStatus.Canceled.DisplayName()</span>
+                                            break;
+                                    }
+                                }
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TimeLimit)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Message)
+                            </td>
+
+
+
+                            <td class="d-none">
+                                @Html.DisplayFor(modelItem => item.Id)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DisplayOrder)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedByName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.UpdatedByName)
+                            </td>
+
+                            <td>
+                                @item.CreatedOnUtc.ToString("dd/MM/yyyy hh:mm tt")
+                            </td>
+                            <td>
+                                @item.UpdatedOnUtc.ToString("dd/MM/yyyy hh:mm tt")
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

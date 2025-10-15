@@ -1,0 +1,36 @@
+﻿@using Application.ViewModels.Partner
+@{
+    ViewData["Title"] = "Partners";
+    ViewData["HomeBanner"] = "false";
+    var partners =(List<PartnerLightVM>?) ViewData["Partners"];
+
+}
+
+<div class="partenrs__page py-100">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-xl-10 col-lg-11 mx-auto">
+                <div class="row">
+                    @if (partners != null && partners.Any())
+                    {
+                        @foreach (var partner in partners)
+                        {
+                            <div class="col-md-6 mb-30">
+                                <a href="" target="_blank" class="d-flex flex-column gap-30 wow animate__animated animate__fadeIn">
+                                    <h4 class="text-secondary fw-bold">@partner.CompanyName</h4>
+                                    @if (partner.Picture != null)
+                                    {
+                                        <img src="@partner.Picture?w=645&h=344&mode=crop" alt="@partner.CompanyName" class="img-fluid rounded-30" />
+                                    }
+                                  
+                                </a>
+                            </div>
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@using System.Security.Claims
+@using Application.ViewModels.Record
+
+@{
+    var record = (RecordVM?)ViewData["Record"];
+    var token = Html.GetId("token");
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+
+}
+<div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 record__footer">
+    <div class="waves__sm text-center">
+        <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves"/>
+    </div>
+    <div class="wow animate__animated animate__slideInUp d-flex flex-md-row gap-30 flex-column"
+         data-wow-delay=".2s">
+
+        <div class="d-flex align-items-center gap-60 voice__btn--actions">
+            <a href="#" id="delete" class="btn__delete border-0 p-0" style="display: none">
+                <img src="~/images/trash.svg" alt="reset" width="20"/>
+            </a>
+
+            <button id="record" class="bg-transparent p-0 border-0">
+                <div class="btn btn-primary d-flex align-items-center justify-content-between gap-10">
+                    <span>Start Recording</span>
+                    <span class="icon">
+                        <img src="~/images/arrow-right.svg" alt="arrow" width="10"/>
+                    </span>
+                </div>
+            </button>
+            <button id="reset" class="btn__reset border-0 p-0" style="display: none">
+                <img src="~/images/reset.svg" alt="reset" width="20"/>
+            </button>
+        </div>
+       
+
+        <div class="d-flex align-items-center gap-40 btn__listen d-none">
+            <button id="listen"
+                    class="btn btn-white border-primary mx-auto d-flex align-items-center gap-10">
+                <span>Listen To The Voice Record</span>
+                <span class="icon">
+                    <img src="~/images/play.svg" alt="scan" width="11"/>
+                </span>
+            </button>
+            
+
+        </div>
+        
+        @* @if (!record.Used && record.OwnerById != null & record.OwnerById == userId) *@
+        @* *@
+        @* { *@
+        @*     <form id="reset_record_form"> *@
+        @*         @Html.AntiForgeryToken() *@
+        @*         <input type="hidden" value="@token" name="token"/> *@
+        @*         <button  type="button" id="reset_voice" href="#" class="bg-transparent p-0 border-0 m-auto d-none"> *@
+        @*             <div class="btn btn-secondary d-flex align-items-center justify-content-between gap-10"> *@
+        @*                 <span>Reset Voice</span> *@
+        @*                 <span class="icon"> *@
+        @*                      *@
+        @*                     <img src="~/images/undo-solid.svg" alt="arrow" width="10"/> *@
+        @*                      *@
+        @*                     <i class="fa fa-refresh fa-spin fa-fw d-none text-black"></i> *@
+        @*                      *@
+        @*                 </span> *@
+        @*             </div> *@
+        @*         </button> *@
+        @*     </form> *@
+        @*    *@
+        @* } *@
+        @*    <button class="btn btn-outline-primary px-60 w-100 btn__cancel--tabs">
+            Cancel
+        </button> *@
+    </div>
+</div>

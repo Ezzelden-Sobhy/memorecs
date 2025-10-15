@@ -1,0 +1,48 @@
+﻿@{
+    var token = ViewBag.Token;
+    var hideAddQrCode = (bool)ViewData["RecordHasUser"];
+    var qrCodeAddedToAccount = (string?)ViewData["QrCodeAddedToAccount"];
+}
+
+@if (qrCodeAddedToAccount == "true")
+{
+    <div class="alert alert-success">
+        تمت إضافة (Qr Code) إلى حسابك بنجاح.
+    </div>
+}
+@if (!hideAddQrCode)
+{
+    <div class="col-12 d-flex justify-content-center mt-40">
+        <a asp-controller="Profile" asp-action="AddQrCode" asp-route-token="@token" asp-route-language="en"
+           class="btn btn-lg qr-btn d-flex align-items-center gap-2 px-4 py-3 shadow rounded-30">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                 class="bi bi-qr-code" viewBox="0 0 16 16">
+                <path
+                    d="M2 2h2v2H2V2Zm1 1V3H3v1h1Zm2-1h2v2H5V2Zm1 1V3H6v1h1Zm2-1h2v2H9V2Zm1 1V3h-1v1h1Zm2-1h2v2h-2V2Zm1 1V3h-1v1h1ZM2 5h2v2H2V5Zm1 1V6H3v1h1Zm2-1h2v2H5V5Zm1 1V6H6v1h1Zm2-1h2v2H9V5Zm1 1V6h-1v1h1Zm2-1h2v2h-2V5Zm1 1V6h-1v1h1ZM2 8h2v2H2V8Zm1 1V9H3v1h1Zm2-1h2v2H5V8Zm1 1V9H6v1h1Zm2-1h2v2H9V8Zm1 1V9h-1v1h1Zm2-1h2v2h-2V8Zm1 1V9h-1v1h1ZM2 11h2v2H2v-2Zm1 1v-1H3v1h1Zm2-1h2v2H5v-2Zm1 1v-1H6v1h1Zm2-1h2v2H9v-2Zm1 1v-1h-1v1h1Zm2-1h2v2h-2v-2Zm1 1v-1h-1v1h1Z"/>
+            </svg>
+            <span class="fw-bold">أضف QR Code إلى حسابك</span>
+        </a>
+    </div>
+
+    <div class="col-6 d-flex justify-content-center m-auto">
+        <p class="small text-center mt-20">
+            📌 للأمان: اربط (QR) بحسابك. هذا يضمن عدم تمكن أي شخص آخر من تعديله أو إساءة استخدامه.
+        </p>
+    </div>
+
+    <style>
+        .qr-btn {
+            background: linear-gradient(90deg, #41beff 0%, #2778A3 100%);
+            color: #fff;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(65, 190, 255, 0.15);
+        }
+
+        .qr-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 32px rgba(39, 120, 163, 0.25);
+            text-decoration: none;
+            color: #fff;
+        }
+    </style>
+}

@@ -1,0 +1,15 @@
+﻿<div class="internal__banner bg-light pt-200 pb-50">
+    <div class="container text-center">
+        <div class="heading d-flex justify-content-center align-items-center gap-5 wow animate__animated animate__slideInUp">
+            <img src="~/images/sound.png" alt="sound" width="40" class="object-fit-contain" />
+            <h1 class="text-secondary">@ViewData["Title"]</h1>
+            <img src="~/images/sound.png" alt="sound" width="40" class="object-fit-contain" />
+        </div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mt-30 wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home" asp-route-language="ar">الرئيسية</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+            </ol>
+        </nav>
+    </div>
+</div>

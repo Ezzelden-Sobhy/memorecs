@@ -1,0 +1,184 @@
+﻿@using System.Security.Claims
+@using Application.ViewModels.Product
+@using Application.ViewModels.Record
+@{
+    ViewData["Title"] = "Video";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+
+    var record = (RecordVM?)ViewData["Record"];
+    var settings = (RecordSettingVM?)ViewData["ProductSettings"];
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var token = Html.GetId("token");
+
+    var hideUpload = record == null || (record.HasVideos && record.VideosCount >= settings?.VideoCount);
+}
+
+
+@section Links
+{
+    <link rel="stylesheet" href="~/lib/lightGallery-master/css/lightgallery-bundle.min.css"/>
+
+    <link href="~/lib/dropzone/dist/basic.min.css" rel="stylesheet"/>
+    <link href="~/lib/dropzone/dist/dropzone.min.css" rel="stylesheet"/>
+    <link href="~/css/video.css" rel="stylesheet"/>
+    <link href="~/css/tabs.css" rel="stylesheet"/>
+
+}
+
+<div class="record__page min-vh-100 flex-column gap-50 pt-lg-150 pt-md-100 pt-50 text-center">
+    <a class="d-inline-block mx-auto wow animate__animated animate__slideInUp" asp-controller="Home" asp-action="Index"
+       asp-route-language="en">
+        <img src="/images/logo.svg" alt="@Config.ProjectName" width="186">
+    </a>
+    <partial name="_AddQRCode"/>
+
+    <partial name="_RecordTabs"/>
+    <div class="container" style="height:60vh">
+        <div class="heading text-secondary animate__animated animate__slideInUp mt-20" data-wow-delay=".2s">
+
+            @if (!hideUpload)
+            {
+                <h1>Add Video</h1>
+            }
+            else if (hideUpload && record != null)
+            {
+                <h1>Preview Videos</h1>
+            }
+
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                @* Here Upload Video *@
+
+                @if ((record.OwnerById == null || (record.OwnerById == userId)))
+                {
+                    var display = !hideUpload ? "" : "d-none";
+                    <div class="uploader__container mt-50 wow animate__animated animate__slideInUp @display"
+                         data-wow-delay=".2s">
+                        <div class="form-control dropzone video clearfix">
+                            <input type="hidden"/>
+                            <a class="fileinput-button dz-clickable"
+                               href="javascript:void(0);">
+                                <img src="~/images/video-upload.svg" alt="upload video"/>
+                                <span>Drag and Drop video here or <u>Choose Video</u>(Maximum @settings?.VideoCount Videos)</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+               
+
+
+
+
+                <input type="hidden" value="@Html.Language()" id="Lang"/>
+                <input type="hidden" value="@ViewBag.Token" id="Id"/>
+                <input type="hidden" value="@settings?.VideoCount" id="VideoCount"/>
+
+
+            </div>
+            <div class="col-xl-8 col-lg-9 col-md-10 mt-50">
+                <div id="videosContainer" class="preview__uploaded">
+                    <i class="fa fa-refresh fa-spin fa-fw fa-xl"></i>
+                </div>
+            </div>
+
+            @* @if (!record.Used) *@
+            @* { *@
+                <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 record__footer">
+                    <div class="waves__sm text-center">
+                        <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves"/>
+                    </div>
+
+                    <div class="wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+                        @* @if (!record.PublishVideo) *@
+                        @* { *@
+                        @*     <form id="publish_video_form" class="d-flex align-items-center gap-40 btn__listen"> *@
+                        @*         @Html.AntiForgeryToken() *@
+                        @*         <input type="hidden" name="token" value="@ViewBag.Token" id="token"/> *@
+                        @*         <button type="button" id="publish_video" *@
+                        @*                 class="btn btn-white border-primary mx-auto d-flex align-items-center gap-10"> *@
+                        @*             <span>Save</span> *@
+                        @*             <span class="icon"> *@
+                        @*             <img src="~/images/cloud-upload.svg" alt="scan" width="15"/> *@
+                        @*             <i class="fa fa-refresh fa-fw fa-spin d-none"></i> *@
+                        @*         </span> *@
+                        @*         </button> *@
+                        @*     </form> *@
+                        @* } *@
+                        @* *@
+                        @* @if (!record.Used && record.PublishVideo  && record.OwnerById != null & record.OwnerById == userId) *@
+                        @* { *@
+                        @*     <form id="reset_record_form" class="mt-20"> *@
+                        @* *@
+                        @*         @Html.AntiForgeryToken() *@
+                        @*         <input type="hidden" value="@token" name="token"/> *@
+                        @*         <button type="button" id="reset_videos" class="bg-transparent p-0 border-0 m-auto"> *@
+                        @*             <div class="btn btn-secondary d-flex align-items-center justify-content-between gap-10"> *@
+                        @*                 <span>Reset Videos</span> *@
+                        @*                 <span class="icon"> *@
+                        @*                     <img src="~/images/undo-solid.svg" alt="arrow" width="10"/> *@
+                        @*                     <i class="fa fa-refresh fa-spin fa-fw d-none text-black"></i> *@
+                        @*                 </span> *@
+                        @*             </div> *@
+                        @*         </button> *@
+                        @*     </form> *@
+                        @* } *@
+
+                    </div>
+                </div>
+            @* } *@
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+@section Scripts
+{
+    <script src="~/lib/lightGallery-master/lightgallery.umd.js"></script>
+    <script src="~/lib/lightGallery-master/plugins/video/lg-video.umd.js"></script>
+    <script src="~/lib/lightGallery-master/plugins/thumbnail/lg-thumbnail.umd.js"></script>
+    <script src="~/lib/dropzone/dist/dropzone.js"></script>
+    <script src="~/js/dropzone.js"></script>
+    <script src="~/js/video.js"></script>
+    <script src="~/js/record.js"></script>
+    <script>
+      
+        
+        $(function () {
+            $("#publish_video").click(function () {
+                publishVideo(this);
+            });
+
+            function publishVideo($btn) {
+                $($btn).attr("disabled", true)
+                $($btn).find(".icon img").addClass("d-none");
+                $($btn).find(".icon i").removeClass("d-none");
+
+                var Lang = $("#Lang").val();
+                var formData = $("#publish_video_form").serialize();
+                //ajax call publish video
+                $.ajax({
+                    url: `/${Lang}/Record/PublishVideo`,
+                    type: "POST",
+                    data: formData,
+                    success: function (res) {
+                        if (res.status === "success") {
+                            location.reload()
+                        } else {
+                            alert("Error: " + res.message);
+                        }
+
+                        $($btn).find(".icon img").removeClass("d-none");
+                        $($btn).find(".icon i").addClass("d-none");
+                        $($btn).removeAttr("disabled")
+                    }
+                })
+            }
+        })
+    </script>
+}

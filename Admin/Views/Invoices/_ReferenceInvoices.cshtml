@@ -1,0 +1,16 @@
+﻿<option value=""> Select a Reference Invoices</option>
+
+
+@if (ViewBag.ReferenceInvoices != null && ViewBag.ReferenceInvoices is IEnumerable<SelectListItem>)
+{
+    var selectListItems = ViewBag.ReferenceInvoices as IEnumerable<SelectListItem>;
+    if (selectListItems != null)
+    {
+        foreach (var item in selectListItems)
+        {
+            <option value="@item.Value" selected="@item.Selected"> @item.Text</option>
+        }
+    }
+}
+
+

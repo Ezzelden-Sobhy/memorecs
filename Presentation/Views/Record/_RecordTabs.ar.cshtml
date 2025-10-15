@@ -1,0 +1,22 @@
+﻿<div class="record__tabs bg-transparent d-flex flex-wrap gap-30 py-30 justify-content-center animate__animated animate__slideInUp position-relative z-1" id="record-tabs" data-wow-delay=".1s">
+    <a asp-controller="Record" asp-action="Voice" asp-route-language="ar" class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15  @Html.IsSelected("Record", "Voice")">
+        <img src="~/images/record.svg" width="25" height="25" alt="" />
+        <span>تسجيل صوتي</span>
+    </a>
+    <a asp-controller="Record" asp-action="Images" asp-route-language="ar" class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Images")">
+        <img src="~/images/images.svg" width="25" height="25" alt="" />
+        <span>الصور</span>
+    </a>
+    <a asp-controller="Record" asp-action="Video" asp-route-language="ar" class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Video")">
+        <img src="~/images/video.svg" width="25" height="25" alt="" />
+        <span>الفيديو</span>
+    </a>
+    <a asp-controller="Record" asp-action="Link" asp-route-language="ar" class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Link")">
+        <img src="~/images/link.svg" width="25" height="25" alt="" />
+        <span>رابط <small>(فيديو - موسيقي)</small></span>
+    </a>
+    @* <a asp-controller="Record" asp-action="Note" asp-route-language="ar" class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Note")"> *@
+    @*     <img src="~/images/note.svg" width="25" height="25" alt="" /> *@
+    @*     <span>الملاحظة</span> *@
+    @* </a> *@
+</div>

@@ -1,0 +1,63 @@
+﻿@using System.Security.Claims
+@using Application.ViewModels.Product
+@using Application.ViewModels.Record
+@using Domain.Models.Constants
+@{
+    var token = Html.GetId("token");
+    var settings = (ProductSettingVM?)ViewData["ProductSettings"];
+    var record = (RecordVM?)ViewData["Record"];
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+}
+
+
+<div class="record__tabs bg-transparent py-30 d-flex flex-wrap gap-30 justify-content-center animate__animated animate__slideInUp position-relative z-1"
+     id="record-tabs" data-wow-delay=".1s">
+    @if (record != null && settings is { RecordTypes: not null } && settings.RecordTypes.Any())
+    {
+        if (settings.RecordTypes.Any(e => e == RecordType.Voice)  && (record.OwnerById == null || record.OwnerById == currentUserId || (record.OwnerById != currentUserId && record.PublishVoice)))
+        {
+            <a asp-route-token="@token" asp-controller="Record" asp-action="Voice" id="voice" asp-route-language="en"
+               class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15  @Html.IsSelected("Record", "Voice")">
+                <img src="~/images/record.svg" width="25" height="25" alt=""/>
+                <span>Voice Recording </span>
+            </a>
+        }
+
+        if (settings.RecordTypes.Any(e => e == RecordType.Image) && (record.OwnerById == null || record.OwnerById == currentUserId || (record.OwnerById != currentUserId &&record.PublishImage)))
+        {
+            <a asp-route-token="@token" asp-controller="Record" asp-action="Images" id="images" asp-route-language="en"
+               class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Images")">
+                <img src="~/images/images.svg" width="25" height="25" alt=""/>
+                <span>Images</span>
+            </a>
+        }
+
+        if (settings.RecordTypes.Any(e => e == RecordType.Video) && (record.OwnerById == null || record.OwnerById == currentUserId|| (record.OwnerById != currentUserId &&record.PublishVideo)))
+        {
+            <a asp-route-token="@token" asp-controller="Record" asp-action="Video" id="video" asp-route-language="en"
+               class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Video")">
+                <img src="~/images/video.svg" width="25" height="25" alt=""/>
+                <span>Video</span>
+            </a>
+        }
+
+        if (settings.RecordTypes.Any(e => e == RecordType.URL) && (record.OwnerById == null || record.OwnerById == currentUserId|| (record.OwnerById != currentUserId && record.PublishLink)))
+        {
+            <a asp-route-token="@token" asp-controller="Record" asp-action="Link" id="link" asp-route-language="en"
+               class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Link")">
+                <img src="~/images/link.svg" width="25" height="25" alt=""/>
+                <span>Link <small>(Video, Music, ..etc)</small></span>
+            </a>
+        }
+    }
+
+
+
+
+
+    @* <a asp-controller="Record" asp-action="Note" asp-route-language="en" class="record__item d-flex text-center justify-content-center align-items-center bg-light rounded-30 px-15 py-10 gap-15 @Html.IsSelected("Record", "Note")"> *@
+    @*     <img src="~/images/note.svg" width="25" height="25" alt="" /> *@
+    @*     <span>Note</span> *@
+    @* </a> *@
+</div>

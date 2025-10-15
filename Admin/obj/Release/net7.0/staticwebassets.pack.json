@@ -1,0 +1,513 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/obj/Release/net7.0/scopedcss/projectbundle/Admin.bundle.scp.css",
+      "PackagePath": "staticwebassets/Admin.30aw8hpdoj.bundle.scp.css"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/GeoLite2-City.mmdb",
+      "PackagePath": "staticwebassets/GeoLite2-City.mmdb"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/5.png",
+      "PackagePath": "staticwebassets/admin/5.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/8.png",
+      "PackagePath": "staticwebassets/admin/8.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/csv.png",
+      "PackagePath": "staticwebassets/admin/file-icons/csv.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/doc.png",
+      "PackagePath": "staticwebassets/admin/file-icons/doc.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/file.png",
+      "PackagePath": "staticwebassets/admin/file-icons/file.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/mp3.png",
+      "PackagePath": "staticwebassets/admin/file-icons/mp3.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/mp4.png",
+      "PackagePath": "staticwebassets/admin/file-icons/mp4.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/pdf.png",
+      "PackagePath": "staticwebassets/admin/file-icons/pdf.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/psd.png",
+      "PackagePath": "staticwebassets/admin/file-icons/psd.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/rar.png",
+      "PackagePath": "staticwebassets/admin/file-icons/rar.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/svg.png",
+      "PackagePath": "staticwebassets/admin/file-icons/svg.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/txt.png",
+      "PackagePath": "staticwebassets/admin/file-icons/txt.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/xd.png",
+      "PackagePath": "staticwebassets/admin/file-icons/xd.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/xls.png",
+      "PackagePath": "staticwebassets/admin/file-icons/xls.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/xlsx.png",
+      "PackagePath": "staticwebassets/admin/file-icons/xlsx.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/file-icons/zip.png",
+      "PackagePath": "staticwebassets/admin/file-icons/zip.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/home.png",
+      "PackagePath": "staticwebassets/admin/home.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/profile (2).png",
+      "PackagePath": "staticwebassets/admin/profile (2).png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/removebutton.png",
+      "PackagePath": "staticwebassets/admin/removebutton.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/spark-logo.svg",
+      "PackagePath": "staticwebassets/admin/spark-logo.svg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/spark-small-logo.svg",
+      "PackagePath": "staticwebassets/admin/spark-small-logo.svg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/admin/unknown-user.png",
+      "PackagePath": "staticwebassets/admin/unknown-user.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/images/logo.svg",
+      "PackagePath": "staticwebassets/images/logo.svg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/images/logo_sm.svg",
+      "PackagePath": "staticwebassets/images/logo_sm.svg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/images/shared/pattern-bg.jpg",
+      "PackagePath": "staticwebassets/images/shared/pattern-bg.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/images/shared/pattern.jpg",
+      "PackagePath": "staticwebassets/images/shared/pattern.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/020e/2cdd1e7da3293003aafa71a3e8a0926ef4fd62b33fbf8c688b0f2e0a4b50820e.jpg",
+      "PackagePath": "staticwebassets/is_cache/020e/2cdd1e7da3293003aafa71a3e8a0926ef4fd62b33fbf8c688b0f2e0a4b50820e.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0674/143f9bc85f649132af394948ac9703dc24b55ce9a565bc2473976cfa2ab3e674.jpg",
+      "PackagePath": "staticwebassets/is_cache/0674/143f9bc85f649132af394948ac9703dc24b55ce9a565bc2473976cfa2ab3e674.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/06bd/5b7b4df7f76bf8f5489245b5cc114e0e3084fff887b40dace63bd647135146bd.jpg",
+      "PackagePath": "staticwebassets/is_cache/06bd/5b7b4df7f76bf8f5489245b5cc114e0e3084fff887b40dace63bd647135146bd.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0943/1c7cd63b93064f4099fe611c27bef9cb0905e5b76570f5cb62687cff40360943.jpg",
+      "PackagePath": "staticwebassets/is_cache/0943/1c7cd63b93064f4099fe611c27bef9cb0905e5b76570f5cb62687cff40360943.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/09f3/b6d3b320757c04b1bf7b5638fd75be4d740649908adb884b21aaf9ce77b2c9f3.jpg",
+      "PackagePath": "staticwebassets/is_cache/09f3/b6d3b320757c04b1bf7b5638fd75be4d740649908adb884b21aaf9ce77b2c9f3.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0a50/1417c53b579d0a2250c5c10481b4aba6d8b9af8801d8d4a5f002ee4f1f7bca50.jpg",
+      "PackagePath": "staticwebassets/is_cache/0a50/1417c53b579d0a2250c5c10481b4aba6d8b9af8801d8d4a5f002ee4f1f7bca50.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0ae0/8a5c5bcb71fae046f6e4931dde8fd24374c3aaf51cd92fcbd0dc9e0a80796ae0.jpg",
+      "PackagePath": "staticwebassets/is_cache/0ae0/8a5c5bcb71fae046f6e4931dde8fd24374c3aaf51cd92fcbd0dc9e0a80796ae0.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0bcc/124f752c2dc5c1b53f43611ca3f4eb8e6e33bb33373227e6ea0cd88145b08bcc.png",
+      "PackagePath": "staticwebassets/is_cache/0bcc/124f752c2dc5c1b53f43611ca3f4eb8e6e33bb33373227e6ea0cd88145b08bcc.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0c34/3778fba2a0727fe7af1d20140a42f9234bef5ed4acfcbf44317a068a493f0c34.jpg",
+      "PackagePath": "staticwebassets/is_cache/0c34/3778fba2a0727fe7af1d20140a42f9234bef5ed4acfcbf44317a068a493f0c34.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0c5c/bb043f6f300abf27c4b7fcef81dd9225a713e8a05765cbfdfebdfd28fc356c5c.jpg",
+      "PackagePath": "staticwebassets/is_cache/0c5c/bb043f6f300abf27c4b7fcef81dd9225a713e8a05765cbfdfebdfd28fc356c5c.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0e96/bc44dbafed437ab6359a4e09c95ecc0007fc33030b9c95a9efb8a9b4e8e54e96.png",
+      "PackagePath": "staticwebassets/is_cache/0e96/bc44dbafed437ab6359a4e09c95ecc0007fc33030b9c95a9efb8a9b4e8e54e96.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0ebb/b3182cacb10a3902c34c6a7e674d7c7f0b68e9484ba66a4297d446b6d3214ebb.jpg",
+      "PackagePath": "staticwebassets/is_cache/0ebb/b3182cacb10a3902c34c6a7e674d7c7f0b68e9484ba66a4297d446b6d3214ebb.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0f49/5fdd7215143e3072eade788f664734475ace951fd3fd42c6ada0ffcba20ecf49.jpg",
+      "PackagePath": "staticwebassets/is_cache/0f49/5fdd7215143e3072eade788f664734475ace951fd3fd42c6ada0ffcba20ecf49.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0f53/b7153b0ff47ef822620290116f54029f75f03199e27352a1e3da072c10beaf53.jpg",
+      "PackagePath": "staticwebassets/is_cache/0f53/b7153b0ff47ef822620290116f54029f75f03199e27352a1e3da072c10beaf53.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/0fca/09008697a8b4d59d9585199ea8c65ee6f24629bd30863be95395e2eb32decfca.jpg",
+      "PackagePath": "staticwebassets/is_cache/0fca/09008697a8b4d59d9585199ea8c65ee6f24629bd30863be95395e2eb32decfca.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/00/b3/01caf4fee0e07a063f58afed03d48ff905c5625b188a3fc465b06a6262d2d8b3.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/00/b3/01caf4fee0e07a063f58afed03d48ff905c5625b188a3fc465b06a6262d2d8b3.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/01/39/d5a0c47d201a5f489d95538d62211abc50eec8f00560b560b60057d742297139.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/01/39/d5a0c47d201a5f489d95538d62211abc50eec8f00560b560b60057d742297139.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/01/86/73e09e6dbf01d8d4de11843fd6880a17625fd63ca3941429f0d1e497c10eb186.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/01/86/73e09e6dbf01d8d4de11843fd6880a17625fd63ca3941429f0d1e497c10eb186.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/01/d7/34af12eff2fe30b717dd0f3f29bfe72eb72cf9c1ba1632128a24e0631c5111d7.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/01/d7/34af12eff2fe30b717dd0f3f29bfe72eb72cf9c1ba1632128a24e0631c5111d7.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/02/50/1417c53b579d0a2250c5c10481b4aba6d8b9af8801d8d4a5f002ee4f1f7bca50.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/02/50/1417c53b579d0a2250c5c10481b4aba6d8b9af8801d8d4a5f002ee4f1f7bca50.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/02/e0/8a5c5bcb71fae046f6e4931dde8fd24374c3aaf51cd92fcbd0dc9e0a80796ae0.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/02/e0/8a5c5bcb71fae046f6e4931dde8fd24374c3aaf51cd92fcbd0dc9e0a80796ae0.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/03/73/794d88dac5c65c02c1f1a35205cfc714378528da1366ef33e44b8fc951d12373.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/03/73/794d88dac5c65c02c1f1a35205cfc714378528da1366ef33e44b8fc951d12373.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/04/5c/bb043f6f300abf27c4b7fcef81dd9225a713e8a05765cbfdfebdfd28fc356c5c.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/04/5c/bb043f6f300abf27c4b7fcef81dd9225a713e8a05765cbfdfebdfd28fc356c5c.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/04/ba/393f32d25a1dfeefd9032447707d987df14e1636389a17c87d2c077045a73cba.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/04/ba/393f32d25a1dfeefd9032447707d987df14e1636389a17c87d2c077045a73cba.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/06/7f/471d10bf341982b2dda8def78c0a34b68705c1c13ac3b5f9149207cde5171e7f.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/06/7f/471d10bf341982b2dda8def78c0a34b68705c1c13ac3b5f9149207cde5171e7f.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/06/96/bc44dbafed437ab6359a4e09c95ecc0007fc33030b9c95a9efb8a9b4e8e54e96.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/06/96/bc44dbafed437ab6359a4e09c95ecc0007fc33030b9c95a9efb8a9b4e8e54e96.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/11/06/d4/aeca303aeb09ee2c2e71c8deca99bf5d9165fb45be692434ef5440d989b126d4.jpg",
+      "PackagePath": "staticwebassets/is_cache/11/06/d4/aeca303aeb09ee2c2e71c8deca99bf5d9165fb45be692434ef5440d989b126d4.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/110a/60cddacde46262d57be0885bd97f7fc1b1c2a17a106b760a23df57eb5406510a.jpg",
+      "PackagePath": "staticwebassets/is_cache/110a/60cddacde46262d57be0885bd97f7fc1b1c2a17a106b760a23df57eb5406510a.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/1310/e4900f3aa8f2866fc2e980774f890864eb27cc8482763563f5376252bf3f9310.jpg",
+      "PackagePath": "staticwebassets/is_cache/1310/e4900f3aa8f2866fc2e980774f890864eb27cc8482763563f5376252bf3f9310.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/1684/a1819be2299a50aeaf67ea8abeaeff6899cb19d9960b89e96c0fdc5b37caf684.jpg",
+      "PackagePath": "staticwebassets/is_cache/1684/a1819be2299a50aeaf67ea8abeaeff6899cb19d9960b89e96c0fdc5b37caf684.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/192b/8fa427f1eaa526b5bd8eba438aec135b3152b6d9e76e1a7e3e99d812b0ab192b.png",
+      "PackagePath": "staticwebassets/is_cache/192b/8fa427f1eaa526b5bd8eba438aec135b3152b6d9e76e1a7e3e99d812b0ab192b.png"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/19c3/939497c6221d1fe36f448846e91c205db4daeb45b09fe17748a2109c20f0d9c3.jpg",
+      "PackagePath": "staticwebassets/is_cache/19c3/939497c6221d1fe36f448846e91c205db4daeb45b09fe17748a2109c20f0d9c3.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/1b28/c7f7eb1dc49311acc77de285c198822e617eff82b70aeb6501d69b7f50d25b28.jpg",
+      "PackagePath": "staticwebassets/is_cache/1b28/c7f7eb1dc49311acc77de285c198822e617eff82b70aeb6501d69b7f50d25b28.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/1cba/393f32d25a1dfeefd9032447707d987df14e1636389a17c87d2c077045a73cba.jpg",
+      "PackagePath": "staticwebassets/is_cache/1cba/393f32d25a1dfeefd9032447707d987df14e1636389a17c87d2c077045a73cba.jpg"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/0/00000360424688750916.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/0/00000360424688750916.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/0/00000363209112692166.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/0/00000363209112692166.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/4/00000363209496009083.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/4/00000363209496009083.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/5/00000105015399680958.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/5/00000105015399680958.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/5/00000363209112699750.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/5/00000363209112699750.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/6/00000080889402019500.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/6/00000080889402019500.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/6/00000363209112685500.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/6/00000363209112685500.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/is_cache/db/7/00000363209112705916.metastore",
+      "PackagePath": "staticwebassets/is_cache/db/7/00000363209112705916.metastore"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/ExpressiveAnnotations.js",
+      "PackagePath": "staticwebassets/js/ExpressiveAnnotations.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/ExpressiveAnnotations.min.js",
+      "PackagePath": "staticwebassets/js/ExpressiveAnnotations.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/ExpressiveAnnotations.js",
+      "PackagePath": "staticwebassets/js/admin/ExpressiveAnnotations.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/ExpressiveAnnotations.min.js",
+      "PackagePath": "staticwebassets/js/admin/ExpressiveAnnotations.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/filter.datatables.js",
+      "PackagePath": "staticwebassets/js/admin/filter.datatables.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/qrcode.min.js",
+      "PackagePath": "staticwebassets/js/admin/qrcode.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/script.js",
+      "PackagePath": "staticwebassets/js/admin/script.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/site.js",
+      "PackagePath": "staticwebassets/js/admin/site.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/spark.datatables.js",
+      "PackagePath": "staticwebassets/js/admin/spark.datatables.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/spark.datatables.min.js",
+      "PackagePath": "staticwebassets/js/admin/spark.datatables.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/spark.dropzone.js",
+      "PackagePath": "staticwebassets/js/admin/spark.dropzone.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/spark.dropzone.min.js",
+      "PackagePath": "staticwebassets/js/admin/spark.dropzone.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/spark.froala.js",
+      "PackagePath": "staticwebassets/js/admin/spark.froala.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/spark.froala.min.js",
+      "PackagePath": "staticwebassets/js/admin/spark.froala.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/admin/sweetalert.min.js",
+      "PackagePath": "staticwebassets/js/admin/sweetalert.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/bootstrap-birthday.min.js",
+      "PackagePath": "staticwebassets/js/bootstrap-birthday.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/bootstrap-birthday.min.min.js",
+      "PackagePath": "staticwebassets/js/bootstrap-birthday.min.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dashboard_charts/chart1.js",
+      "PackagePath": "staticwebassets/js/dashboard_charts/chart1.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dashboard_charts/chart2.js",
+      "PackagePath": "staticwebassets/js/dashboard_charts/chart2.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dashboard_charts/chart3.js",
+      "PackagePath": "staticwebassets/js/dashboard_charts/chart3.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/Categories.js",
+      "PackagePath": "staticwebassets/js/dt/Categories.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/Expenses.js",
+      "PackagePath": "staticwebassets/js/dt/Expenses.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/Products.js",
+      "PackagePath": "staticwebassets/js/dt/Products.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/WarehouseTransaction.js",
+      "PackagePath": "staticwebassets/js/dt/WarehouseTransaction.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/Warehouses.js",
+      "PackagePath": "staticwebassets/js/dt/Warehouses.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/invoices.js",
+      "PackagePath": "staticwebassets/js/dt/invoices.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/logHistory.js",
+      "PackagePath": "staticwebassets/js/dt/logHistory.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/loginHistory.js",
+      "PackagePath": "staticwebassets/js/dt/loginHistory.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/sales_invoices.js",
+      "PackagePath": "staticwebassets/js/dt/sales_invoices.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/stakeholders_transactions.js",
+      "PackagePath": "staticwebassets/js/dt/stakeholders_transactions.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/dt/treasury_transactions.js",
+      "PackagePath": "staticwebassets/js/dt/treasury_transactions.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/front/spark.dropzone.js",
+      "PackagePath": "staticwebassets/js/front/spark.dropzone.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/jquery-gmaps-latlon-picker.js",
+      "PackagePath": "staticwebassets/js/jquery-gmaps-latlon-picker.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/jquery-gmaps-latlon-picker.min.js",
+      "PackagePath": "staticwebassets/js/jquery-gmaps-latlon-picker.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/jquery.sticky-sidebar.min.js",
+      "PackagePath": "staticwebassets/js/jquery.sticky-sidebar.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/jquery.sticky.js",
+      "PackagePath": "staticwebassets/js/jquery.sticky.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/jquery.sticky.min.js",
+      "PackagePath": "staticwebassets/js/jquery.sticky.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/main_enums.js",
+      "PackagePath": "staticwebassets/js/main_enums.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/script.js",
+      "PackagePath": "staticwebassets/js/script.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/site.js",
+      "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/spark.datatables.js",
+      "PackagePath": "staticwebassets/js/spark.datatables.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/spark.datatables.min.js",
+      "PackagePath": "staticwebassets/js/spark.datatables.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/spark.dropzone.js",
+      "PackagePath": "staticwebassets/js/spark.dropzone.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/spark.dropzone.min.js",
+      "PackagePath": "staticwebassets/js/spark.dropzone.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/spark.froala.js",
+      "PackagePath": "staticwebassets/js/spark.froala.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/spark.froala.min.js",
+      "PackagePath": "staticwebassets/js/spark.froala.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/sticky-sidebar.min.js",
+      "PackagePath": "staticwebassets/js/sticky-sidebar.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/sweetalert2@11.js",
+      "PackagePath": "staticwebassets/js/sweetalert2@11.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/sweetalert2@8.js",
+      "PackagePath": "staticwebassets/js/sweetalert2@8.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/tagify.min.js",
+      "PackagePath": "staticwebassets/js/tagify.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/js/tagify.polyfills.min.js",
+      "PackagePath": "staticwebassets/js/tagify.polyfills.min.js"
+    },
+    {
+      "Id": "/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/wwwroot/pdf_templates/qr_template.pdf",
+      "PackagePath": "staticwebassets/pdf_templates/qr_template.pdf"
+    },
+    {
+      "Id": "obj/Release/net7.0/staticwebassets/msbuild.Admin.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj/Release/net7.0/staticwebassets/msbuild.Admin.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Release/net7.0/staticwebassets/msbuild.build.Admin.props",
+      "PackagePath": "build\\Admin.props"
+    },
+    {
+      "Id": "obj/Release/net7.0/staticwebassets/msbuild.buildMultiTargeting.Admin.props",
+      "PackagePath": "buildMultiTargeting\\Admin.props"
+    },
+    {
+      "Id": "obj/Release/net7.0/staticwebassets/msbuild.buildTransitive.Admin.props",
+      "PackagePath": "buildTransitive\\Admin.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

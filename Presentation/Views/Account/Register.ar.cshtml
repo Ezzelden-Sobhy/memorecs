@@ -1,0 +1,146 @@
+﻿@model Application.ViewModels.AccountViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+    ViewData["MenuFooter"] = "false";
+var returnUrl = (string?)ViewData["ReturnUrl"];
+    
+}
+
+<div class="account__page min-vh-100 bg-gradient d-flex align-items-center justify-content-center position-relative">
+    <div class="account__bg position-absolute top-0 start-0 w-100 min-vh-100">
+        <img src="~/images/signup-bg.png?w=1920&h=1080&mode=crop" class="img-fluid min-vh-100 w-100 object-fit-cover" />
+    </div>
+    <div class="row w-100 justify-content-center g-0">
+        <div class="col-xl-5 col-lg-6 col-md-8 col-11">
+            <div class="px-lg-70 px-md-50 px-30 py-lg-100 py-md-50 py-30 my-lg-0 my-50 bg-white rounded-30 shadow-lg d-flex flex-column justify-content-between gap-50">
+                <div>
+                    <div class="heading mb-30">
+                        <h2 class="text-secondary">إنشاء حساب  <span class="text-primary line">جديد!</span></h2>
+                    </div>
+                    <p>
+                        قم بإنشاء حساب للاستمتاع بجميع ميزات <strong class="text-primary">خدمتنا</strong>
+                    </p>
+                </div>
+                
+                <form asp-action="Register"  asp-route-returnUrl="@returnUrl"  method="post">
+                    <div class="row">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger my-10"></div>
+
+                        <div class=" col-lg-12 mb-30">
+                            <div class="form-group position-relative d-flex flex-column gap-10">
+                                <label asp-for="FullName">الاسم الكامل</label>
+                                <input type="text" asp-for="FullName" class="form-control"/>
+                                <small><span asp-validation-for="FullName" class="form-text text-danger"></span></small>
+                            </div>
+                        </div>
+
+                        <div class=" col-xl-6 col-lg-12 mb-30">
+                            <div class="form-group position-relative d-flex flex-column gap-10">
+                                <label asp-for="Email" >البريد الإلكتروني</label>
+                                <input asp-for="Email"  class="form-control"/>
+                                <small><span asp-validation-for="Email" class="form-text text-danger"></span></small>
+                            </div>
+                        </div>
+                        
+                        <div class=" col-xl-6 col-lg-12 mb-30">
+                            <div class="form-group position-relative d-flex flex-column gap-10">
+                                <label asp-for="Mobile" >رقم الهاتف</label>
+                                <input asp-for="Mobile"  class="form-control"/>
+                                <small><span asp-validation-for="Mobile" class="form-text text-danger"></span></small>
+                            </div>
+                        </div>
+                        
+                        <div class=" col-xl-6 col-lg-12 mb-30">
+                            <div class="form-group position-relative d-flex flex-column gap-10">
+                                <label asp-for="Password" >كلمة المرور</label>
+                                <input asp-for="Password"  class="form-control"/>
+                                <small><span asp-validation-for="Password" class="form-text text-danger"></span></small>
+                            </div>
+                        </div>
+                        
+                        <div class=" col-xl-6 col-lg-12 mb-30">
+                            <div class="form-group position-relative d-flex flex-column gap-10">
+                                <label asp-for="ConfirmPassword" >تأكيد كلمة المرور</label>
+                                <input asp-for="ConfirmPassword"  class="form-control"/>
+                                <small><span asp-validation-for="ConfirmPassword" class="form-text text-danger"></span></small>
+                            </div>
+                        </div>
+                        <div class="form-group col-12">
+                            @(Html.Recaptcha<RecaptchaV3HiddenInput>(RecaptchaSettings?.Value))
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" id="form_btn" class="btn btn-primary w-100 d-flex align-items-center justify-content-between gap-10 mt-30">
+                                <span>إنشاء</span>
+                                <span class="icon">
+                                    <img src="/images/arrow-right.svg" alt="arrow" width="10">
+                                </span>
+                            </button>
+                            <p class="text-center mt-15 mb-10">
+                                <small>لديك حساب بالفعل <a asp-action="Login"  asp-route-returnUrl="@returnUrl"  asp-controller="Account" asp-route-language="en" class="text-primary text-decoration-underline">سجل الدخول</a></small>
+                            </p>
+                        </div>
+                    </div>
+                </form>
+                
+                @* <div class="d-flex align-items-center gap-10"> *@
+                @*     <hr class="w-100" /> *@
+                @*     <small>or</small> *@
+                @*     <hr class="w-100" /> *@
+                @* </div> *@
+                @* <div> *@
+                @*     <button type="button" id="form_btn" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-30 mt-15 position-relative"> *@
+                @*         <span class="position-absolute top-50 start-0 ps-10 translate-middle-y"> *@
+                @*             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="35" height="35" viewBox="0 0 48 48"> *@
+                @*                 <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path> *@
+                @*                 <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path> *@
+                @*                 <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path> *@
+                @*                 <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path> *@
+                @*             </svg> *@
+                @*         </span> *@
+                @*         <span>Continue with Google</span> *@
+                @*     </button> *@
+                @*     <button type="button" id="form_btn" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-30 mt-15 position-relative"> *@
+                @*         <span class="position-absolute top-50 start-0 ps-10 translate-middle-y"> *@
+                @*             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="35" height="35" viewBox="0 0 48 48"> *@
+                @*                 <path fill="#039be5" d="M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5Z"></path> *@
+                @*                 <path fill="#fff" d="M26.572,29.036h4.917l0.772-4.995h-5.69v-2.73c0-2.075,0.678-3.915,2.619-3.915h3.119v-4.359c-0.548-0.074-1.707-0.236-3.897-0.236c-4.573,0-7.254,2.415-7.254,7.917v3.323h-4.701v4.995h4.701v13.729C22.089,42.905,23.032,43,24,43c0.875,0,1.729-0.08,2.572-0.194V29.036z"></path> *@
+                @*             </svg> *@
+                @*         </span> *@
+                @*         <span>Continue with Facebook</span> *@
+                @*     </button> *@
+                @* </div> *@
+                
+            </div>
+        </div>
+        <div class="col-xl-7 col-lg-6 d-lg-block d-none"></div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdIohUqAAAAAJCb5BUOgHPl42RPafubFXw_G4SP"></script>
+    <script>
+        function reloadloadRecaptcha() {
+            if (typeof grecaptcha !== "undefined") {
+                grecaptcha.ready(function () {
+                    grecaptcha
+                        .execute("6LdIohUqAAAAAJCb5BUOgHPl42RPafubFXw_G4SP", {
+                            action: "homepage",
+                        })
+                        .then(function (token) {
+                            if ($("#g-recaptcha-response").length > 0) {
+                                document.getElementById("g-recaptcha-response").value = token;
+                            }
+                        });
+                });
+            }
+        }
+
+        $(function () {
+            reloadloadRecaptcha()
+        });
+    </script>
+
+}

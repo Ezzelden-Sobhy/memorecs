@@ -1,0 +1,26 @@
+﻿@using Application.ViewModels.Product;
+@model ProductFilter
+@{
+    var CountriesSelectList = ViewBag.Categories as SelectList;
+}
+<form id="Products_filter_frm">
+    <div class="row mt-3">
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Category"></label>
+                <select id="CountrySelect1" class="form-control select2" asp-for="Category" asp-items="CountriesSelectList">
+                    <option value="">Select Category</option> 
+                </select>
+                <span class="text-danger" asp-validation-for="Category"></span>
+            </div>
+        </div>
+
+    
+
+    </div>
+    <div class="d-flex  justify-content">
+        <button class="btn btn-primary btn-sm" type="submit" id="Products_filter_btn">Search</button>
+    </div>
+
+</form>

@@ -1,0 +1,88 @@
+﻿ @model TreasuryInfoVM
+@{
+    ViewData["Title"] = _localizer["Manage Treasury"];
+
+}
+
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+        <div class="card-body bg-white p-4">
+            <div class="restaurant-header">
+
+
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <small>Balance</small>
+                        <div class="font-weight-bold mt-2">@Model?.Balance</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <small>Last Balance</small>
+                        <div class="font-weight-bold mt-2">@Model?.LastBalance</div>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+        <div class="card-body bg-white mt-5">
+            <div class="card-header nav-tabs nav-tabs-left mt-5 mb-3">
+                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="pills-treasury-transactions-tab" data-toggle="pill" href="#pills-treasury-transactions" role="tab" aria-controls="pills-treasury-transactions" aria-selected="true">Transactions</a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-treasury-transactions" role="tabpanel" aria-labelledby="pills-treasury-transactions-tab">
+
+                    <div class="card-body">
+                        <partial name="_ManageTreasuryFilter" model="new ManageTreasuryFilter()" />
+
+                        <div class="row">
+                            <div class="col-12 table__files ">
+                                <div class="d-flex align-items-center flex-wrap justify-content-end my-0 mr-3">
+                                    <a asp-action="Create" class="btn btn-primary btn-create btn-sm my_btn">Create Transaction</a>
+
+                                </div>
+                                <div class="table-fix scroll-x">
+                                    @Html.AntiForgeryToken()
+                                    <jquery-datatables id="treasury_transactions_dt"
+                                                       class="table table-striped table-bordered w-100"
+                                                       model="@(new TreasuryTransactionDatatableVM())"
+                                                       thead-class="text-center"
+                                                       enable-searching="true"
+                                                       search-row-th-class="p-0"
+                                                       search-input-class="form-control form-control-sm"
+                                                       search-input-style=""
+                                                       search-input-placeholder-prefix="Search">
+                                    </jquery-datatables>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/main_enums.js" asp-append-version="true"></script>
+
+    <script src="~/js/dt/treasury_transactions.js" asp-append-version="true"></script>
+}
+

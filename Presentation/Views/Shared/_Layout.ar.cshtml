@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+    @await Html.PartialAsync("_Seo")
+
+    @RenderSection("Links", required: false)
+
+    <link href="@Config.AssetsDomain/lib/front/animate/animate.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/lightGallery-master/css/lightgallery-bundle.min.css" />
+    <link href="~/css/ar/styles.min.css" rel="stylesheet" />
+
+</head>
+
+<body dir="rtl">
+    <div class="wrap">
+        @if (ViewData["Title"] != null && (ViewData["MenuFooter"] == null || ViewData["MenuFooter"].ToString() != "false"))
+        {
+            <partial name="_Navbar" />
+        }
+        @if (ViewData["Title"] != null && (ViewData["HomeBanner"] == null || ViewData["HomeBanner"].ToString() != "false"))
+        {
+        }
+        else
+        {
+            <partial name="_InternalBanner" />
+        }
+        @RenderBody()
+    </div>
+    @if (ViewData["Title"] != null && (ViewData["MenuFooter"] == null || ViewData["MenuFooter"].ToString() != "false"))
+    {
+        <partial name="_Footer" />
+    }
+    <script src="@Config.AssetsDomain/lib/front/jquery/dist/jquery.min.js"></script>
+    <script src="@Config.AssetsDomain/lib/front/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/lightGallery-master/lightgallery.umd.js"></script>
+    <script src="~/lib/lightGallery-master/plugins/zoom/lg-zoom.umd.js"></script>
+    <script src="~/lib/lightGallery-master/plugins/thumbnail/lg-thumbnail.umd.js"></script>
+    <script src="@Config.AssetsDomain/js/front/scripts/scripts.js"></script>
+
+
+    @RenderSection("Scripts", required: false)
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    </script>
+    <script>
+        if (typeof WOW !== 'undefined') {
+            new WOW().init();
+            var wows = document.getElementsByClassName('wow');
+            for (var i = 0; i < wows.length; i++) {
+                wows[i].style.visibility = 'hidden';
+            }
+        }
+    </script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/js/service-worker.ar.js')
+                .then(() => console.log('[Service Worker] Registered'))
+                .catch(error => console.log('[Service Worker] Registration failed', error));
+        }
+    </script>
+
+</body>
+
+</html>

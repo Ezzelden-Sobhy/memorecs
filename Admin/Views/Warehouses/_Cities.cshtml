@@ -1,0 +1,6 @@
+﻿@model Application.ViewModels.Warehouse.WarehouseVM
+
+<select class="form-control" asp-for="CityId" asp-items="@ViewBag.Cities">
+    <option value=""> Select City</option>
+</select>
+<input type="hidden" id="city_Id" value="@Model?.CityId"/>

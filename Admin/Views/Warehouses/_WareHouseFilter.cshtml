@@ -1,0 +1,28 @@
+﻿@model WareHouseFilter
+@{
+    var CountriesSelectList = ViewBag.Countries as SelectList;
+}
+<form id="WareHouses_frm_filter">
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Countries"></label>
+                <select id="countriesIds" class="form-control select2" asp-for="Countries" asp-items="CountriesSelectList"></select>
+                <span class="text-danger" asp-validation-for="Countries"></span>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Cities"></label>
+                <select id="citiesIds" class="form-control select2" asp-for="Cities" multiple="multiple"></select>
+                <span class="text-danger" asp-validation-for="Cities"></span>
+            </div>
+        </div>
+
+    </div>
+    <div class="d-flex  justify-content">
+        <button class="btn btn-primary btn-sm" type="submit" id="search_WareHouse_filter_btn">Search</button>
+    </div>
+
+</form>

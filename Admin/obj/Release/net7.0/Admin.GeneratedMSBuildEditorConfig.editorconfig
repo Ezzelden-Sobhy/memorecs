@@ -1,0 +1,781 @@
+is_global = true
+build_property.TargetFramework = net7.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Admin
+build_property.RootNamespace = Admin
+build_property.ProjectDir = /Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 7.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = true
+build_property.MSBuildProjectDirectory = /Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 7.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Countries/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ291bnRyaWVzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Countries/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ291bnRyaWVzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Countries/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ291bnRyaWVzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/DistributorCustomers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGlzdHJpYnV0b3JDdXN0b21lcnMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Errors/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXJyb3JzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Errors/_LogsPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/QrCode/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUXJDb2RlL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Roles/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Roles/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Roles/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Groups/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvR3JvdXBzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Groups/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvR3JvdXBzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Groups/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvR3JvdXBzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Languages/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2VzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialCategories/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxDYXRlZ29yaWVzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialCategories/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxDYXRlZ29yaWVzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialItemSubjects/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxJdGVtU3ViamVjdHMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialItemSubjects/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxJdGVtU3ViamVjdHMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialItemSubjects/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxJdGVtU3ViamVjdHMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ProductPrices/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdFByaWNlcy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ProductPrices/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdFByaWNlcy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ProductPrices/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdFByaWNlcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Products/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdHMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Products/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdHMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Products/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdHMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Templates/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVGVtcGxhdGVzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Templates/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVGVtcGxhdGVzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Templates/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = 
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVGVtcGxhdGVzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/AboutUs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWJvdXRVcy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/AboutUs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWJvdXRVcy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/AboutUs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWJvdXRVcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9Mb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Banners/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQmFubmVycy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Banners/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQmFubmVycy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Banners/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQmFubmVycy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Blocks/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQmxvY2tzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Blocks/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQmxvY2tzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Blocks/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQmxvY2tzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Categories/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcmllcy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Categories/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcmllcy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Categories/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcmllcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Cities/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2l0aWVzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Cities/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2l0aWVzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Cities/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2l0aWVzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Configurations/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uZmlndXJhdGlvbnMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Configurations/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uZmlndXJhdGlvbnMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Configurations/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uZmlndXJhdGlvbnMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/DistributorCustomers/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGlzdHJpYnV0b3JDdXN0b21lcnMvRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/DistributorCustomers/_DistributorClientsPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGlzdHJpYnV0b3JDdXN0b21lcnMvX0Rpc3RyaWJ1dG9yQ2xpZW50c1ByaW50VGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/DistributorCustomers/_EditCustomerQrCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGlzdHJpYnV0b3JDdXN0b21lcnMvX0VkaXRDdXN0b21lclFyQ29kZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/DistributorCustomers/_GenerateCustomerQrCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGlzdHJpYnV0b3JDdXN0b21lcnMvX0dlbmVyYXRlQ3VzdG9tZXJRckNvZGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Errors/_ErrorsPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXJyb3JzL19FcnJvcnNQcmludFRhYmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Expense/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXhwZW5zZS9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Expense/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXhwZW5zZS9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Expense/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXhwZW5zZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Expense/_ExpenseFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXhwZW5zZS9fRXhwZW5zZUZpbHRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Feedback/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmVlZGJhY2svSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Home/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9EYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/ManageInvoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvTWFuYWdlSW52b2ljZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_InvoiceDisplayExcel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX0ludm9pY2VEaXNwbGF5RXhjZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_InvoiceItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX0ludm9pY2VJdGVtcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_InvoicesFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX0ludm9pY2VzRmlsdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_ItemInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX0l0ZW1JbmZvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_ItemPartialyDamagedAndAccepted.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX0l0ZW1QYXJ0aWFseURhbWFnZWRBbmRBY2NlcHRlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_ReferenceInvoices.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX1JlZmVyZW5jZUludm9pY2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_UploadModifiedItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX1VwbG9hZE1vZGlmaWVkSXRlbXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Invoices/_WarehouseItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZXMvX1dhcmVob3VzZUl0ZW1zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/InvoiceTransactions/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZVRyYW5zYWN0aW9ucy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/InvoiceTransactions/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSW52b2ljZVRyYW5zYWN0aW9ucy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Languages/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2VzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Languages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2VzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Leads/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGVhZHMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Leads/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGVhZHMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Leads/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGVhZHMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Leads/_Cities.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGVhZHMvX0NpdGllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Logs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9ncy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Logs/_LogsPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9ncy9fTG9nc1ByaW50VGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Manage/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlL0NoYW5nZVBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Manage/_StatusMessage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlL19TdGF0dXNNZXNzYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Manage/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlL19WaWV3SW1wb3J0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageStakeholders/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlU3Rha2Vob2xkZXJzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageStakeholders/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlU3Rha2Vob2xkZXJzL0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageStakeholders/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlU3Rha2Vob2xkZXJzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageStakeholders/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlU3Rha2Vob2xkZXJzL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageStakeholders/_StakeHoldersFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlU3Rha2Vob2xkZXJzL19TdGFrZUhvbGRlcnNGaWx0ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageTreasury/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlVHJlYXN1cnkvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageTreasury/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlVHJlYXN1cnkvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ManageTreasury/_ManageTreasuryFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWFuYWdlVHJlYXN1cnkvX01hbmFnZVRyZWFzdXJ5RmlsdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialCategories/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxDYXRlZ29yaWVzL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialItems/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxJdGVtcy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialItems/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxJdGVtcy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/MaterialItems/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWF0ZXJpYWxJdGVtcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Partners/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGFydG5lcnMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/PatnerRegistration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGF0bmVyUmVnaXN0cmF0aW9uL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Products/_ProductFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdHMvX1Byb2R1Y3RGaWx0ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/ProductSettings/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHJvZHVjdFNldHRpbmdzL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/QrCode/_Filter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUXJDb2RlL19GaWx0ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/QrCode/_QRCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUXJDb2RlL19RUkNvZGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Records/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjb3Jkcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Records/OldIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjb3Jkcy9PbGRJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Records/_QRCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjb3Jkcy9fUVJDb2RlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/Components/InitFloara/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0NvbXBvbmVudHMvSW5pdEZsb2FyYS9EZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/Color.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvQ29sb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/FileUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvRmlsZVVwbG9hZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/FileVideoUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvRmlsZVZpZGVvVXBsb2FkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/Location.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvTG9jYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/Map.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvTWFwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/PicUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvUGljVXBsb2FkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/PNGUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvUE5HVXBsb2FkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/RegisterLink.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvUmVnaXN0ZXJMaW5rLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/DisplayTemplates/Video.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Rpc3BsYXlUZW1wbGF0ZXMvVmlkZW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/BirthDate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9CaXJ0aERhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Color.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9Db2xvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Date.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9EYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/DateTime.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9EYXRlVGltZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Editor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9FZGl0b3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/FileUploader.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9GaWxlVXBsb2FkZXIuYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/FileUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9GaWxlVXBsb2FkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Icon.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9JY29uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Iframe.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9JZnJhbWUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Location.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9Mb2NhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Map.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9NYXAuYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Map.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9NYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/MiniEditor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9NaW5pRWRpdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/MultiUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9NdWx0aVVwbG9hZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/PicUploader.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9QaWNVcGxvYWRlci5hci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/PicUploader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9QaWNVcGxvYWRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/RangeDate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9SYW5nZURhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/StartDate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9TdGFydERhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Tag.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UYWcuYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Tag.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UYWcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Tagify.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UYWdpZnkuYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Tagify.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UYWdpZnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Textarea.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UZXh0YXJlYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Time.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UaW1lLmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Time.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9UaW1lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Video.ar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9WaWRlby5hci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/EditorTemplates/Video.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0VkaXRvclRlbXBsYXRlcy9WaWRlby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/_main-header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19tYWluLWhlYWRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/_main-sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19tYWluLXNpZGViYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/_MiniLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19NaW5pTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Steps/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RlcHMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Steps/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RlcHMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Steps/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3RlcHMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Templates/_MaterialItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVGVtcGxhdGVzL19NYXRlcmlhbEl0ZW1zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/CreateDistributor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvQ3JlYXRlRGlzdHJpYnV0b3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/Distributors.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvRGlzdHJpYnV0b3JzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/EditDistributor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvRWRpdERpc3RyaWJ1dG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/_DistributorsPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvX0Rpc3RyaWJ1dG9yc1ByaW50VGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/_LogsHistoryPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvX0xvZ3NIaXN0b3J5UHJpbnRUYWJsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Users/_UsersPrintTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXNlcnMvX1VzZXJzUHJpbnRUYWJsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseItems/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlSXRlbXMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseItems/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlSXRlbXMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseItems/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlSXRlbXMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseProductGenerateQRCodeRequests/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlUHJvZHVjdEdlbmVyYXRlUVJDb2RlUmVxdWVzdHMvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseProductGenerateQRCodeRequests/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlUHJvZHVjdEdlbmVyYXRlUVJDb2RlUmVxdWVzdHMvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseProductGenerateQRCodeRequests/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlUHJvZHVjdEdlbmVyYXRlUVJDb2RlUmVxdWVzdHMvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Warehouses/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlcy9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Warehouses/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlcy9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Warehouses/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlcy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Warehouses/_Cities.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlcy9fQ2l0aWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Warehouses/_CitiesMultipleDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlcy9fQ2l0aWVzTXVsdGlwbGVEcm9wZG93bi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Warehouses/_WareHouseFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlcy9fV2FyZUhvdXNlRmlsdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseTransactions/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlVHJhbnNhY3Rpb25zL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/WarehouseTransactions/_wareHouseTransFilter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvV2FyZWhvdXNlVHJhbnNhY3Rpb25zL193YXJlSG91c2VUcmFuc0ZpbHRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/ezzelden/Work/ezz/WORK/DEVE/Workspace/Projects/DEVE/TakenShot_Site/Admin/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-cynhs8w82v

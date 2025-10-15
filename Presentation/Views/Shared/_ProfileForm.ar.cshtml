@@ -1,0 +1,29 @@
+﻿<form>
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-6 col-md-8 col-11">
+            <div class="bg-white rounded-30 shadow p-30 mt-100">
+                <div class="form-group position-relative d-flex flex-column gap-10">
+                    <label>الاسم الكامل</label>
+                    <input type="text" readonly class="form-control border" value="@ViewBag.Name" />
+                    <small><span class="form-text text-danger"></span></small>
+                </div>
+                <div class="form-group position-relative d-flex flex-column gap-10">
+                    <label> البريد الإلكتروني</label>
+                    <input type="text" readonly class="form-control border" value="@ViewBag.Email" />
+                    <small><span class="form-text text-danger"></span></small>
+                </div>
+                <div class="form-group position-relative d-flex flex-column gap-10">
+                    <label>رقم التليفون</label>
+                    <input type="text" readonly class="form-control border" value="@ViewBag.PhoneNumber" />
+                    <small><span class="form-text text-danger"></span></small>
+                </div>
+                <button type="button" id="form_btn" class="btn btn-primary me-auto d-flex align-items-center gap-10 mt-30">
+                    <span>تعديل المعلومات</span>
+                    <span class="icon">
+                        <img src="~/images/arrow-right.svg" alt="arrow" width="10" />
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</form>

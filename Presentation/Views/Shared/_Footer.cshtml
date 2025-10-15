@@ -1,0 +1,126 @@
+﻿@using Domain.Models
+@inject IConfigurationService _configurationService
+@inject IBlockService _blockService
+
+@{
+
+    var configuration = await _configurationService.GetFirstConfigurationAsync();
+    var isTermsExist = await _blockService.BlockAnyAsync(Domain.Models.Constants.BlockType.Terms);
+    var isPrivacyExist = await _blockService.BlockAnyAsync(Domain.Models.Constants.BlockType.Privacy);
+
+}
+@if (ViewData["Title"] != "Contact Us")
+{
+    <div class="contact__section wow animate__animated animate__slideInUp">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-10 col-lg-11 mx-auto">
+                    <div class="p-30 bg-gradient rounded-30">
+                        <div class="d-flex flex-wrap gap-30 align-items-center justify-content-md-between justify-content-center">
+                            <div class="d-flex text-white flex-column text-md-start text-center gap-20">
+                                <div>Do you have any question?</div>
+                                <div class="heading">
+                                    <h3 class="fw-bolder">Let’s Message Us</h3>
+                                </div>
+                            </div>
+                            <a asp-action="Index" asp-controller="Contact" asp-route-language="en" class="btn btn-white border-primary d-flex align-items-center gap-10">
+                                <span class="text-primary">Contact Us</span>
+                                <span class="icon bg-primary">
+                                    <img src="~/images/arrow-right.svg" alt="arrow" width="10" class="filter" />
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<footer class="footer pt-50 pb-30 wow animate__animated animate__slideInUp">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-10 col-lg-11 mx-auto">
+                <div class="row justify-content-between">
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-lg-column flex-md-row flex-column align-items-md-start align-items-center justify-content-between gap-20">
+                            <a asp-action="Index" asp-controller="Home" asp-route-language="en">
+                                <img src="~/images/logo.svg" alt="takenshot" width="150" />
+                            </a>
+                            @if (configuration != null)
+                            {
+                                <a href="mailto:@configuration.DefaultEmail" class="h4 fw-bold text-secondary">@configuration.DefaultEmail</a>
+                                <a href="tel:@configuration.PhoneNumber" class="h4 fw-bold text-secondary">@configuration.PhoneNumber</a>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-5 mt-lg-0 mt-50">
+                        <div class="d-flex gap-30">
+                            <div class="d-flex flex-column gap-20">
+                                <div class="h4 fw-bold text-secondary">Pages</div>
+                                <div class="links d-flex flex-wrap gap-20">
+                                    <a asp-action="Index" asp-controller="Home" asp-route-language="en">Home</a>
+                                    <a asp-action="Index" asp-controller="About" asp-route-language="en">About Us</a>
+                                    <a asp-action="Index" asp-controller="Partners" asp-route-language="en">Partners</a>
+                                    <a asp-action="Index" asp-controller="Contact" asp-route-language="en">Contact Us</a>
+                                </div>
+                            </div>
+
+                            @if (configuration != null && (
+                            configuration.Facebook != null ||
+                            configuration.Twitter != null ||
+                            configuration.Instagram != null ||
+                            configuration.Tiktok != null
+                            ))
+                            {
+                                <div class="d-flex flex-column gap-20">
+                                    <div class="h4 fw-bold text-secondary">Social Media</div>
+                                    <div class="links d-flex flex-wrap gap-20">
+                                        @if (configuration.Facebook != null)
+                                        {
+                                            <a href="@configuration.Facebook" target="_blank">Facebook</a>
+                                        }
+                                        @if (configuration.Twitter != null)
+                                        {
+                                            <a href="@configuration.Twitter" target="_blank">Twitter</a>
+                                        }
+                                        @if (configuration.Instagram != null)
+                                        {
+                                            <a href="@configuration.Instagram" target="_blank">Instagram</a>
+                                        }
+                                        @if (configuration.Tiktok != null)
+                                        {
+                                            <a href="@configuration.Tiktok" target="_blank">Tiktok</a>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <hr class="my-30" />
+                    </div>
+                    <div class="col-12">
+                        <div class="row">
+                            <div class="col-md-6 text-md-start text-center">
+                                Copyright © <span>@Extantion.GetWebsiteYear(2024)</span>. All Right Reserved
+                            </div>
+                            <div class="col-md-6 text-md-end text-center mt-md-0 mt-30">
+                                <div class="links d-flex justify-content-end gap-20">
+                                    @if (isTermsExist)
+                                    {
+                                        <a asp-action="Terms" asp-controller="Home" asp-route-language="en">Terms & Conditions</a>
+                                    }
+
+                                    @if (isPrivacyExist)
+                                    {
+                                        <a asp-action="Privacy" asp-controller="Home" asp-route-language="en">Privacy Policy</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

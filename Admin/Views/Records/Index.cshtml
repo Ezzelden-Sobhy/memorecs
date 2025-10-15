@@ -1,0 +1,453 @@
+﻿@model Application.ViewModels.Record.RecordVM
+
+@{
+
+    ViewData["Title"] = _localizer["Records"];
+    var invoiceItemId = Html.GetId("invoiceItemId");
+    var invoiceId = Html.GetId("invoiceId");
+    var controller = Html.Controller();
+}
+
+
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+
+        <div class="card-body">
+            <div class="w-100 text-right">
+                <a asp-action="ManageInvoice" asp-controller="Invoices"  asp-route-id="@invoiceId" class=" btn btn-dark  btn-sm">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                    <span> @_localizer["Back"]</span>
+                </a>
+                
+                <a asp-action="DownloadQrCodes" asp-controller="Records"  asp-route-invoiceId="@invoiceId" asp-route-invoiceItemId="@invoiceItemId" class=" btn btn-primary  btn-sm">
+                    <span> @_localizer["Download All Valid Qr Codes"]</span>
+                </a>
+            </div>
+           
+            <div class="table-fix scroll-x">
+                <form id="form_unassign">
+
+                    @Html.AntiForgeryToken()
+                @Html.AntiForgeryToken()
+                <jquery-datatables id="record"
+                                   class=" table table-striped table-bordered"
+                                   model="@Model"
+                                   thead-class="text-center"
+                                   enable-searching="true"
+                                   search-row-th-class="p-0"
+                                   search-input-class="form-control form-control-sm"
+                                   search-input-style=""
+                                   search-input-placeholder-prefix="Search">
+                </jquery-datatables>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+    
+</div>
+
+<div class="modal fade" id="qrcodeModel" tabindex="-1" role="diarecord" aria-labelledby="qrcodeModelLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="qrcodeModelLabel">QR Code</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <span class="fa fa-refresh fa-spin d-none qr_spiner"></span>
+                <div id="qr_div">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+    <script>
+        $(function (){
+            $("#qrcodeModel").on("show.bs.modal", function (e) {
+                        $(".qr_spiner").removeClass("d-none")
+                        $("#qr_div").html("");
+
+                        var button = $(e.relatedTarget);
+                        var id = button.data('id');
+                        var url = "/@Html.Controller()/GetQrCode/@invoiceId/@invoiceItemId/" + id;
+                        $.get(url, function (data) {
+                            $("#qr_div").html(data);
+                            $(".qr_spiner").addClass("d-none")
+                        });
+                    });
+        })
+    </script>
+
+    <script>
+
+        function rowCheckboxChanged($id,$name){
+            if ($id != null && $id != ""&& $id > 0 ){
+                document.getElementById("all_"+$name).checked = false;
+            }
+
+            var unassigneds = document.getElementsByName($name);
+            if(unassigneds.length > 0){
+                var unassigneds_anyselected = false;
+                for (var i = 0; i < unassigneds.length; i++) {
+                    unassigneds_anyselected= false;
+                    if (unassigneds[i].type == 'checkbox' && unassigneds[i].checked == true ){
+                        unassigneds_anyselected= true;
+                        break;
+                    }
+
+                }
+                if (unassigneds_anyselected){
+                    if ($name == "assigned"){
+                        $(".remove_assigned_reports_table").removeClass("disabled");
+
+                    }else{
+                        $(".add_reports_table").removeClass("disabled");
+
+                    }
+
+                }else{
+                    if ($name == "assigned"){
+                        $(".remove_assigned_reports_table").addClass("disabled");
+
+                    }else{
+                        $(".add_reports_table").addClass("disabled");
+
+                    }
+
+                }
+            }
+        }
+
+        $(() => {
+            var template = "<'d-flex justify-content-between align-items-center my-dt-header 'B<'btn-clean'>>" +
+                "<'overflow-x slim-scroll-w'tr>" +
+                "<'d-flex justify-content-between align-items-center my-dt-footer'lpi>";
+
+            if ($('#record').length !== 0) {
+
+                function loadFinish(data) {
+                    $(".reload_table i").removeClass("fa-spin")
+                }
+                $.fn.dataTable.ext.buttons.reload = {
+                    text: 'Reload',
+                    action: function (e, dt, node, config) {
+                        $(".reload_table i").addClass("fa-spin")
+                        dt.ajax.reload(loadFinish);
+
+                    }
+                };
+
+                function CheckBoxInput($id, $label, $name){
+                    return `<div class="custom-control custom-checkbox my-1 mr-sm-2">
+                             <input class="custom-control-input" onclick="rowCheckboxChanged(${($id > 0 ?$id:0)},'${$name}')" type="checkbox" id="${$name}${($id > 0 ?$id:"")}" name="${$name}" value="${($id > 0 ?$id:"")}" >
+                             <label class="custom-control-label" for="${$name}${($id > 0 ?$id:"")}"> ${$label}</label>
+                           </div>`;
+                }
+                
+                var table = $('#record').DataTable({
+                    language: {
+                        processing: "Loading Data...",
+                        zeroRecords: "No matching records found"
+                    },
+                    processing: true,
+                    serverSide: true,
+                    orderCellsTop: true,
+                    autoWidth: true,
+                    deferRender: true,
+                    lengthMenu: [50, 100, 1000],
+                    order: [[0, "desc"]],
+                    dom: template,
+                    buttons: [
+                        { extend: 'reload', className: 'btn my_btn btn-sm reload_table mx-2', exportOptions: { columns: [$('thead th:not(.noexport):not(:empty)')] }, text: '<i class="fa fa-refresh"></i>' },
+
+                        {
+                            extend: 'excelHtml5', footer: true, filename: 'users', className: 'btn my_btn btn-sm', exportOptions: { columns: [$('thead th:not(.noexport):not(:empty)')] }, text: '@_localizer["excel"]',
+                            action: function (e, dt, node, config) {
+                                window.location.href = "/@controller/RecordsExcel/@invoiceId/@invoiceItemId";
+                            },
+                            init: function (api, node, config) {
+                                $(node).removeClass('dt-button');
+                            }
+
+                        },
+                        {
+                            text: CheckBoxInput(0, "Select All", "all_unassigned"),
+                            className: 'btn my_btn btn-sm ',
+                            action: function ( e, dt, node, config ) {
+                                if (document.getElementById("all_unassigned").checked){
+                                    document.getElementById("all_unassigned").checked = false;
+                                }else{
+                                    document.getElementById("all_unassigned").checked = true;
+                                }
+                                loadUnAssignedCheckBoxs()
+                            }
+                        },
+                        { extend: '', className: 'btn my_btn btn-sm add_reports_table disabled', exportOptions: { columns: [$( 'thead th:not(.noexport):not(:empty)' )] }, text: '<i class="fa fa-file"></i> Switch to printed' },
+
+                    ],
+                    ajax: {
+                        type: "POST",
+                        url: '/@controller/LoadTableInvoiceRecords/@invoiceId/@invoiceItemId',
+                        contentType: "application/json; charset=utf-8",
+                        async: true,
+                        headers: {
+                            "XSRF-TOKEN": document.querySelector('[name="__RequestVerificationToken"]').value
+                        },
+                        data: function (data) {
+                            let additionalValues = [];
+                            data.AdditionalValues = additionalValues;
+
+                            return JSON.stringify(data);
+                        }
+                    },
+                    columns: [
+                        {
+                            data: "Id",
+                            render: function (data, type, row) {
+                                var html = CheckBoxInput(data, "", "unassigned");
+                                return html;
+                            },
+                            name: "co",
+                            sortable: false,
+                            searchable: false
+                        },
+                        {
+                            data: "Id",
+                            name: "eq",
+                        },
+                        {
+                            data: "Printed",
+                            title: "@_localizer["Printed"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                if (data)
+                                    return '<span class="badge badge-success">Printed</span>';
+                                else
+                                    return '<span class="badge dark">Waiting for Printing</span>';
+                            },
+                        },
+                        {
+                            data: "Used",
+                            title: "@_localizer["Used"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                if (data)
+                                    return '<input type="checkbox" checked disabled>';
+                                else
+                                    return '<input type="checkbox" disabled>';
+                            },
+                        },
+                        {
+                            data: "Damaged",
+                            title: "@_localizer["Damaged"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                if (data)
+                                    return '<input type="checkbox" checked disabled>';
+                                else
+                                    return '<input type="checkbox" disabled>';
+                            },
+                        },
+                        {
+                            data: "RecordType",
+                            title: "@_localizer["Record Type"]",
+                            name: "co",
+                           
+                        },
+                        {
+                            data: "RecordVisit",
+                            title: "@_localizer["Record Visit"]",
+                            name: "co",
+                           
+                        },
+                        {
+                            data: "RecordExist",
+                            title: "@_localizer["Record Exist"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                if (data)
+                                    return '<input type="checkbox" checked disabled>';
+                                else
+                                    return '<input type="checkbox" disabled>';
+                            },
+                        },
+                        {
+                            data: "Id",
+                            title: "@_localizer["QR Code"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                return `<button type="button" data-id="${data}" data-toggle="modal" data-target="#qrcodeModel" class="btn btn-dark btn-sm rounded">Show Qr Code</button>`;
+                            },
+                        },
+                        {
+                             data: "RecordDuration",
+                             title: "@_localizer["Record Duration"]",
+                             name: "co",
+                          
+                         },
+                       
+                         {
+                            data: "Id",
+                            title: "@_localizer["Delete all data"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                
+                                 if (row["RecordExist"] && row["RecordType"] === "Voice"){
+                                     return `<button type="button" onclick='DeleteRow("/@controller/JsonRecordDelete/@invoiceId/@invoiceItemId/${data}")'  class="btn btn-danger btn-sm rounded">Delete all data</button>
+                                     <button type="button" onclick='DeleteRow("/@controller/JsonRecordUnlock/@invoiceId/@invoiceItemId/${data}")'  class="btn btn-dark btn-sm rounded">UnLock</button>
+                                     `;
+                                 }
+                                 if (row["RecordExist"] && row["RecordType"] === "URL"){
+                                     return `<button type="button" onclick='DeleteRow("/@controller/JsonRecordDelete/@invoiceId/@invoiceItemId/${data}")'  class="btn btn-danger btn-sm rounded">Delete all data</button>
+                                                                          <button type="button" onclick='DeleteRow("/@controller/JsonRecordUnlock/@invoiceId/@invoiceItemId/${data}")'  class="btn btn-dark btn-sm rounded">UnLock</button>
+
+                                     `;
+                                     
+                                     
+                                 }
+                                return '';
+                            },
+                        },
+                        
+                          {
+                                data: "CreatedByName",
+                                title: "@_localizer["Created By"]",
+                                name: "co",
+                                
+                            },
+                           
+                             {
+                                data: "UpdatedByName",
+                                title: "@_localizer["Updated By"]",
+                                name: "co",
+                                
+                            },
+                           
+                            {
+                                data: "CreatedOnUtc",
+                                title: "@_localizer["CreatedOnUtc"]",
+                                render: function (data, type, row) {
+                                    if (data)
+                                        return window.moment(data).format("DD/MM/YYYY hh:mm a");
+                                    else
+                                        return null;
+                                },
+                                name: "gt",
+                            },
+                            {
+                                data: "UpdatedOnUtc",
+                                title: "@_localizer["UpdatedOnUtc"]",
+                                render: function (data, type, row) {
+                                    if (data)
+                                        return window.moment(data).format("DD/MM/YYYY hh:mm a");
+                                    else
+                                        return null;
+                                },
+                                name: "gt",
+                            },
+                        
+                    ],
+                    fnDrawCallback: function (oSettings) {
+                        document.getElementById("all_unassigned").checked = false;
+                    },
+                });
+
+                table.columns().every(function (index) {
+                    $('#record thead tr:last th:eq(' + index + ') input')
+                        .on('keyup',
+                            function (e) {
+                                if (e.keyCode === 13) {
+                                    table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                                }
+                            });
+                    $('#record thead tr:last th:eq(' + index + ') input')
+                        .on('blur',
+                            function () {
+                                table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                            });
+                    if ($(".btn.my_btn.btn-clean").length > 0) {
+                        $("div.btn-clean").html($(".btn.my_btn.btn-clean"));
+                    }
+                });
+
+
+                $(".add_reports_table").click(function (){
+                    $(this).html(`<i class="fa fa-refresh fa-spin"></i> Switching`)
+                    $(this).addClass("disabled");
+                    var formData = $("#form_unassign").serializeArray();
+                    addReportsToContent($(this),formData);
+                });
+
+                $("#all_unassigned").change(function (){
+                    loadUnAssignedCheckBoxs()
+                });
+
+
+                function loadUnAssignedCheckBoxs(){
+                    var all_unassigned = document.getElementById("all_unassigned");
+                    var unassigneds = document.getElementsByName('unassigned');
+                    if (all_unassigned.checked) {
+                        if(unassigneds.length > 0){
+                            for (var i = 0; i < unassigneds.length; i++) {
+                                if (unassigneds[i].type == 'checkbox')
+                                    unassigneds[i].checked = true;
+                            }
+                            $(".add_reports_table").removeClass("disabled");
+                        }
+
+                    } else {
+                        for (var i = 0; i < unassigneds.length; i++) {
+                            if (unassigneds[i].type == 'checkbox')
+                                unassigneds[i].checked = false;
+                        }
+                        $(".add_reports_table").addClass("disabled");
+
+                    }
+                }
+
+                function addReportsToContent($this,$formData) {
+                    $.ajax({
+                        url: "@Url.Action("SwitchRecordPrinted")/@invoiceId/@invoiceItemId",
+                        data: $formData,
+                        method: "POST",
+                        success: (data) => {
+                            if (data["status"] == "success") {
+                                swal("Success", "Switch to printed successfully", "success");
+                                //$('#Conten_unassign').DataTable().ajax.url( `/Contents/ContentGroup_UnAssignedLoadTable?type=${$("#contentType").val()}&group=${$("#groupType").val()}`).load();
+                                //$('#Conten_assign').DataTable().ajax.url( `/Contents/ContentGroup_AssignedLoadTable?groupReportId=@Model`).load();
+                                //$this.html(`<i class="fa fa-file"></i> Add Reports`)
+                                //$this.addClass("disabled");
+                            }
+                            else {
+                                swal("Failed", "Failed to Switch to printed", "error");
+                                //$this.html(`<i class="fa fa-file"></i> Switch to printed`)
+                                //$this.addClass("disabled");
+                            }
+
+                        },
+                        error: (data) => {
+
+                        },
+
+                    })
+                }
+
+            }
+        });
+    </script>
+}

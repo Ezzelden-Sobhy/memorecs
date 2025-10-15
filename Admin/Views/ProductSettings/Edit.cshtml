@@ -1,0 +1,149 @@
+﻿@model Application.ViewModels.Product.ProductSettingVM
+
+@{
+    ViewData["Title"] = _localizer["Edit"];
+    ViewData["Main"] = _localizer["Products"];
+}
+
+<div class="content-wrapper">
+    <div class="d-flex justify-content-between">
+        <div class="page-title">
+            <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+        </div>
+        <div>
+
+            <a asp-action="Edit" asp-controller="Products" asp-route-id="@Html.GetId("productId")" class="btn btn-secondary small btn-sm">Back</a>
+            <button data-productid="@Html.GetId("productId")" onclick="applyQrCodeSettings(this)" class="btn btn-dark small btn-sm">
+                <i class="fa fa-refresh fa-spin fa-fw d-none"></i> Apply
+            </button>
+        </div>
+
+    </div>
+    <div class="card main-card w-100">
+        <div class="card-body">
+            
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group row">
+                    <label asp-for="ImageCount" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <input asp-for="ImageCount" class="form-control"/>
+                        <small><span asp-validation-for="ImageCount" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="VideoCount" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <input asp-for="VideoCount" class="form-control"/>
+                        <small><span asp-validation-for="VideoCount" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <label asp-for="TimeLimit" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <input asp-for="TimeLimit" class="form-control"/>
+                        <small><span asp-validation-for="TimeLimit" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+                
+                <div class="form-group row">
+                    <label asp-for="RecordEditLimitationType" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="RecordEditLimitationType" asp-items="@Html.GetEnumSelectList<RecordEditLimitationType>()" class="form-control select2"  >
+                            <option value="">Select Edit Limitation Type</option>
+                        </select>
+                        <small><span asp-validation-for="RecordEditLimitationType" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+                
+                
+                <div class="form-group row">
+                    <label asp-for="EditCount" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <input asp-for="EditCount" class="form-control"/>
+                        <small><span asp-validation-for="EditCount" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+
+                
+                <div class="form-group row">
+                    <label asp-for="EditExpirationDays" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <input asp-for="EditExpirationDays" class="form-control"/>
+                        <small><span asp-validation-for="EditExpirationDays" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <label asp-for="Policy" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="Policy" class="form-control select2"  >
+                            <option value="">Select Policy</option>
+                            
+                            <option value="@((int)QrCodeRecordPolicy.SingleOnly)">@QrCodeRecordPolicy.SingleOnly.DisplayName()</option>
+                            <option value="@((int)QrCodeRecordPolicy.MultiOnly)">@QrCodeRecordPolicy.MultiOnly.DisplayName()</option>
+                        </select>
+                        <small><span asp-validation-for="Policy" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="RecordTypes" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="RecordTypes" multiple asp-items="@Html.GetEnumSelectList<RecordType>()" class="form-control select2">
+                        </select>
+                        <small><span asp-validation-for="RecordTypes" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                @Html.HiddenFor(model => model.CreatedById)
+                @Html.HiddenFor(model => model.UpdatedById)
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.ProductId)
+
+                <div class="d-flex justify-content-end">
+                    <input type="submit" class="btn btn-primary" value="@_localizer["Save"]"/>
+                    <a asp-action="Index" asp-controller="Products" class="btn btn-secondary d-inline-block ml-3">@_localizer["Cancel"]</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+      function applyQrCodeSettings($this){
+          $($this).find('.fa-spin').removeClass('d-none');
+          $($this).attr('disabled', true);
+          var productId = $($this).data('productid');
+          $.ajax({
+              type: "POST",
+              url: '/ProductSettings/ApplyQrCodeSettings',
+              data: {productId},
+              success: function (data) {
+                  if (data.status === "success") {
+                      swal(
+                          "QR Settings",
+                          "Settings Applied!",
+                          "success"
+                      );
+                      
+                  } else {
+                      swal("Hurray", "failed to apply the product qr settings", "error");
+                  }
+                  
+                  $($this).find('.fa-spin').addClass('d-none');
+                  $($this).removeAttr('disabled');
+              },
+          });
+      }
+    </script>
+}
+

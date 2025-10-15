@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Voice";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+}
+
+<div class="voice__home--page min-vh-100 d-flex flex-column gap-50 pt-50 text-center">
+    <a asp-action="Index" asp-controller="Home" asp-route-language="en" class="d-inline-block">
+        <img src="@Config.LogoPath" alt="@Config.ProjectName" width="186" />
+    </a>
+    <div class="container">
+        <div class="heading px-50">
+            <h1 class="text-secondary">Turn <span class="text-primary">Moments</span> into <span class="text-primary">Memories</span> with Personalized <span class="text-primary">Gift Cards</span></h1>
+        </div>
+    </div>
+    <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 voice__footer">
+        <div class="waves__sm text-center">
+            <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves" />
+        </div>
+        <a asp-action="Record" asp-controller="Voice" asp-route-language="en" class="d-flex flex-column align-items-center text-white gap-15 btn__record">
+            <div class="icon">
+                <img src="~/images/arrow-record.svg" alt="arrow" width="10" />
+            </div>
+            <div>Ready To Record</div>
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function checkDevice() {
+            var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            if (isMobile) {
+                $(".voice__home--page").fadeIn()
+            } else {
+                $(".voice__home--page").fadeOut()
+            }
+        }
+
+        checkDevice()
+    </script>
+}

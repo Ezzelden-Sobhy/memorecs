@@ -1,0 +1,803 @@
+﻿@model InvoiceVM
+
+@{
+    ViewData["Title"] = _localizer["Manage Invoice"];
+    ViewData["Main"] = _localizer["Invoices"];
+    var controller = Html.Controller();
+    var id = Html.GetId("id");
+    var WarehouseId = Model.WarehouseId;
+    var requestToSell = (Model.InvoiceStatus == InvoiceStatus.RequestToSell && Model.InvoiceStep == InvoiceStep.Submitted);
+    var manageInvoiceItem = (Model.InvoiceStep == InvoiceStep.Submitted && !Model.Closed);
+    var excelData = ViewData["ModifiedQuantities"] as List<List<string>>;
+    bool isSales = User.IsInRole(nameof(Roles.Sales));
+}
+
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <div>
+            <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+        </div>
+
+
+    </div>
+    <div class="d-flex justify-content-between mb-3">
+        <div>
+            <a asp-action="Index" class="mr-1 btn btn-dark  btn-sm">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                <span> @_localizer["Back"]</span>
+            </a>
+        </div>
+        @if (Model.InvoiceStep == InvoiceStep.Submitted)
+        {
+            <div>
+                <form asp-action="PublishInvoice" method="post">
+                    <input type="hidden" name="invoiceId" id="invoiceId" value="@Model.Id" />
+                    <button class="btn btn-primary btn-sm">Publish Invoice</button>
+                </form>
+            </div>
+        }
+
+        @if (Model.InvoiceStep == InvoiceStep.Published && !isSales)
+        {
+            <div>
+                <form method="post">
+                    <input type="hidden" name="invoiceId" id="invoiceId" value="@Model.Id" />
+                    <button id="confirmButton" class="btn btn-primary btn-sm"> <span id="refreshSpan" class="fa fa-refresh fa-spin fa-fw d-none"></span> Confirm Invoice</button>
+                </form>
+            </div>
+        }
+        @if (Model.InvoiceStep == InvoiceStep.Submitted || Model.InvoiceStep == InvoiceStep.Published)
+        {
+            <div>
+                <form asp-action="Canceled" method="post">
+                    <input type="hidden" name="invoiceId" id="invoiceId" value="@Model.Id" />
+                    <button class="btn btn-danger btn-sm">Cancel Invoice</button>
+                </form>
+            </div>
+        }
+        @if (!isSales && (Model.InvoiceStep == InvoiceStep.Completed || Model.InvoiceStep == InvoiceStep.PartiallyCompleted) && (Model.InvoicePayType == InvoicePayType.Partially || Model.InvoicePayType == InvoicePayType.UpFront))
+        {
+            <div>
+                @if (Model.InvoicePayType == InvoicePayType.Partially
+               && Model.InvoiceStep == InvoiceStep.PartiallyCompleted
+               && (Model.InvoiceStatus == InvoiceStatus.RequestToSell || Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyAccepted || Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamagedAndAccepted))
+                {
+                    <a asp-controller="InvoiceTransactions" asp-action="Create" asp-route-invoiceId="@Model.Id" class="btn btn-dark my_btn btn-create btn-sm">
+                        <i class="fa fa-money" aria-hidden="true"></i>
+                        <span>
+                            @_localizer["Pay"]
+                        </span>
+                    </a>
+                }
+                <a asp-controller="InvoiceTransactions" asp-action="Index" asp-route-invoiceId="@Model.Id" class="btn btn-dark my_btn btn-create btn-sm">
+                    <i class="fa fa-money" aria-hidden="true"></i>
+                    <span>
+                        @_localizer["Payment Transactions"]
+                    </span>
+                </a>
+            </div>
+        }
+
+    </div>
+
+
+    <div class="card main-card w-100">
+
+        <div class="card-body bg-white p-4">
+            <div class="restaurant-header">
+                <div class="row align-items-xxl-center align-items-end">
+
+                    <div id="errorMsgDv" class="d-none alert alert-danger col-12 text-center">
+                    </div>
+
+
+                    <div class="col-xl-12">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 ">
+                                <div class="row">
+                                    @if (Model.ReferenceInvoiceNumber != null)
+                                    {
+                                        <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                            <span title="Reference Invoice Number">RIN</span>
+                                            <div class="mt-2 ">
+                                                <span class="badge badge-warning p-2 rounded" title="Reference Invoice Number">@Model.ReferenceInvoiceNumber</span>
+
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Invoice Number</span>
+                                        <div class="mt-2">@Model.InvoiceNumber</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Partner</span>
+                                        <div class="mt-2">@Model.PartnerName</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span> Warehouse</span>
+                                        <div class="mt-2">@Model.WarehouseName</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Delivery Date</span>
+                                        <div class="mt-2">@(Model.DeliveryDate.ToString("dddd") + " - " + Model.DeliveryDate.ToShortDateString())</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>SubTotal</span>
+                                        <div class="mt-2">@Model.SubTotal</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Discount</span>
+                                        <div class="mt-2">@Model.Discount</div>
+                                    </div>
+                                    @if (Model.InvoicePayType == InvoicePayType.Partially)
+                                    {
+                                        <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                            <span>Remaining Amount</span>
+                                            <div class="mt-2">@Model.RemainingAmount</div>
+                                        </div>
+                                    }
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Paid Amount</span>
+                                        <div class="mt-2">@Model.PaidAmount</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Total</span>
+                                        <div class="mt-2">@Model.Total</div>
+                                    </div>
+
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Invoice Status</span>
+                                        <div class="mt-2">
+                                            <span class="badge badge-dark p-2 rounded">@Model.InvoiceStatus.DisplayName()</span>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Invoice Step</span>
+                                        <div class="mt-2">
+                                            @{
+                                                switch (Model.InvoiceStep)
+                                                {
+                                                    case InvoiceStep.Draft:
+                                                        <span class="badge badge-info p-2 rounded">Draft</span>
+                                                        break;
+                                                    case InvoiceStep.Submitted:
+                                                        <span class="badge badge-secondary p-2 rounded">Submitted</span>
+                                                        break;
+                                                    case InvoiceStep.Published:
+                                                        <span class="badge badge-primary p-2 rounded">Published</span>
+                                                        break;
+                                                    case InvoiceStep.PartiallyCompleted:
+                                                        <span class="badge badge-primary  p-2 rounded">Partially Completed</span>
+                                                        break;
+                                                    case InvoiceStep.Completed:
+                                                        <span class="badge badge-success  p-2 rounded">Completed</span>
+                                                        break;
+                                                    case InvoiceStep.Canceled:
+                                                        <span class="badge badge-danger  p-2 rounded">Canceled</span>
+                                                        break;
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Invoice Pay Type</span>
+                                        <div class="mt-2">
+                                            <span class="badge badge-success rounded p-2">@Model.InvoicePayType.DisplayName()</span>
+                                        </div>
+                                    </div>
+
+                                    @if (Model.Note != null)
+                                    {
+                                        <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                            <span>Note</span>
+                                            <div class="mt-2">@Model.Note</div>
+                                        </div>
+                                    }
+
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span> Updated By </span>
+                                        <div class="mt-2">@Model.UpdatedByName</div>
+                                    </div>
+                                    <div class="col-xm-6 col-md-4 d-flex justify-content-between align-items-center mb-2">
+                                        <span>Created By</span>
+                                        <div class="mt-2">@Model.CreatedByName</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["ErrorMessage"] is not null)
+    {
+        <div class="alert alert-danger w-100 mt-5">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="page-title d-flex justify-content-between mt-5">
+        <span class="title-data">Invoice Items</span>
+    </div>
+
+    @if (Model.ReferenceInvoiceId != null && Model.InvoiceStep != InvoiceStep.Completed && Model.InvoiceStep != InvoiceStep.PartiallyCompleted && Model.InvoiceStep != InvoiceStep.Canceled && (
+    Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyAccepted ||
+    Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamaged ||
+    Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamagedAndAccepted))
+    {
+        <div class="card main-card mt-4 w-100">
+            <div class="card-body bg-white p-4">
+                <div class="restaurant-header">
+                    <div class="row align-items-xxl-center align-items-end">
+                        <div class="col-xl-12">
+                            <div class="row align-items-center">
+                                <div class="col-xl-12 ">
+
+                                    <partial name="_UploadModifiedItems" model="new UploadModifiedRecords{ Id = Model.Id, ItemsExcelModifications = Model.ItemsExcelModifications, ReferenceInvoiceId = Model.ReferenceInvoiceId, InvoiceStatus = Model.InvoiceStatus}" />
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="card main-card mt-4 w-100">
+        <div class="card-body bg-white p-4">
+            <div class="restaurant-header">
+                <div class="row align-items-xxl-center align-items-end">
+                    <div class="col-xl-12">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 ">
+                                <partial name="_InvoiceItems" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (excelData != null && Model.InvoiceStatus != InvoiceStatus.ReturnUnwanted && Model.InvoiceStatus != InvoiceStatus.ReturnDamaged)
+    {
+        <partial name="_InvoiceDisplayExcel" />
+    }
+
+    @if (requestToSell)
+    {
+        <div class="page-title mt-5">
+            <span class="title-data">Warehouse Items</span>
+        </div>
+        <div class="card main-card mt-4 w-100">
+            <div class="card-body bg-white p-4">
+                <div class="restaurant-header">
+                    <div class="row align-items-xxl-center align-items-end">
+                        <div class="col-xl-12">
+                            <div class="row align-items-center">
+                                <div class="col-xl-12 ">
+                                    <partial name="_WarehouseItems" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+<div class="modal fade" id="productItem" tabindex="-1" aria-labelledby="productItemLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" id="item_info_div">
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+
+    <script>
+
+        function PrepareInvoiceItem(invoiceId) {
+            $('#productItem').modal('show');
+            $.ajax({
+                url: '/@controller/GetInvoiceItemModal/' + invoiceId,
+                type: 'GET',
+                success: function (data) {
+                    $('#productItem #item_info_div').html(data);
+                    $('#productItem').modal('show');
+                    $.validator.unobtrusive.parse("form");
+                    $("#save_item").click(function () {
+                        var form = $("#return_invoice_item_accepted_damaged");
+                        var $btn = this;
+                        if (form.valid()) {
+                            $($btn).find("i").removeClass("d-none");
+                            $($btn).attr("disabled", true);
+                            var url = form.attr("action");
+                            var data = form.serialize();
+                            $.post(url, data, function (res) {
+                                if (res.status == "Success") {
+                                    alertify.success(res.msg);
+                                    $('#productItem').modal('hide');
+                                    $($btn).find("i").addClass("d-none");
+                                    $($btn).removeAttr("disabled");
+                                }
+                                else if (res.status == "Failed") {
+                                    alertify.error(res.msg);
+                                    $($btn).find("i").addClass("d-none");
+                                    $($btn).removeAttr("disabled");
+                                }
+                                reloadIsReady();
+                            });
+                        }
+                    });
+                }
+            });
+
+        }
+
+        function GetProductInfo(productId) {
+            $.ajax({
+                url: '/@controller/GetWarehouseItemInfo/@id?productId=' + productId,
+                type: 'GET',
+                success: function (data) {
+                    $('#productItem #item_info_div').html(data);
+                    $('#productItem').modal('show');
+                    $.validator.unobtrusive.parse("form");
+                    $("#request_Warehouse_item").submit(function (evt) {
+                        evt.preventDefault();
+                    })
+                    $("#save_item").click(function () {
+                        var form = $("#request_Warehouse_item");
+                        var $btn = this;
+                        if (form.valid()) {
+                            $($btn).find("i").removeClass("d-none");
+                            $($btn).attr("disabled", true);
+                            var url = form.attr("action");
+                            var data = form.serialize();
+                            $.post(url, data, function (res) {
+                                if (res.succeeded) {
+                                    alertify.success(res.msg);
+                                    $('#productItem').modal('hide');
+                                    $($btn).find("i").addClass("d-none");
+                                    $($btn).removeAttr("disabled");
+                                    swal("Product Added", "Product has been added successfully", "success");
+                                    location.reload();
+                                }
+                                else if (res.msg) {
+                                    alertify.error(res.msg);
+                                    $($btn).find("i").addClass("d-none");
+                                    $($btn).removeAttr("disabled");
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        $(() => {
+            var template = "<'d-flex justify-content-between align-items-center my-dt-header 'Bf<'btn-clean'>>" +
+                "<'overflow-x slim-scroll-w'tr>" +
+                "<'d-flex justify-content-between align-items-center my-dt-footer'lpi>";
+
+            if ($('#invoiceItem').length !== 0) {
+
+                function loadFinish(data) {
+                    $(".reload_table i").removeClass("fa-spin")
+                }
+                $.fn.dataTable.ext.buttons.reload = {
+                    text: 'Reload',
+                    action: function (e, dt, node, config) {
+                        $(".reload_table i").addClass("fa-spin")
+                        dt.ajax.reload(loadFinish);
+                    }
+                };
+                var requestToSell = "@requestToSell";
+                var manageInvoiceItem = "@manageInvoiceItem";
+                var isAdmin = "@User.IsInRole("Admin")";
+                var invoiceItems = $('#invoiceItem').DataTable({
+                    language: {
+                        processing: "Loading Data...",
+                        zeroRecords: "No matching records found"
+                    },
+                    processing: true,
+                    serverSide: true,
+                    orderCellsTop: true,
+                    autoWidth: true,
+                    deferRender: true,
+                    lengthMenu: [50, 100, 1000],
+                    order: [[0, "desc"]],
+                    dom: template,
+                    buttons: [
+                        { extend: 'reload', className: 'btn my_btn btn-sm reload_table mx-2', exportOptions: { columns: [$('thead th:not(.noexport):not(:empty)')] }, text: '<i class="fa fa-refresh"></i>' },
+
+                    ],
+                    ajax: {
+                        type: "POST",
+                        url: '/@controller/GetInvoiceItems/@id',
+                        contentType: "application/json; charset=utf-8",
+                        async: true,
+                        headers: {
+                            "XSRF-TOKEN": document.querySelector('[name="__RequestVerificationToken"]').value
+                        },
+                        data: function (data) {
+                            let additionalValues = [];
+                            data.AdditionalValues = additionalValues;
+
+                            return JSON.stringify(data);
+                        }
+                    },
+                    columns: [
+                        {
+                            data: "Id",
+                            title: "@_localizer["Action"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                var html = requestToSell === "True" ?
+                                    ` <button type="button" onclick='DeleteRow("/@controller/RemoveInvoiceItem/${data}")' class="btn btn-danger btn-sm rounded">Delete</button>`
+                                    :
+                                    ``;//` <button type="button" onclick="PrepareInvoiceItem(`+ data +`)" class="btn btn-dark btn-sm rounded">Prepare Item</button>`;
+
+
+                                return (manageInvoiceItem === "True" ? html : "")
+                            },
+                        },
+                        {
+                            data: "Id",
+                            title: "@_localizer["Qr Code"]",
+                            name: "co",
+                            render: function (data, type, row) {
+                                var html = (isAdmin && row.Available > 0) ?
+                                    `<a class="btn btn-dark text-white" href="/Records/index/@id/${data}" target="_blank"> Qr Codes </a>`
+                                    :
+                                    ``;//` <button type="button" onclick="PrepareInvoiceItem(`+ data +`)" class="btn btn-dark btn-sm rounded">Prepare Item</button>`;
+
+
+                                return (manageInvoiceItem !== "True" ? html : "")
+                            },
+                        },
+                        {
+                            data: "Id",
+                            name: "eq",
+                        },
+                        {
+                            data: "ProductName",
+                            title: "@_localizer["Product Name"]",
+                            name: "co"
+                        },
+                        {
+                            data: "UnitPrice",
+                            title: "@_localizer["Unit Price"]",
+                            name: "co"
+                        },
+                        {
+                            data: "Quantity",
+                            title: "@_localizer["Quantity"]",
+                            name: "co"
+                        },
+                        {
+                            data: "Available",
+                            title: "@_localizer["Available"]",
+                            name: "co",
+                            visible: requestToSell !== "True"
+                        },
+                        {
+                            data: "Damaged",
+                            title: "@_localizer["Damaged"]",
+                            name: "co",
+                            visible: requestToSell !== "True"
+                        },
+                        {
+                            data: "Accepted",
+                            title: "@_localizer["Returned"]",
+                            name: "co",
+                            visible: requestToSell !== "True"
+                        },
+                        {
+                            data: "TotalPrice",
+                            title: "@_localizer["Total"]",
+                            name: "co"
+                        },
+                        {
+                            data: "CreatedByName",
+                            title: "@_localizer["Created By"]",
+                            name: "co"
+                        },
+                        {
+                            data: "UpdatedByName",
+                            title: "@_localizer["Updated By"]",
+                            name: "co"
+                        },
+                    ]
+                });
+
+                invoiceItems.columns().every(function (index) {
+                    $('#invoiceItem thead tr:last th:eq(' + index + ') input')
+                        .on('keyup',
+                            function (e) {
+                                if (e.keyCode === 13) {
+                                    table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                                }
+                            });
+
+                    $('#invoiceItem thead tr:last th:eq(' + index + ') input')
+                        .on('blur',
+                            function () {
+                                table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                            });
+                    if ($(".btn.my_btn.btn-clean").length > 0) {
+                        $("div.btn-clean").html($(".btn.my_btn.btn-clean"));
+                    }
+                });
+            }
+        @if (requestToSell)
+        {
+            <text>
+                                                                                                                                                                                    if ($('#WarehouseId').length !== 0) {
+
+                    function loadFinish(data) {
+                        $(".reload_table i").removeClass("fa-spin")
+                    }
+                    $.fn.dataTable.ext.buttons.reload = {
+                        text: 'Reload',
+                        action: function (e, dt, node, config) {
+                            $(".reload_table i").addClass("fa-spin")
+                            dt.ajax.reload(loadFinish);
+
+                        }
+                    };
+                    var WarehouseItems = $('#WarehouseId').DataTable({
+                        language: {
+                            processing: "Loading Data...",
+                            zeroRecords: "No matching records found"
+                        },
+                        processing: true,
+                        serverSide: true,
+                        orderCellsTop: true,
+                        autoWidth: true,
+                        deferRender: true,
+                        lengthMenu: [50, 100, 1000],
+                        order: [[0, "desc"]],
+                        dom: template,
+                        buttons: [
+                            { extend: 'reload', className: 'btn my_btn btn-sm reload_table mx-2', exportOptions: { columns: [$('thead th:not(.noexport):not(:empty)')] }, text: '<i class="fa fa-refresh"></i>' },
+                        ],
+                        ajax: {
+                            type: "POST",
+                            url: '/@controller/GetWarehouseItems/@WarehouseId',
+                            contentType: "application/json; charset=utf-8",
+                            async: true,
+                            headers: {
+                                "XSRF-TOKEN": document.querySelector('[name="__RequestVerificationToken"]').value
+                            },
+                            data: function (data) {
+                                let additionalValues = [];
+                                data.AdditionalValues = additionalValues;
+
+                                return JSON.stringify(data);
+                            }
+                        },
+                        columns: [
+                            {
+                                data: "Id",
+                                title: "@_localizer["Action"]",
+                                name: "co",
+                                render: function (data, type, row) {
+                                    return `<button type="button" onclick="GetProductInfo(` + data + `)" class="btn btn-success btn-sm rounded">Add Item</button>`;
+                                },
+                            },
+                            {
+                                data: "Id",
+                                name: "eq",
+                                visible: false
+                            },
+                            {
+                                data: "ProductName",
+                                title: "@_localizer["Product Name"]",
+                                name: "co"
+                            },
+                            {
+                                data: "ProductPicture",
+                                title: "@_localizer["Picture"]",
+                                name: "co",
+                                render: function (data) {
+                                    if (data)
+                                        return `<img src="` + data + `?h=75&scale=both" class="img-fluid" />`;
+                                    return ``;
+
+                                }
+                            },
+                            {
+                                data: "Quantity",
+                                title: "@_localizer["Quantity"]",
+                                name: "co"
+                            },
+                            {
+                                data: "Available",
+                                title: "@_localizer["Available"]",
+                                name: "co"
+                            },
+                            {
+                                data: "Reserved",
+                                title: "@_localizer["Reserved"]",
+                                name: "co"
+                            },
+                            {
+                                data: "Sold",
+                                title: "@_localizer["Sold"]",
+                                name: "co"
+                            },
+                            {
+                                data: "Damaged",
+                                title: "@_localizer["Damaged"]",
+                                name: "co"
+                            },
+                            {
+                                data: "Orders",
+                                title: "@_localizer["Orders"]",
+                                name: "co"
+                            },
+                            {
+                                data: "Message",
+                                title: "@_localizer["Message"]",
+                                name: "co"
+                            },
+                        ]
+                    });
+
+                    WarehouseItems.columns().every(function (index) {
+                        $('#WarehouseId thead tr:last th:eq(' + index + ') input')
+                            .on('keyup',
+                                function (e) {
+                                    if (e.keyCode === 13) {
+                                        table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                                    }
+                                });
+
+                        $('#WarehouseId thead tr:last th:eq(' + index + ') input')
+                            .on('blur',
+                                function () {
+                                    table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                                });
+                        if ($(".btn.my_btn.btn-clean").length > 0) {
+                            $("div.btn-clean").html($(".btn.my_btn.btn-clean"));
+                        }
+                    });
+                }
+            </text>
+        }
+
+
+                                                                                                                                                                                        });
+
+        function reloadIsReady() {
+            invoiceItems = $('#invoiceItem').DataTable().ajax.reload();
+        @if (requestToSell)
+        {
+            <text>
+                    WarehouseItems = $('#WarehouseId').DataTable().ajax.reload();
+            </text>
+        }
+                                                                                                                                                                                        }
+
+
+        $('#upload_modified_items_frm').submit(function (e) {
+            e.preventDefault();
+            var formData = $(this).serialize();
+            $('#upload_modified_items_btn').prop('disabled', true);
+            if ($(this).valid()) {
+                $.ajax({
+                    method: 'POST',
+                    url: '/Invoices/UploadModifiedRecords',
+                    data: formData,
+                    success: function (data) {
+                        if (data.succeeded) {
+                            swal(
+                                "File Uploaded",
+                                "File is uploaded successfully",
+                                "success"
+                            );
+                            setTimeout(function () {
+                                location.reload();
+                            }, 500);
+                        } else if (data.msg) {
+                            swal("Error", data.msg, "error");
+                        }
+                        $('#upload_modified_items_btn').prop('disabled', false);
+
+                    },
+                    error: function (data) {
+                        swal("Error", "An error occurred", "error");
+                        $('#upload_modified_items_btn').prop('disabled', false);
+
+                    }
+                })
+            }
+        });
+
+
+
+
+
+
+
+
+        function updateCellValue(select) {
+            // Get the selected value from the dropdown
+            var selectedValue = select.value;
+
+            // Update the cell value with the selected value
+            var cell = select.parentElement;
+        }
+
+
+        //Confirm invoice
+        $(document).ready(function () {
+            $('#confirmButton').click(function (event) {
+                event.preventDefault(); // Prevent form submission
+                $("#confirmButton").addClass("disabled");
+                $("#refreshSpan").removeClass("d-none");
+                $("#errorMsgDv").addClass("d-none");
+
+                // Collect data from the table
+                var tableData = [];
+                $('#invoiceUpdatedTable tr').each(function (rowIndex, row) {
+                    var rowData = {};
+                    $(row).find('td').each(function (cellIndex, cell) {
+                        // The first column contains the item ID
+                        if (cellIndex === 0) {
+                            rowData.Id = $(cell).text().trim();;
+                        }
+                        // The second column contains the status
+                        if (cellIndex === 1) {
+                            var selectElement = $(cell).find('select');
+                            var selectedOption = selectElement.find('option:selected');
+                            rowData.InvoiceItemStatus = selectedOption.val()
+                        }
+                    });
+                    // Only add rows with both ID and status
+                    if (rowData.Id && rowData.InvoiceItemStatus) {
+                        tableData.push(rowData);
+                    }
+                });
+
+                // Get the invoiceId
+                var invoiceId = $('#invoiceId').val();
+
+                // Prepare data for AJAX request
+                var requestData = {
+                    Id: invoiceId,
+                    UpdatedQuantities: tableData
+                };
+                // Send AJAX request
+                $.ajax({
+                    url: '/Invoices/ConfirmInvoice',
+                    type: 'POST',
+                    data: requestData,
+                    success: function (data) {
+                        if (data.succeeded) {
+                            location.reload();
+                        } else {
+                            $("#errorMsgDv").removeClass("d-none");
+                            $("#errorMsgDv").html(data.msg);
+                            $("#confirmButton").removeClass("disabled");
+                            $("#refreshSpan").addClass("d-none");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('There was a problem with the AJAX request:', error);
+                    }
+                });
+            });
+        });
+    </script>
+}

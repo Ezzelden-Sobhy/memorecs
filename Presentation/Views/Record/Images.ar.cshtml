@@ -1,0 +1,290 @@
+﻿@using Application.ViewModels.Record
+@{
+    ViewData["Title"] = "الصور";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+
+    var record = (RecordVM?)ViewData["Record"];
+
+    var hideUpload = record == null || (record.HasImages && record.ImagesCount >= 4);
+}
+
+@section Links
+{
+    <link href="~/lib/dropzone/dist/basic.min.css" rel="stylesheet" />
+    <link href="~/lib/dropzone/dist/dropzone.min.css" rel="stylesheet" />
+
+    <style>
+        .image-item {
+            position: relative;
+            cursor: move;
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+            .image-item:hover {
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+
+        .drag-handle {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: #666;
+            font-size: 12px;
+            cursor: grab;
+        }
+
+        .image-item.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+    </style>
+}
+
+<div class="record__page min-vh-100 d-flex flex-column gap-50 pt-lg-150 pt-md-100 pt-50 text-center">
+    <a class="d-inline-block mx-auto wow animate__animated animate__slideInUp" asp-controller="Home" asp-action="Index"
+       asp-route-language="en">
+        <img src="/images/logo.svg" alt="@Config.ProjectName" width="186">
+    </a>
+    <partial name="_RecordTabs" />
+    <div class="container">
+        <div class="heading text-secondary animate__animated animate__slideInUp" data-wow-delay=".2s">
+            <h1>إضافة الصور</h1>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                @if (!hideUpload)
+                {
+                    <div class="uploader__container mt-50 wow animate__animated animate__slideInUp"
+                         data-wow-delay=".2s">
+                        <div class="form-control dropzone multi image clearfix">
+                            <input type="hidden" />
+                            <a class="fileinput-button dz-clickable"
+                               href="javascript:void(0);">
+                                <img src="~/images/image-upload.svg" alt="upload image" />
+                                <span>اسحب وأفلِت الصور هنا أو <u>اختر الصور</u> (الحد الأقصى 4 صور)</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+
+                <input type="hidden" value="@Html.Language()" id="Lang" />
+                <input type="hidden" value="@ViewBag.Token" id="Id" />
+
+            </div>
+
+            @if (hideUpload)
+            {
+                <div class="col-xl-8 col-lg-9 col-md-10 mt-50">
+                    <div id="imagesContainer" class="preview__uploaded">
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts
+{
+    <script src="~/lib/dropzone/dist/dropzone.js"></script>
+    <script src="~/js/dropzone.js"></script>
+
+    <script>
+        $(function () {
+            reloadIsReady()
+        });
+        var language = document.getElementById("Lang").value;
+        var token = document.getElementById("Id").value;
+
+        function reloadIsReady() {
+            // Fetch images from GetImages action
+            fetch(`/${language}/Record/GetImages/${token}`)
+                .then(response => response.json())
+                .then(images => {
+
+                    images = images["data"]
+                    // Get or create the images container
+                    let imagesContainer = document.getElementById('imagesContainer');
+                    if (!imagesContainer) {
+                        imagesContainer = document.createElement('div');
+                        imagesContainer.id = 'imagesContainer';
+                        imagesContainer.className = 'images-grid mt-30';
+                        document.querySelector('.uploader__container').parentNode.appendChild(imagesContainer);
+                    }
+
+                    // Clear existing content
+                    imagesContainer.innerHTML = '';
+
+                    // Display images with drag-and-drop functionality
+                    images.forEach((image, index) => {
+                        const imageDiv = document.createElement('div');
+                        imageDiv.className = 'image-item';
+                        imageDiv.draggable = true;
+                        imageDiv.dataset.imageId = image.Id;
+                        imageDiv.dataset.index = index;
+                        imageDiv.innerHTML = `
+                            <div class="drag-handle">⋮⋮</div>
+                            <a href="${image.Image}" class="selector-item" data-lg-size="1406-1390">
+                                <img src="${image.Image}?w=100&h=100&mode=pad&scale=both" alt="${image.Id}" class="img-fluid rounded" />
+                            </a>
+                            <button class="btn btn-sm btn-danger mt-2" onclick="deleteImage('${image.Id}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        `;
+
+                    // Drag events
+                    imageDiv.addEventListener("dragstart", handleDragStart);
+                    imageDiv.addEventListener("dragover", handleDragOver);
+                    imageDiv.addEventListener("drop", handleDrop);
+                    imageDiv.addEventListener("dragend", handleDragEnd);
+
+                    imagesContainer.appendChild(imageDiv);
+                    });
+
+                    if (imagesContainer.lgInitialized) {
+                    imagesContainer.lgDestroy();
+                    }
+
+                    lightGallery(imagesContainer, {
+                    selector: ".selector-item",
+                    plugins: [lgZoom, lgThumbnail],
+                    speed: 500,
+                    });
+
+                    // Hide the dropzone container
+                    const remainingImages = document.querySelectorAll('.image-item');
+                    const dropzoneContainer = document.querySelector('.uploader__container');
+                    if (dropzoneContainer && remainingImages.length > 3) {
+                        dropzoneContainer.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching images:', error);
+                });
+        }
+
+        function deleteImage(imageId) {
+            // Show confirmation dialog
+            if (!confirm('Are you sure you want to delete this image?')) {
+                return;
+            }
+
+
+            // Send delete request to server
+            fetch(`/${language}/Record/DeleteImage/${token}?imageid=${imageId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+            })
+                .then(response => response.json())
+                .then(result => {
+                    if (result) {
+                        // Remove the image element from DOM
+                        const imageElement = document.querySelector(`[data-image-id="${imageId}"]`);
+                        if (imageElement) {
+                            imageElement.remove();
+                        }
+
+                        // Check if no images left, show dropzone again
+                        const remainingImages = document.querySelectorAll('.image-item');
+                        if (remainingImages.length < 4) {
+                            const dropzoneContainer = document.querySelector('.uploader__container');
+                            if (dropzoneContainer) {
+                                dropzoneContainer.style.display = 'block';
+                            }
+                        }
+
+                    } else {
+                        console.error('فشل حذف الصورة:', result.message);
+                        alert('تعذّر حذف الصورة. يُرجى المحاولة مجددًا..');
+                    }
+                })
+                .catch(error => {
+                    console.error('خطأ في حذف الصورة:', error);
+                    alert('حدث خطأ أثناء حذف الصورة.');
+                });
+        }
+
+
+        let draggedElement = null;
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            this.style.borderTop = '2px solid #007bff';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            this.style.borderTop = '';
+
+            if (draggedElement !== this) {
+                const container = document.getElementById('imagesContainer');
+                const draggedIndex = parseInt(draggedElement.dataset.index);
+                const targetIndex = parseInt(this.dataset.index);
+
+                if (draggedIndex < targetIndex) {
+                    container.insertBefore(draggedElement, this.nextSibling);
+                } else {
+                    container.insertBefore(draggedElement, this);
+                }
+
+                // Update indices and send reorder request
+                updateImageOrder();
+            }
+
+
+        }
+
+        function handleDragEnd(e) {
+            this.style.opacity = '';
+            document.querySelectorAll('.image-item').forEach(item => {
+                item.style.borderTop = '';
+            });
+        }
+
+        function updateImageOrder() {
+            const imageItems = document.querySelectorAll('.image-item');
+            const newOrder = Array.from(imageItems).map((item, index) => ({
+                id: item.dataset.imageId,
+                order: index
+            }));
+
+            // Send new order to server
+            fetch(`/${language}/Record/UpdateImageOrder/${token}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(newOrder)
+            })
+                .then(response => response.json())
+                .then(result => {
+                    if (result) {
+                        console.error('فشل تحديث ترتيب الصورة:', result.message);
+                    } else {
+                        console.log('تم تحديث ترتيب الصورة بنجاح');
+                    }
+                })
+                .catch(error => {
+                    console.error('خطأ في تحديث ترتيب الصورة:', error);
+                });
+        }
+
+
+    </script>
+}

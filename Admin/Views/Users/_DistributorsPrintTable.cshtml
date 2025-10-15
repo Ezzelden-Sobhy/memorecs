@@ -1,0 +1,91 @@
+﻿@model IEnumerable<DistributorViewModel>
+
+<link rel="stylesheet" href="/css/en/bootstrap.min.css">
+
+<table class="table table-striped table-bordered datatable" style="width:100%">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mobile)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Logo)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.MinRecordPerCustomer)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.MaxRecordPerCustomer)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Policy)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Types)
+            </th>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.Active)
+            </th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+             
+                <td>
+                    @Html.DisplayFor(modelItem => item.Mobile)
+                </td>
+                
+                <td>
+                    @Html.DisplayFor(modelItem => Config.Website + item.Logo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MinRecordPerCustomer)
+                </td>
+             
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaxRecordPerCustomer)
+                </td>
+                
+                <td>
+                    @Html.DisplayFor(modelItem => item.Policy)
+                </td>
+             
+                <td>
+                    @Html.DisplayFor(modelItem => item.Types)
+                </td>
+             
+                <td>
+                    @Html.DisplayFor(modelItem => item.Active)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

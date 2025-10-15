@@ -1,0 +1,88 @@
+﻿@using Application.ViewModels.Record
+@{
+    ViewData["Title"] = "تسجيل صوتي";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+    var record = (RecordVM?)ViewData["Record"];
+    var error = (string?)TempData["Message"];
+
+
+}
+
+@if (record != null && error == null)
+{
+    <input type="hidden" value="@Html.Language()" id="Lang"/>
+    <input type="hidden" value="@ViewBag.Token" id="Id"/>
+    if (record.Used)
+    {
+        <partial name="_RecordTabs" />
+        <partial name="_Record_Voice_Recording_Used" model="record"/>
+    }
+
+    else
+    {
+        <div class="record__page record__voice--page min-vh-100 d-flex flex-column gap-50 pt-lg-150 pt-md-100 pt-50 text-center">
+            <a class="d-inline-block mx-auto wow animate__animated animate__slideInUp" asp-controller="Home" asp-action="Index" asp-route-language="ar">
+                <img src="/images/logo.svg" alt="@Config.ProjectName" width="186">
+            </a>
+            
+            <partial name="_AddQRCode"/>
+
+            <partial name="_RecordTabs" />
+            <partial name="_Record_Voice_Recording_Step1" model="record" />
+            <partial name="_Record_Voice_Recording_Step2" model="record" />
+        </div>
+    }
+}
+
+
+
+
+
+@section Scripts
+{
+    <script src="~/js/record.js"></script>
+
+    @if (record != null && error == null)
+    {
+        if (record.Used)
+        {
+            <script asp-append-version="true" type="module" data-type="module"
+                    src="@ViewBag.ScriptRecordJs"></script>
+        }
+        else
+        {
+            <script asp-append-version="true" type="module" data-type="module" src="@ViewBag.ScriptVoiceRecordJs"></script>
+        }
+    }
+    
+
+    <script>
+
+
+
+        $(document).ready(function () {
+            $(".nav-link").on("shown.bs.tab", function () {
+                if ($(".nav-link.active").length) {
+                    $(".nav__pills--record").fadeOut();
+                }
+            });
+
+            $(".btn__cancel--tabs").on("click", function (e) {
+                e.preventDefault();
+
+                $(".nav__pills--record").fadeIn();
+
+                const $tabPane = $(this).closest(".tab-pane");
+                $tabPane.removeClass("show active");
+
+                const tabPaneId = $tabPane.attr("id");
+                $(`.nav-link[data-bs-target="#${tabPaneId}"]`)
+                    .removeClass("active")
+                    .attr("aria-selected", "false");
+            });
+        });
+
+
+    </script>
+}

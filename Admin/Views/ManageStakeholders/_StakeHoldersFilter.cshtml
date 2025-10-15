@@ -1,0 +1,46 @@
+﻿@model ManageTreasuryFilter
+
+<form id="stake_filter_frm">
+    <div class="row mt-3">
+
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="TransactionType"></label>
+                <select asp-for="TransactionType" class="form-control select2" asp-items="Html.GetEnumSelectList<TransactionType>()">
+                    <option value=""> Select Transaction Type</option>
+                </select>
+                <span class="text-danger" asp-validation-for="TransactionType"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Status"></label>
+                <select asp-for="Status" class="form-control select2" asp-items="Html.GetEnumSelectList<RequestStatus>()">
+                    <option value=""> Select Request Status</option>
+                </select>
+                <span class="text-danger" asp-validation-for="Status"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Date"></label>
+                <div class="form-group mb-0 right">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">
+                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <input type="text" class="form-control form-control-sm pull-right" asp-for="Date" id="" placeholder="">
+                    </div>
+                </div>
+                <span class="text-danger" asp-validation-for="Date"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex  justify-content">
+        <button class="btn btn-primary btn-sm" type="submit" id="stake_filter_btn">Search</button>
+    </div>
+
+</form>

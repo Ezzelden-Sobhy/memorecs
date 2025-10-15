@@ -1,0 +1,25 @@
+﻿<div class="modal fade" id="confirmLink" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="confirmLinkLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title text-primary fw-bold fs-3" id="staticBackdropLabel">Save the link?</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-30">
+                <div class="alert alert-info mb-0" id="selected_link_record" role="alert">
+                    <small>
+
+                    </small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="validateAndSave(this)">
+                    <span class="fa fa-refresh fa-spin d-none"></span>
+                    Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

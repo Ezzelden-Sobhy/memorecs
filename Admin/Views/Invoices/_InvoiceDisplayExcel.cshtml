@@ -1,0 +1,79 @@
+﻿@model InvoiceVM
+@{
+    var excelData = ViewData["ModifiedQuantities"] as List<List<string>>;
+    var (itemStatusList, selectedItem) = HelperMethods.GetInvoiceItemStatusByInvoiceStatus(Model.InvoiceStatus);
+}
+
+<div class="page-title d-flex justify-content-between mt-5">
+    <span class="title-data">Updated Items</span>
+</div>
+<div class="card main-card mt-4 w-100">
+    <div class="card-body bg-white p-4">
+        <div class="restaurant-header">
+            <div class="row align-items-xxl-center align-items-end">
+                <div class="col-xl-12">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 ">
+                            <table id="invoiceUpdatedTable" class="table table-striped table-bordered " style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Status</th>
+                                        <th>Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @for (var rowIndex = 0; rowIndex < excelData.Count; rowIndex++)
+                                    {
+                                        <tr>
+                                            @for (var cellIndex = 0; cellIndex < excelData[rowIndex].Count; cellIndex++)
+                                            {
+                                                <td>
+                                                    @if (cellIndex == 1)
+                                                    {
+                                                        @if (excelData[rowIndex][cellIndex] != null && Enum.GetValues<InvoiceItemStatus>().Any(e => e.ToString().ToLower() == excelData[rowIndex][cellIndex].ToLower()))
+                                                        {
+                                                            var selectedValue = excelData[rowIndex][cellIndex].ToLower();
+                                                            <select class="form-control" onchange="updateCellValue(this)">
+                                                                @foreach (var option in itemStatusList)
+                                                                {
+                                                                    <option value="@option" selected="@((option.ToLower().Equals(selectedValue)) ? "selected" : null)">@option</option>
+                                                                }
+                                                            </select>
+                                                        }
+                                                        else
+                                                        {
+                                                            <select class="form-control" onchange="updateCellValue(this)">
+
+                                                                <option value=""></option>
+                                                                @foreach (var option in itemStatusList)
+                                                                {
+                                                                    <option value="@option">@option</option>
+                                                                }
+                                                            </select>
+
+                                                        }
+
+                                                    }
+                                                    else
+                                                    {
+                                                        @excelData[rowIndex][cellIndex]
+                                                    }
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

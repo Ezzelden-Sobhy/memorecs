@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net7.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Content Include=".well-known\demoatharwat.txt" />
+      <Content Remove="Views\Roles\Create.cshtml" />
+      <Content Remove="Views\Roles\Edit.cshtml" />
+      <Content Remove="Views\Roles\Index.cshtml" />
+      <Content Remove="wwwroot\is_cache\1186\73e09e6dbf01d8d4de11843fd6880a17625fd63ca3941429f0d1e497c10eb186.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Data\Data.csproj" />
+      <ProjectReference Include="..\Domain\Domain.csproj" />
+      <ProjectReference Include="..\IoC\IoC.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="itext7" Version="7.2.6" />
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="7.0.14" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.14">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="SixLabors.ImageSharp" Version="3.1.6" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Views\Countries\Create.cshtml" />
+      <AdditionalFiles Include="Views\Countries\Edit.cshtml" />
+      <AdditionalFiles Include="Views\Countries\Index.cshtml" />
+      <AdditionalFiles Include="Views\DistributorCustomers\Index.cshtml" />
+      <AdditionalFiles Include="Views\Errors\Index.cshtml" />
+      <AdditionalFiles Include="Views\Errors\_LogsPrintTable.cshtml" />
+      <AdditionalFiles Include="Views\QrCode\Index.cshtml" />
+      <AdditionalFiles Include="Views\Roles\Create.cshtml" />
+      <AdditionalFiles Include="Views\Roles\Edit.cshtml" />
+      <AdditionalFiles Include="Views\Roles\Index.cshtml" />
+      <AdditionalFiles Include="Views\Groups\Create.cshtml" />
+      <AdditionalFiles Include="Views\Groups\Edit.cshtml" />
+      <AdditionalFiles Include="Views\Groups\Index.cshtml" />
+      <AdditionalFiles Include="Views\Languages\Create.cshtml" />
+      <AdditionalFiles Include="Views\MaterialCategories\Edit.cshtml" />
+      <AdditionalFiles Include="Views\MaterialCategories\Index.cshtml" />
+      <AdditionalFiles Include="Views\MaterialItemSubjects\Create.cshtml" />
+      <AdditionalFiles Include="Views\MaterialItemSubjects\Edit.cshtml" />
+      <AdditionalFiles Include="Views\MaterialItemSubjects\Index.cshtml" />
+      <AdditionalFiles Include="Views\ProductPrices\Create.cshtml" />
+      <AdditionalFiles Include="Views\ProductPrices\Edit.cshtml" />
+      <AdditionalFiles Include="Views\ProductPrices\Index.cshtml" />
+      <AdditionalFiles Include="Views\Products\Create.cshtml" />
+      <AdditionalFiles Include="Views\Products\Edit.cshtml" />
+      <AdditionalFiles Include="Views\Products\Index.cshtml" />
+      <AdditionalFiles Include="Views\Templates\Create.cshtml" />
+      <AdditionalFiles Include="Views\Templates\Edit.cshtml" />
+      <AdditionalFiles Include="Views\Templates\Index.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Views\Languages\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Languages\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Languages\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Users\Candidates\Candidates.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Users\Candidates\CreateCandidates.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Users\Candidates\EditCandidates.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\is_cache\1186\" />
+      <Folder Include="wwwroot\uploads\files\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Update="wwwroot\js\dt\loginHistory.js">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </Content>
+    </ItemGroup>
+  
+
+</Project>

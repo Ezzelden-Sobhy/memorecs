@@ -1,0 +1,53 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Voice";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+
+
+}
+
+
+
+<div class="voice__page min-vh-100 d-flex flex-column gap-30 pt-50">
+    <div class="container text-center">
+        <a asp-action="Index" asp-controller="Home" asp-route-language="en" class="d-inline-block wow animate__animated animate__slideInUp">
+            <img src="@Config.LogoPath" alt="@Config.ProjectName" width="186" />
+        </a>
+        <div class="mt-30">
+            <div class="heading text-secondary wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+                <h1>Listen To The Voice Record</h1>
+            </div>
+            <div class="mt-30 wow animate__animated animate__slideInUp" data-wow-delay=".4s">
+                <img src="~/images/voice-gift.svg" alt="record" width="113" />
+            </div>
+        </div>
+        <div id="mic"></div>
+    </div>
+    <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 voice__footer">
+        <div class="waves__sm text-center">
+            <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves" />
+        </div>
+        <div class="wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+            <div class="d-flex align-items-center gap-60 btn__listen">
+                <button id="listen" class="btn btn-white border-primary mx-auto d-flex align-items-center gap-10">
+                    <span>Listen</span>
+                    <span class="icon">
+                        <img src="~/images/play.svg" alt="scan" width="11" />
+                    </span>
+                </button>
+                <button id="pause" class="btn btn-white border-primary mx-auto d-none align-items-center gap-10">
+                    <span>Pause</span>
+                    <span class="icon">
+                        <img src="~/images/pause.svg" alt="scan" width="14" class="filter" />
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="module" data-type="module" src="~/js/rec/record.js"> </script>
+}

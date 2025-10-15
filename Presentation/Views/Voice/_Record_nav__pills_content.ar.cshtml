@@ -1,0 +1,18 @@
+﻿@using Application.ViewModels.Record
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var record = (RecordVM?)ViewData["Record"];
+}
+<div class="tab-content" id="pills-tabContent  wow animate__animated animate__slideInUp" data-wow-delay=".5s">
+    <div class="tab-pane fade" id="pills-voice" role="tabpanel" aria-labelledby="pills-voice-tab" tabindex="0">
+
+
+    <partial name="_Record_Voice_Recording_Step1" model="record"/>
+        <partial name="_Record_Voice_Recording_Step2" model="record"/>
+
+    </div>
+
+    <div class="tab-pane fade" id="pills-link" role="tabpanel" aria-labelledby="pills-link-tab" tabindex="0">
+       <partial name="_Record_Voice_Link"/>
+    </div>
+</div>

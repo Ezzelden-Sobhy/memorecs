@@ -1,0 +1,43 @@
+﻿@model InvoicesFilter
+@{
+    var warehouses = ViewBag.Warehouses as MultiSelectList;
+}
+<form id="invoices_filter_frm">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label asp-for="Warehouses"></label>
+                <select class="form-control select2" multiple="multiple" asp-for="Warehouses" asp-items="warehouses"></select>
+                <span class="text-danger" asp-validation-for="Warehouses"></span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label asp-for="InvoiceStep"></label>
+                <select class="form-control select2" multiple="multiple" asp-for="InvoiceStep" asp-items="Html.GetEnumSelectList<InvoiceStep>()"></select>
+                <span class="text-danger" asp-validation-for="InvoiceStep"></span>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="form-group">
+                <label asp-for="InvoiceStatus"></label>
+                <select class="form-control select2" multiple="multiple" asp-for="InvoiceStatus" asp-items="Html.GetEnumSelectList<InvoiceStatus>()"></select>
+                <span class="text-danger" asp-validation-for="InvoiceStatus"></span>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="form-group">
+                <label asp-for="InvoicePayType"></label>
+                <select class="form-control select2" multiple="multiple" asp-for="InvoicePayType" asp-items="Html.GetEnumSelectList<InvoicePayType>()"></select>
+                <span class="text-danger" asp-validation-for="InvoicePayType"></span>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+
+            <button class="btn btn-primary" type="submit" id="invoices_filter_btn">Search</button>
+        </div>
+
+    </div>
+</form>

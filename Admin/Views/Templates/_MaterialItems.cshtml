@@ -1,0 +1,6 @@
+﻿@model Application.ViewModels.Template.TemplateVM
+
+<select class="form-control" asp-for="MaterialItemId" asp-items="@ViewBag.MaterialItems">
+    <option value=""> Select Material Item</option>
+</select>
+<input type="hidden" id="materialItem_Id" value="@Model?.MaterialItemId"/>

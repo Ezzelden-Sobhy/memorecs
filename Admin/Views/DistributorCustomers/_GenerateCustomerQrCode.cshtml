@@ -1,0 +1,87 @@
+﻿@model DistributorCustomerSettingVM?
+@{
+    var distributorPolicy = (QrCodeRecordPolicy?)ViewData["DistributorPolicy"];
+}
+
+<div class="modal fade" id="generateQrCode" tabindex="-1" aria-labelledby="generateQrCodeLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="generateQrCodeLabel">Generate Customer QR Code</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="generateCustomerQrCodeForm">
+                    <div class=" alert alert-danger d-none text-center" id="errResult"></div>
+                    <div class="d-none text-center" id="qrResult"></div>
+                    @Html.AntiForgeryToken()
+                    <input asp-for="Id" type="hidden"/>
+                    <div class="form-group row">
+                        <label asp-for="RecordLimit" class="col-12 col-form-label"></label>
+                        <div class="col-xl-12 ">
+                            <input asp-for="RecordLimit" min="@(Model?.MinRecordPerCustomer ?? 0)"
+                                   max="@(Model?.MaxRecordPerCustomer ?? 0)" class="form-control"/>
+                            <small><span asp-validation-for="RecordLimit" class="form-text text-danger"></span></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label asp-for="Policy" class="col-12 col-form-label"></label>
+                        <div class="col-xl-12 ">
+                            <select asp-for="Policy" class="form-control">
+                                <option selected="" value="">Select Policy</option>
+                                @switch (distributorPolicy)
+                                {
+                                    case QrCodeRecordPolicy.SingleOnly:
+                                        <option value="@((int)QrCodeRecordPolicy.SingleOnly)">Single</option>
+                                        break;
+                                    case QrCodeRecordPolicy.MultiOnly:
+                                        <option value="@((int)QrCodeRecordPolicy.MultiOnly)">Multi</option>
+                                        break;
+                                    case QrCodeRecordPolicy.SingleOrMulti:
+                                        <option value="@((int)QrCodeRecordPolicy.SingleOnly)">Single</option>
+                                        <option value="@((int)QrCodeRecordPolicy.MultiOnly)">Multi</option>
+                                        break;
+                                    case null:
+                                        break;
+                                }
+
+                            </select>
+                            <small><span asp-validation-for="Policy" class="form-text text-danger"></span></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label asp-for="RecordTypes" class="col-12 col-form-label"></label>
+                        <div class="col-xl-12 ">
+                            <select asp-for="RecordTypes" multiple asp-items="@Html.GetEnumSelectList<RecordType>()"
+                                    class="form-control select2">
+                            </select>
+                            <small><span asp-validation-for="RecordTypes" class="form-text text-danger"></span></small>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label asp-for="ReferenceNumber" class="col-12 col-form-label"></label>
+                        <div class="col-xl-12 ">
+                            <input asp-for="ReferenceNumber" class="form-control"/>
+                            <small><span asp-validation-for="ReferenceNumber"
+                                         class="form-text text-danger"></span></small>
+                        </div>
+                    </div>
+
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" id="submitGenerateCustomerQrCode" class="btn btn-primary"><i
+                        class="d-none fa fa-refresh fa-spin fa-fw"></i> Generate QR Code
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

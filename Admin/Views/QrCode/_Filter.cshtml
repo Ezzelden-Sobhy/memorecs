@@ -1,0 +1,44 @@
+﻿@model Application.ViewModels.QRCode.QRCodeFilter
+
+<form id="qrcode_filter_frm">
+    <div class="row mt-3">
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="InvoiceId"></label>
+                <input class="form-control" type="text" asp-for="InvoiceId" />
+                <span class="text-danger" asp-validation-for="InvoiceId"></span>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="InvoiceItemId"></label>
+                <input class="form-control" type="text" asp-for="InvoiceItemId" />
+                <span class="text-danger" asp-validation-for="InvoiceItemId"></span>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="InvoiceItemWithRecordId"></label>
+                <input class="form-control" type="text" asp-for="InvoiceItemWithRecordId" />
+                <span class="text-danger" asp-validation-for="InvoiceItemWithRecordId"></span>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group">
+                <label asp-for="RecordLink"></label>
+                <input class="form-control" type="text" asp-for="RecordLink" />
+                <span class="text-danger" asp-validation-for="RecordLink"></span>
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="d-flex  justify-content">
+        <button class="btn btn-primary btn-sm" type="button" id="qrcode_filter_btn">Search</button>
+    </div>
+
+</form>

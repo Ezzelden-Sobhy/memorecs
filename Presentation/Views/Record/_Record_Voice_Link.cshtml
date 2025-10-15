@@ -1,0 +1,13 @@
+﻿@using Application.ViewModels.Record
+
+<form class="container text-center  link__form" id="voice_link_form">
+    @Html.AntiForgeryToken()
+
+        <div class="row ">
+            <partial name="_Link" model="@(new RecordLinkVm())"/>
+        </div>
+   
+        
+</form>
+
+

@@ -1,0 +1,282 @@
+﻿@using System.Text
+@using Application.ViewModels.Record
+@using Domain.Models
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout_Profile";
+    var records = (IEnumerable<RecordVM>?)ViewData["Records"];
+    var deleted = TempData["QrCodeDeleted"] != null && TempData["QrCodeDeleted"]!.ToString() == "true";
+}
+
+<div class="profile__page pt-md-200 pt-150 pb-150">
+    <div class="container">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+            <div class="heading text-secondary">
+                <h1>My <span class="line text-primary">Dashboard</span></h1>
+            </div>
+            <partial name="_ProfileTabs"/>
+        </div>
+
+        @if (deleted)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>Success!</strong> QR Code has been deleted successfully.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="row mt-50">
+            <div class="col-md-4">
+                <div class="bg-white shadow rounded-30 p-30">
+                    <h5 class="card-title">Total QR Codes</h5>
+                    <p class="display-6 fw-bold text-primary mb-0 mt-20">120</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-white shadow rounded-30 p-30">
+                    <h5 class="card-title">Active QR Codes</h5>
+                    <p class="display-6 fw-bold text-success mb-0 mt-20">75</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-white shadow rounded-30 p-30">
+                    <h5 class="card-title">Unused QR Codes</h5>
+                    <p class="display-6 fw-bold text-warning mb-0 mt-20">45</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-50">
+            <div class="heading text-secondary">
+                <h2><span class="line text-primary">Qr</span> Codes</h2>
+            </div>
+            <div>
+                <button id="gridView" class="btn btn-outline-primary btn-sm me-2">
+                    <i class="fa-solid fa-grip"></i>
+                </button>
+                <button id="listView" class="btn btn-outline-secondary btn-sm">
+                    <i class="fa-solid fa-list-ul"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="qrContainer" class="row mt-50">
+            @if (records != null && records.Any())
+            {
+                foreach (var record in records)
+                {
+                    var base64Code = Convert.ToBase64String(Encoding.UTF8.GetBytes(record.RecordLink)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+
+                    <div class="col-md-4 mb-30 qr__item">
+                        <div class="border position-relative bg-white h-100 p-30 rounded-30 w-100">
+                            <div class="d-flex align-items-end justify-content-between">
+                                <div>
+                                    <h5 class="text-secondary font-semibold mb-10">
+                                        QR Code
+                                        <strong>#@record.Id</strong>
+                                    </h5>
+
+                                    @if (record.RecordSetting != null)
+                                    {
+                                        <p class="small text-secondary mb-10">Type:
+                                            <span class="text-primary">@record.RecordSetting.Policy.DisplayName()</span>
+                                        </p>
+
+                                        @if (record.RecordSetting.RecordTypes != null && record.RecordSetting.RecordTypes.Any())
+                                        {
+                                            <div class="small d-flex gap-5 flex-wrap badges mb-10">
+                                                <span class="text-secondary">Options: </span>
+                                                @foreach (var type in record.RecordSetting.RecordTypes)
+                                                {
+                                                    <span class="badge text-bg-primary">@type.DisplayName()</span>
+                                                }
+                                            </div>
+                                        }
+
+                                        @* <p class="small text-secondary">Product Type: <strong>Index QR</strong></p> *@
+                                        @if (record.OwnerByOnDate != null && record.OwnerByOnDate != default(DateTime))
+                                        {
+                                            <p class="small text-secondary mb-0">Created:
+                                                <strong>@record.OwnerByOnDate.Value.ToShortDateString()</strong></p>
+                                        }
+                                        
+                                        @if (record.ExpirationDate != null && record.ExpirationDate > DateTime.UtcNow)
+                                        {
+                                            <p class="small text-secondary mb-0">Edit expires on: 
+                                                <strong> @record.ExpirationDate.Value.ToString("dd MMM yyyy hh:mm tt")</strong></p>
+                                        }
+                                    }
+
+                                </div>
+
+
+                                <div class="actions-list d-none mt-20">
+                                    @if (record.RecordSetting is { EditCount: > 0 })
+                                    {
+                                        <a asp-controller="Record" asp-action="Index" asp-route-token="@base64Code"
+                                           target="_blank" class="btn btn-sm btn-outline-primary rounded-15 me-10">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                            Edit (@record.RecordSetting.EditCount / times left)
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-sm btn-dark disabled rounded-15 me-10">
+                                            Edit exceeded the limits
+                                        </button>
+                                    }
+                                    @* *@
+                                    @* <button class="btn btn-sm btn-outline-secondary rounded-15 me-10"> *@
+                                    @*     <i class="fa-solid fa-clock-rotate-left"></i> *@
+                                    @*     History *@
+                                    @* </button> *@
+
+
+                                    <a asp-controller="Profile" asp-action="DownloadQrCode"
+                                       asp-route-token="@base64Code" target="_blank"
+                                       class="btn btn-sm btn-outline-success rounded-15 me-10">
+                                        <i class="fa-solid fa-arrow-down"></i> Download
+                                    </a>
+
+                                    <button id="delete_qrcode_@record.Id" data-token="@base64Code"
+                                            class="btn btn-sm btn-outline-danger rounded-15">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="actions-grid position-absolute top-0 end-0 m-20">
+                                <div class="dropdown">
+                                    <a href="#" class="text-secondary actions__dropdown rounded" role="button"
+                                       data-bs-toggle="dropdown" aria-expanded="false">
+                                        <img src="~/images/dots.svg" width="20" height="20" alt="dots"/>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        @if (record.RecordSetting is { EditCount: > 0 })
+                                        {
+                                            <li>
+                                                <form id="form_edit_record_@record.Id">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="token" value="@base64Code"/>
+                                                    <button id="edit_record_@record.Id" type="button" class="dropdown-item">
+                                                        <i class="fa-solid fa-pen-to-square"></i>
+                                                        <i class="fa fa-refresh fa-fw fa-spin d-none"></i>
+                                                        <span>Edit (@record.RecordSetting.EditCount / times left)</span>
+                                                    </button>
+
+                                                </form>
+                                            </li>
+                                        }
+                                        else
+                                        {
+                                            <li class="">
+
+                                                <button type="button" disabled class="dropdown-item disabled">
+                                                    <span>Edit exceeded the limits</span>
+                                                </button>
+                                            </li>
+                                        }
+
+                                        @* <li> *@
+                                        @*     <a class="dropdown-item" href="#"> *@
+                                        @*         <i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></a> *@
+                                        @* </li> *@
+
+                                        <li>
+                                            <a asp-controller="Profile" asp-action="DownloadQrCode"
+                                               asp-route-token="@base64Code" target="_blank" class="dropdown-item">
+                                                <i class="fa-solid fa-arrow-down"></i>
+                                                <span>Download</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <button class="dropdown-item" id="delete_qrcode_m_@record.Id"
+                                                    data-token="@base64Code">
+                                                <i class="fa-solid fa-trash"></i>
+                                                <span>Delete</span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+            }
+
+        </div>
+
+
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><a class="page-link" href="#"><i class="fa-solid fa-angle-left"></i></a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#"><i class="fa-solid fa-angle-right"></i></a></li>
+            </ul>
+        </nav>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        $("[id^=edit_record_]").click(function (){
+            if (!confirm("Are you sure you want to edit this record? This action going to disabled qr code till you lock it again.")) {
+                return;
+            }
+            var $this = this;
+            $($this).find(".fa-pen-to-square").addClass("d-none");
+            $($this).find(".fa-refresh").removeClass("d-none");
+            $($this).attr("disabled", true);
+
+            $.ajax({
+                type: "POST",
+                url: '/en/Profile/RequestEditRecord',
+                data: $($this).parents("form").serialize(),
+                success: function (data) {
+                    if (data.status === "success") {
+                        location.href = "/en/Record/Index/" + data.token;
+                    } else {
+                        swal("Hurray", "failed to request edit record", "error");
+                    }
+
+                    $($this).find('.fa-refresh').addClass('d-none');
+                    $($this).removeAttr('disabled');
+                    $($this).find(".solid").removeClass("d-none");
+
+                },
+            });
+
+        });
+        
+        $("[id^='delete_qrcode_']").click(function () {
+            var token = $(this).data('token'); // Extract the record ID from the button ID
+
+            if (confirm("Are you sure you want to delete this QR Code? This action cannot be undone.")) {
+                window.location.href = "/en/Profile/DeleteQrCode/" + token;
+            }
+        })
+        $(function () {
+            $("#gridView").on("click", function () {
+                $("#qrContainer").removeClass("list-view").addClass("row");
+                $(".qr__item").addClass("col-md-4");
+
+                $(".actions-grid").removeClass("d-none");
+                $(".actions-list").addClass("d-none");
+            });
+
+            $("#listView").on("click", function () {
+                $("#qrContainer").removeClass("row").addClass("list-view");
+                $(".qr__item").removeClass("col-md-4");
+
+                $(".actions-grid").addClass("d-none");
+                $(".actions-list").removeClass("d-none");
+            });
+        });
+    </script>
+}

@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "لوحة التحكم";
+    Layout = "_Layout_Profile";
+}
+
+<div class="profile__page pt-md-200 pt-150 pb-150">
+    <div class="container">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+            <div class="heading text-secondary">
+                <h1>لوحة <span class="line text-primary">التحكم</span></h1>
+            </div>
+            <partial name="_ProfileTabs" />
+        </div>
+
+        <div class="row mt-50">
+            <div class="col-md-4">
+                <div class="bg-white shadow rounded-30 p-30">
+                    <h5 class="card-title">إجمالي رموز QR</h5>
+                    <p class="display-6 fw-bold text-primary mb-0 mt-20">120</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-white shadow rounded-30 p-30">
+                    <h5 class="card-title">الرموز النشطة</h5>
+                    <p class="display-6 fw-bold text-success mb-0 mt-20">75</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-white shadow rounded-30 p-30">
+                    <h5 class="card-title">الرموز غير المستخدمة</h5>
+                    <p class="display-6 fw-bold text-warning mb-0 mt-20">45</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-50">
+            <div class="heading text-secondary">
+                <h2><span class="line text-primary">رموز</span> QR</h2>
+            </div>
+            <div>
+                <button id="gridView" class="btn btn-outline-primary btn-sm me-2" title="عرض شبكي">
+                    <i class="fa-solid fa-grip"></i>
+                </button>
+                <button id="listView" class="btn btn-outline-secondary btn-sm" title="عرض قائمة">
+                    <i class="fa-solid fa-list-ul"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="qrContainer" class="row mt-50">
+            @for (int i = 0; i < 5; i++)
+            {
+                <div class="col-md-4 mb-30 qr__item">
+                    <div class="border position-relative bg-white h-100 p-30 rounded-30 w-100">
+                        <div class="d-flex align-items-end justify-content-between">
+                            <div>
+                                <h5 class="text-secondary font-semibold mb-10">رمز QR <strong>#@(i + 1)</strong></h5>
+                                <p class="small text-secondary mb-10">النوع: <span class="text-primary">مفرد</span></p>
+                                <div class="small d-flex gap-5 flex-wrap badges mb-10">
+                                    <span class="text-secondary">الخيارات: </span>
+                                    <span class="badge text-bg-primary">صوت</span>
+                                    <span class="badge text-bg-primary">فيديو</span>
+                                    <span class="badge text-bg-primary">صور</span>
+                                </div>
+                                <p class="small text-secondary">نوع المنتج: <strong>فهرس QR</strong></p>
+                                <p class="small text-secondary mb-0">تم الإنشاء: <strong>2025-09-20</strong></p>
+                            </div>
+
+                            <div class="actions-list d-none mt-20">
+                                <button class="btn btn-sm btn-outline-primary rounded-15 me-10"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                                <button class="btn btn-sm btn-outline-secondary rounded-15 me-10"><i class="fa-solid fa-clock-rotate-left"></i> السجل</button>
+                                <button class="btn btn-sm btn-outline-success rounded-15 me-10"><i class="fa-solid fa-arrow-down"></i> تحميل</button>
+                                <button class="btn btn-sm btn-outline-danger rounded-15"><i class="fa-solid fa-trash"></i> حذف</button>
+                            </div>
+                        </div>
+
+                        <div class="actions-grid position-absolute top-0 start-0 m-20">
+                            <div class="dropdown">
+                                <a href="#" class="text-secondary actions__dropdown rounded" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="~/images/dots.svg" width="20" height="20" alt="القائمة" />
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-pen-to-square"></i> <span>تعديل</span></a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-clock-rotate-left"></i> <span>السجل</span></a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-arrow-down"></i> <span>تحميل</span></a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-trash"></i> <span>حذف</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><a class="page-link" href="#"><i class="fa-solid fa-angle-right"></i></a></li>
+                <li class="page-item active"><a class="page-link" href="#">١</a></li>
+                <li class="page-item"><a class="page-link" href="#">٢</a></li>
+                <li class="page-item"><a class="page-link" href="#">٣</a></li>
+                <li class="page-item"><a class="page-link" href="#"><i class="fa-solid fa-angle-left"></i></a></li>
+            </ul>
+        </nav>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $("#gridView").on("click", function () {
+                $("#qrContainer").removeClass("list-view").addClass("row");
+                $(".qr__item").addClass("col-md-4");
+
+                $(".actions-grid").removeClass("d-none");
+                $(".actions-list").addClass("d-none");
+            });
+
+            $("#listView").on("click", function () {
+                $("#qrContainer").removeClass("row").addClass("list-view");
+                $(".qr__item").removeClass("col-md-4");
+
+                $(".actions-grid").addClass("d-none");
+                $(".actions-list").removeClass("d-none");
+            });
+        });
+    </script>
+}

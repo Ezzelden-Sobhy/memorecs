@@ -1,0 +1,187 @@
+﻿@model InvoiceVM
+
+@{
+    ViewData["Title"] = _localizer["Edit"];
+    ViewData["Main"] = _localizer["Invoices"];
+}
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+        <div class="card-body">
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+                <div class="form-group row">
+                    <label asp-for="PartnerId" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="PartnerId" asp-items="@ViewBag.Partners" class="form-control select2">
+                            <option value=""> Select a partner</option>
+                        </select>
+                        <small><span asp-validation-for="PartnerId" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="WarehouseId" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="WarehouseId" asp-items="@ViewBag.Warehouses" class="form-control select2">
+                            <option value=""> Select a Warehouse</option>
+                        </select>
+                        <small><span asp-validation-for="WarehouseId" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="DeliveryDate" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        @Html.EditorFor(e => e.DeliveryDate)
+                        <small><span asp-validation-for="DeliveryDate" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="Note" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        @Html.EditorFor(e => e.Note)
+                        <small><span asp-validation-for="Note" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="InvoicePayType" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="InvoicePayType" id="invoicePayType" asp-items="@Html.GetEnumSelectList<InvoicePayType>()" class="form-control select2">
+                            <option value=""> Select Invoice Pay Type</option>
+                        </select>
+                        <small><span asp-validation-for="InvoicePayType" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <label asp-for="InvoiceStatus" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="InvoiceStatus" id="invoiceStatus" asp-items="@Html.GetEnumSelectList<InvoiceStatus>().Where(e=>e.Value != ((int)InvoiceStatus.Completed).ToString())" class="form-control select2">
+                            <option value=""> Select Invoice Status</option>
+                        </select>
+                        <small><span asp-validation-for="InvoiceStatus" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+
+                <div class="form-group row d-none" id="reference_invoice">
+                    <label asp-for="ReferenceInvoiceId" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <div id="referenceInvoice_div">
+                            <partial name="_ReferenceInvoices" />
+                        </div>
+                        <small><span asp-validation-for="ReferenceInvoiceId" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+                <div class="form-group row  d-none" id="reason_forReturn">
+                    <label asp-for="ReasonForReturn" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        @Html.EditorFor(e => e.ReasonForReturn)
+                        <small><span asp-validation-for="ReasonForReturn" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+                
+                
+                <div class="form-group row">
+                    <label asp-for="Master" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <label class="custom-control custom-checkbox mb-2 mr-sm-2 mb-sm-0">
+                            <input type="checkbox" asp-for="Master" class="custom-control-input">
+                            <span class="custom-control-label"></span>
+                            <label class="custom-control-description" asp-for="Master"></label>
+                        </label>
+                    </div>
+                </div>
+
+                
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.InvoiceNumber)
+
+                <input type="hidden" asp-for="CreatedById" value="@Model.CreatedById" />
+                <input type="hidden" asp-for="CreatedOnUtc" value="@Model.CreatedOnUtc" />
+                <input type="hidden" asp-for="UpdatedOnUtc" value="@Extantion.AddUtcTime()" />
+
+                <div class="d-flex justify-content-end">
+                    <input type="submit" class="btn btn-primary mr-3" name="draft" title="draft" value="@_localizer["Save as Draft"]" />
+                    <input type="submit" class="btn btn-primary" name="saveAndContinue" title="continue" value="@_localizer["Save & Continue"]" />
+                    <a asp-action="Index" class="btn btn-secondary d-inline-block ml-3">@_localizer["Cancel"]</a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            getReferenceInvoices();
+            $("#WarehouseId").change(changeInvoiceStatus);
+
+            $("#invoicePayType").change(changeInvoiceStatus);
+            $("#invoicePayType").change(changeInvoiceStatus);
+
+            $('#invoiceStatus').change(function () {
+                getReferenceInvoices()
+            });
+
+        });
+        function getReferenceInvoices() {
+            if ($('#invoiceStatus').val() != 0) {
+                showReferenceInvoiceAndReason();
+                loadReferenceInvoices($('#invoiceStatus').val(), $("#WarehouseId").val(), $("#PartnerId").val(), $('#invoicePayType').val())
+            } else {
+                $('#ReferenceInvoiceId').val('');
+                $('#ReasonForReturn').val('');
+                hideReferenceInvoiceAndReason();
+            }
+        }
+
+        function loadReferenceInvoices(invoiceStatus, WarehouseId, partnerId, invoicePayType) {
+            if (invoiceStatus || invoiceStatus != '@((int)InvoiceStatus.RequestToSell)') {
+                $.get('/@Html.Controller()/GetReferenceInvoices', { WarehouseId, partnerId, invoicePayType }, function (data) {
+                    $('#referenceInvoice_div').html(data);
+                });
+            }
+        }
+
+        function changeInvoiceStatus() {
+            if ($('#invoiceStatus').val() && $("#WarehouseId").val() && $("#PartnerId").val() && $('#invoicePayType').val()) {
+                $('#invoiceStatus').change();
+            } else {
+                $('#ReferenceInvoiceId').val('');
+                $('#ReasonForReturn').val('');
+                hideReferenceInvoiceAndReason();
+
+            }
+        }
+
+ 
+        
+        function showReferenceInvoiceAndReason() {
+                    $('#reference_invoice').removeClass('d-none');
+                    $('#reason_forReturn').removeClass('d-none');
+                    $('#Master').parents(".form-group").addClass('d-none');
+                }
+                function hideReferenceInvoiceAndReason() {
+                    $('#reference_invoice').addClass('d-none');
+                    $('#reason_forReturn').addClass('d-none');
+                    $('#Master').parents(".form-group").removeClass('d-none');
+        
+                }
+    </script>
+}

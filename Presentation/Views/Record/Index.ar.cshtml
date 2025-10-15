@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "ميموركس";
+    ViewData["HomeBanner"] = "false";
+    ViewData["MenuFooter"] = "true";
+}
+
+<div class="record__page py-lg-150 py-md-100 py-80">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-3 col-md-6 col-12">
+                <a asp-controller="Record" asp-action="Voice" asp-route-language="ar" class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15">
+                    <img src="~/images/record.svg" width="50" height="50" alt="" />
+                    <span>تسجيل صوتي</span>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12 mt-md-0 mt-30">
+                <a asp-controller="Record" asp-action="Images" asp-route-language="ar" class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15">
+                    <img src="~/images/images.svg" width="50" height="50" alt="" />
+                    <span>الصور</span>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12 mt-lg-0 mt-30">
+                <a asp-controller="Record" asp-action="Video" asp-route-language="ar" class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15">
+                    <img src="~/images/video.svg" width="50" height="50" alt="" />
+                    <span>الفيديو</span>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12 mt-lg-0 mt-30">
+                <a asp-controller="Record" asp-action="Voice" asp-route-language="ar" class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-3 py-50 gap-15">
+                    <img src="~/images/link.svg" width="50" height="50" alt="" />
+                    <span>رابط <small>(فيديو - موسيقي)</small></span>
+                </a>
+            </div>
+            @* <div class="col-lg-4 col-md-5 col-6 mt-30"> *@
+            @*     <a asp-controller="Record" asp-action="Voice" asp-route-language="ar" class="record__item shadow d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-30 px-30 py-50 gap-15"> *@
+            @*         <img src="~/images/note.svg" width="50" height="50" alt="" /> *@
+            @*         <span>الملاحظة</span> *@
+            @*     </a> *@
+            @* </div> *@
+        </div>
+    </div>
+</div>

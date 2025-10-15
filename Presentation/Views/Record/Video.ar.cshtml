@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Video";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+}
+
+<div class="record__page min-vh-100 d-flex flex-column gap-50 pt-lg-150 pt-md-100 pt-50 text-center">
+    <a class="d-inline-block mx-auto wow animate__animated animate__slideInUp" asp-controller="Home" asp-action="Index" asp-route-language="en">
+        <img src="/images/logo.svg" alt="@Config.ProjectName" width="186">
+    </a>
+    <partial name="_RecordTabs" />
+    <div class="container">
+        <div class="heading text-secondary animate__animated animate__slideInUp" data-wow-delay=".2s">
+            <h1>إضافة فيديو </h1>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                @* Here Upload Video *@
+                <div class="uploader__container mt-50 wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+                    <div class="form-control dropzone file clearfix">
+                        <input type="hidden" />
+                        <a class="fileinput-button dz-clickable"
+                           href="javascript:void(0);">
+                            <img src="~/images/video-upload.svg" alt="upload video" />
+                            <span>اسحب وأفلِت الفيديو هنا أو <u>اختر الفيديو</u></span>
+                        </a>
+                    </div>
+                </div>
+                @* Here Preview Video *@
+                @* <div class=" wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+
+                    <div class="uploader__container uploader__container--video mt-50">
+                        <div class="form-control dropzone file clearfix">
+                            <div class="ratio ratio-16x9">
+                                <video controls>
+                                    <source src="mov_bbb.mp4" type="video/mp4">
+                                    <source src="mov_bbb.ogg" type="video/ogg">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn btn-outline-danger mt-30">
+                        Cancel Video
+                    </div>
+                </div> *@
+                <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 record__footer">
+                    <div class="waves__sm text-center">
+                        <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves" />
+                    </div>
+                    <div class="d-flex gap-10 justify-content-center mt-50 wow animate__animated animate__slideInUp" data-wow-delay=".3s">
+                        <div class="btn btn-primary d-flex align-items-center gap-10">
+                            <span>رفع الفيديو</span>
+                            <span class="icon">
+                                <img src="/images/arrow-right.svg" alt="arrow" width="10">
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

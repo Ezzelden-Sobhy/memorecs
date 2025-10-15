@@ -1,0 +1,126 @@
+﻿@model IEnumerable<Application.ViewModels.Material.MaterialItemSubject.MaterialItemSubjectVM>
+
+@{
+    ViewData["Title"] = _localizer["Material Subjects"];
+    var materialItemId = Html.GetId("materialItemId");
+
+}
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+        <div class="card-body">
+            
+            <a asp-action="Index" asp-controller="MaterialItems"  class="btn btn-dark my_btn btn-create btn-sm mr-1">
+                <i class="fa fa-back" aria-hidden="true"></i>
+                <span>
+                    @_localizer["Back"]
+                </span>
+            </a>
+            
+            <a asp-action="Create" asp-route-materialItemId="@materialItemId" class="btn btn-primary my_btn btn-create btn-sm">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                <span>
+                    @_localizer["Create New"]
+                </span>
+            </a>
+
+
+            <table class="table table-striped table-bordered datatable" style="width:100%">
+                <thead>
+                <tr>
+                    <th></th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.LanguageId)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.VideoSRC)
+                    </th>
+
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.AudioSRC)
+                    </th>
+
+
+                    <th class="d-none">
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.DisplayOrder)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Hidden)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.CreatedByName)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.UpdatedByName)
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="dropdown data-table-dropdown">
+                                <button type="button" class="btn btn-sm btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown"
+                                        aria-haspopup="true" aria-expanded="false">
+                                    Action
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" asp-action="Edit" asp-route-materialItemId="@materialItemId" asp-route-id="@item.Id"> Edit </a>
+                                    <a class="dropdown-item" onclick='DeleteRow("/@Html.Controller()/JsonDelete/@materialItemId/@item.Id")'>Delete </a>
+
+                                </div>
+                            </div>
+                        </td>
+
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LanguageName)
+                        </td>
+                        <td>
+
+                            @Html.DisplayFor(modelItem => item.VideoSRC)
+                        </td>
+
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.AudioSRC)
+                        </td>
+
+
+                        <td class="d-none">
+                            @Html.DisplayFor(modelItem => item.Id)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DisplayOrder)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Hidden)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CreatedByName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UpdatedByName)
+                        </td>
+
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

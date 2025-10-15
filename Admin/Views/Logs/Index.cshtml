@@ -1,0 +1,181 @@
+﻿@model LogViewModel
+
+@{
+    ViewData["Title"] = _localizer["Logs"];
+}
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+        <div class="card-body">
+            <div class="table-fix scroll-x">
+                @Html.AntiForgeryToken()
+                <jquery-datatables id="log"
+                                   class=" table table-striped table-bordered"
+                                   model="@Model"
+                                   thead-class="text-center"
+                                   enable-searching="true"
+                                   search-row-th-class="p-0"
+                                   search-input-class="form-control form-control-sm"
+                                   search-input-style=""
+                                   search-input-placeholder-prefix="Search">
+                </jquery-datatables>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+
+        $(() => {
+            var template = "<'d-flex justify-content-between align-items-center my-dt-header 'Bf<'btn-clean'>>" +
+                "<'overflow-x slim-scroll-w'tr>" +
+                "<'d-flex justify-content-between align-items-center my-dt-footer'lpi>";
+
+            if ($('#log').length !== 0) {
+
+                function loadFinish(data) {
+                    $(".reload_table i").removeClass("fa-spin")
+                }
+                $.fn.dataTable.ext.buttons.reload = {
+                    text: 'Reload',
+                    action: function (e, dt, node, config) {
+                        $(".reload_table i").addClass("fa-spin")
+                        dt.ajax.reload(loadFinish);
+
+                    }
+                };
+                var table = $('#log').DataTable({
+                    language: {
+                        processing: "Loading Data...",
+                        zeroRecords: "No matching records found"
+                    },
+                    processing: true,
+                    serverSide: true,
+                    orderCellsTop: true,
+                    autoWidth: true,
+                    deferRender: true,
+                    lengthMenu: [50, 100, 1000],
+                    order: [[0, "desc"]],
+                    dom: template,
+                    buttons: [
+                        { extend: 'reload', className: 'btn my_btn btn-sm reload_table mx-2', exportOptions: { columns: [$('thead th:not(.noexport):not(:empty)')] }, text: '<i class="fa fa-refresh"></i>' },
+
+                        {
+                            extend: 'excelHtml5', footer: true, filename: 'users', className: 'btn my_btn btn-sm', exportOptions: { columns: [$('thead th:not(.noexport):not(:empty)')] }, text: '@_localizer["excel"]',
+                            action: function (e, dt, node, config) {
+                                window.location.href = "/@Html.Controller()/LogsExcel";
+                            },
+                            init: function (api, node, config) {
+                                $(node).removeClass('dt-button');
+                            }
+
+                        },
+                        {
+                            extend: 'print', footer: true, className: 'btn my_btn btn-sm',
+                            exportOptions: {
+                                columns: [$('thead th:not(.noexport):not(:empty)')],
+                                modifier: {
+                                    page: 'current'
+                                },
+                            },
+                            text: '@_localizer["print"]',
+                            action: function (e, dt, node, config) {
+                                $.ajax({
+                                    type: "POST",
+                                    url: "/@Html.Controller()/LogsPrintTable",
+
+                                    success: function (data) {
+                                        newPrintBody(data)
+                                    }
+                                });
+                            },
+                            init: function (api, node, config) {
+                                $(node).removeClass('dt-button');
+                            }
+                        }
+
+                    ],
+                    ajax: {
+                        type: "POST",
+                        url: '/@Html.Controller()/LoadTable',
+                        contentType: "application/json; charset=utf-8",
+                        async: true,
+                        headers: {
+                            "XSRF-TOKEN": document.querySelector('[name="__RequestVerificationToken"]').value
+                        },
+                        data: function (data) {
+                            let additionalValues = [];
+                            data.AdditionalValues = additionalValues;
+
+                            return JSON.stringify(data);
+                        }
+                    },
+                    columns: [
+                        {
+                            data: "Id",
+                            name: "eq",
+                        },
+                        {
+                            data: "Table",
+                            title: "@_localizer["Table"]",
+                            name: "co"
+                        },
+                        {
+                            data: "Details",
+                            title: "@_localizer["Details"]",
+                            name: "co"
+                        },
+                        {
+                            data: "IpAddress",
+                            title: "@_localizer["IpAddress"]",
+                            name: "co"
+                        },
+                        {
+                            data: "CreatedOnUtc",
+                            title: "@_localizer["CreatedOnUtc"]",
+                            render: function (data, type, row) {
+                                if (data)
+                                    return window.moment(data).format("DD/MM/YYYY hh:mm a");
+                                else
+                                    return null;
+                            },
+                            name: "gt",
+                        },
+                        {
+                            data: "Email",
+                            title: "@_localizer["Email"]",
+                            name: "co"
+                        },
+                        {
+                            data: "FullName",
+                            title: "@_localizer["FullName"]",
+                            name: "co"
+                        }
+                    ]
+                });
+
+                table.columns().every(function (index) {
+                    $('#log thead tr:last th:eq(' + index + ') input')
+                        .on('keyup',
+                            function (e) {
+                                if (e.keyCode === 13) {
+                                    table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                                }
+                            });
+                    $('#log thead tr:last th:eq(' + index + ') input')
+                        .on('blur',
+                            function () {
+                                table.column($(this).parent().index() + ':visible').search(this.value).draw();
+                            });
+                    if ($(".btn.my_btn.btn-clean").length > 0) {
+                        $("div.btn-clean").html($(".btn.my_btn.btn-clean"));
+                    }
+                });
+            }
+        });
+    </script>
+}

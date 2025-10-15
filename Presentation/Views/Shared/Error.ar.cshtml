@@ -1,0 +1,18 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "حدث خطأ";
+    ViewData["HomeBanner"] = "true";
+    ViewData["MenuFooter"] = "false";
+}
+
+
+
+<div class=" min-vh-100 d-flex flex-column justify-content-between gap-30 pt-50">
+    <div class="container text-center">
+        <div class="mt-100  ">
+            <h1 class="text-danger">خطأ.</h1>
+            <h2 class="text-danger">@TempData["Message"]</h2>
+              
+        </div>
+    </div>
+</div>

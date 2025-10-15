@@ -1,0 +1,12 @@
+﻿@model Application.ViewModels.Record.RecordLinkVm
+<div class="col-lg-8 col-md-9 col-sm-11 mx-auto">
+    <div class="bg-white rounded-30 shadow p-30 wow animate__animated animate__slideInUp">
+        <div class="form-group position-relative d-flex text-start flex-column gap-10">
+            <label asp-for="LinkURL">Link URL</label>
+            <textarea type="text" asp-for="LinkURL" placeholder="Only Facebook, X.com, YouTube, Instagram, Spotify, Anghami, and SoundCloud URLs are allowed" class="form-control border" rows="3"></textarea>
+            <small class="text-end"><span asp-validation-for="LinkURL"></span></small>
+        </div>
+
+    </div>
+ 
+</div>

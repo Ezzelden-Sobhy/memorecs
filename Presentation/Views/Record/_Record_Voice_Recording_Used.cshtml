@@ -1,0 +1,102 @@
+﻿@using Application.ViewModels.Record
+@using Domain.Models
+@{
+    var record = (RecordVM?)ViewData["Record"];
+}
+
+@if (record is { RecordSRC: not null })
+{
+    <input type="hidden" value="@Config.AssetsDomain/@record.RecordSRC" id="link_record" />
+    <div class="voice__page min-vh-100 d-flex flex-column justify-content-between gap-30 pt-50">
+        <div class="container text-center">
+            <a asp-action="Index" asp-controller="Home" asp-route-language="en"
+               class="d-inline-block wow animate__animated animate__slideInUp">
+                <img src="@Config.LogoPath" alt="@Config.ProjectName" width="186" />
+            </a>
+            <div class="mt-30">
+                <div class="heading text-secondary wow animate__animated animate__slideInUp"
+                     data-wow-delay=".2s">
+                    <h1>Listen To The Voice Record</h1>
+                </div>
+                <div class="mt-30 wow animate__animated animate__slideInUp" data-wow-delay=".4s">
+                    <img src="~/images/voice-gift.svg" alt="record" width="113" />
+                </div>
+            </div>
+            <div id="mic"></div>
+        </div>
+        <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 record__footer">
+            <div class="waves__sm text-center">
+                <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves" />
+            </div>
+            <div class="wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+                <div class="d-flex align-items-center gap-40 btn__listen">
+                    <button id="listen"
+                            class="btn btn-white border-primary mx-auto d-flex align-items-center gap-10">
+                        <span>Listen</span>
+                        <span class="icon">
+                            <img src="~/images/play.svg" alt="scan" width="11" />
+                        </span>
+                    </button>
+                    <button id="pause"
+                            class="btn btn-white border-primary mx-auto d-none align-items-center gap-10">
+                        <span>Pause</span>
+                        <span class="icon">
+                            <img src="~/images/pause.svg" alt="scan" width="14" class="filter" />
+                        </span>
+                    </button>
+                    @if (record.Master)
+                    {
+                        <button id="master_reset_btn" class="btn__reset border-0 p-0">
+                            <span class="fa fa-refresh fa-spin d-none"></span>
+                            <img src="~/images/trash.svg" alt="reset" width="20" />
+                        </button>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+}
+else
+{
+    <div class="voice__page min-vh-100 d-flex flex-column justify-content-between gap-30 pt-50">
+        <div class="container text-center">
+            <a asp-action="Index" asp-controller="Home" asp-route-language="en"
+               class="d-inline-block wow animate__animated animate__slideInUp">
+                <img src="@Config.LogoPath" alt="@Config.ProjectName" width="186" />
+            </a>
+            <div class="mt-30">
+                <div class="heading text-secondary wow animate__animated animate__slideInUp"
+                     data-wow-delay=".2s">
+                    <h1>Listen To The Voice Record</h1>
+                </div>
+                <div class="mt-30 wow animate__animated animate__slideInUp" data-wow-delay=".4s">
+                    <img src="~/images/voice-gift.svg" alt="record" width="113" />
+                </div>
+            </div>
+            <a id="mic" asp-action="VisitLink" asp-route-token="@Html.GetId("token")">
+                <label class="alert alert-info mt-50 text-wrap text-break">
+                    @record?.RecordURLLink
+                </label>
+            </a>
+        </div>
+        <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 voice__footer">
+            <div class="waves__sm text-center">
+                <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves" />
+            </div>
+            <div class="wow animate__animated animate__slideInUp" data-wow-delay=".2s">
+
+                <a asp-action="VisitLink" asp-route-token="@Html.GetId("token")" class="btn btn-primary d-flex align-items-center gap-10">
+                    <span>Visit Link</span>
+                    <span class="icon">
+                        <img src="~/images/arrow-right.svg" alt="arrow" width="10" />
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+}

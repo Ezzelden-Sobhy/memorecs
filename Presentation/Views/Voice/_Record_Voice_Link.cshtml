@@ -1,0 +1,61 @@
+﻿@using Application.ViewModels.Record
+
+<form class="container text-center  link__form" id="voice_link_form">
+    @Html.AntiForgeryToken()
+
+    <div class="mt-30">
+        <div class="heading text-secondary animate__animated animate__slideInUp" data-wow-delay=".2s">
+            <h1>Add Link</h1>
+        </div>
+        <div class="mt-30 wow animate__animated animate__slideInUp" data-wow-delay=".4s">
+            <img src="~/images/link.svg" alt="link" width="113"/>
+        </div>
+        <div class="row mt-30">
+            <partial name="_Link" model="@(new RecordLinkVm())"/>
+        </div>
+    </div>
+    <div class="bg-third d-flex flex-column justify-content-center align-items-center py-50 voice__footer">
+        <div class="waves__sm text-center">
+            <img src="~/images/waves-sm.png?w=198&mode=pad" alt="waves"/>
+        </div>
+        <div class="d-flex flex-md-row flex-column justify-content-center gap-30 mt-md-30 mt-0">
+            <button type="button" onclick="showModel()" class="btn btn-primary d-flex align-items-center gap-10">
+                <span>Confirm</span>
+
+                <span class="icon">
+                    <img src="~/images/arrow-right.svg" alt="arrow" width="10"/>
+                </span>
+            </button>
+            <button class="btn btn-outline-primary w-100 px-60 btn__cancel--tabs">
+                Cancel
+            </button>
+        </div>
+    </div>
+</form>
+
+<div class="container text-center link__saved" id="linkSaved">
+    <div class="link__saved--container">
+        <div class="row">
+            <div class="col-lg-7 col-md-8 col-sm-11 mx-auto">
+                <div class="mt-30 p-30 rounded-30 bg-white shadow-lg">
+                    <div class="wow animate__animated animate__slideInUp bg-white star__success" data-wow-delay=".2s">
+                        <img src="~/images/star.svg" alt="link" width="70" />
+                    </div>
+                    <div class="heading text-primary animate__animated animate__slideInUp mt-30 "
+                         data-wow-delay=".4s">
+                        <h3 class="fw-semibold">Link Saved Successfully</h3>
+
+                    </div>
+                </div>
+                <a href="#" target="_blank" class="btn btn-primary d-flex align-items-center justify-content-between mx-auto gap-10 mt-30">
+                    <span>Preview</span>
+
+                    <span class="icon">
+                         <img src="~/images/arrow-right.svg" alt="arrow" width="10"/>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+

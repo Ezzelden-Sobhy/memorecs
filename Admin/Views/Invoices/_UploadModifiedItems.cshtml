@@ -1,0 +1,28 @@
+﻿@model UploadModifiedRecords
+
+<div class="card-body">
+    <form id="upload_modified_items_frm">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group row">
+            <label asp-for="ItemsExcelModifications" class="col-xl-2 col-lg-3 col-form-label"></label>
+            <div class="col-xl-10 col-lg-9">
+                @Html.EditorFor(e => e.ItemsExcelModifications)
+                <small><span asp-validation-for="ItemsExcelModifications" class="form-text text-danger"></span></small>
+            </div>
+        </div>
+         
+          
+
+
+        <input type="hidden" asp-for="Id" value="@Model.Id" />
+        <input type="hidden" asp-for="ReferenceInvoiceId" value="@Model.ReferenceInvoiceId" />
+        <input type="hidden" asp-for="InvoiceStatus" value="@Model.InvoiceStatus" />
+        <div class="d-flex justify-content-end">
+            <a  class="btn btn-dark mr-3" asp-action="GenerateItemsExcelModifications" asp-route-id="@Model.Id"asp-route-status="@Model.InvoiceStatus">Download Invoice Excel</a>
+            <input type="submit" id="upload_modified_items_btn" class="btn btn-primary" value="@_localizer["Upload"]" />
+        </div>
+         
+    </form>
+</div>

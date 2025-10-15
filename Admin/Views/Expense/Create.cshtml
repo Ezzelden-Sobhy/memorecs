@@ -1,0 +1,77 @@
+﻿@using Domain.Models.Expenses;
+@model ExpenseVM
+
+@{
+    ViewData["Title"] = _localizer["Create"];
+    ViewData["Main"] = _localizer["Expenses"];
+}
+
+
+<div class="content-wrapper">
+    <div class="page-title">
+        <span class="title-data" data-main='@(ViewData["Main"])'>@ViewData["Title"]</span>
+    </div>
+    <div class="card main-card w-100">
+        <div class="card-body">
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group row">
+                    <label asp-for="Amount" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <input asp-for="Amount" class="form-control" />
+                        <small><span asp-validation-for="Amount" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label asp-for="Reason" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <textarea asp-for="Reason" class="form-control"></textarea>
+                        <small><span asp-validation-for="Reason" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label asp-for="Transactiontype" class="col-xl-2 col-lg-3 col-form-label"></label>
+                    <div class="col-xl-10 col-lg-9">
+                        <select asp-for="Transactiontype" id="Transactiontype" asp-items="@Html.GetEnumSelectList<TransactionType>()" class="form-control select2">
+                            <option value=""> Select Transaction Type</option>
+                        </select>
+                        <small><span asp-validation-for="Transactiontype" class="form-text text-danger"></span></small>
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+
+
+                    @if (User.IsInRole(nameof(Roles.Admin)))
+                    {
+                        <label asp-for="SaLesId" class="col-xl-2 col-lg-3 col-form-label"></label>
+                        <div class="col-xl-10 col-lg-9">
+                            <select asp-for="SaLesId" class="form-control select2" asp-items="@ViewBag.SalesSelectList">
+                                <option value="">Select a sales user</option>
+                            </select>
+                            <small><span asp-validation-for="SaLesId" class="form-text text-danger"></span></small>
+                        </div>
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="SaLesId" value="@ViewBag.CurrentSalesId" />
+                    }
+                </div>
+
+
+                @Html.HiddenFor(e => e.CreatedById)
+
+                <input type="hidden" asp-for="CreatedOnUtc" value="@Extantion.AddUtcTime()" />
+                <input type="hidden" asp-for="UpdatedOnUtc" value="@Extantion.AddUtcTime()" />
+
+                <div class="d-flex justify-content-end">
+                    <input type="submit" class="btn btn-primary" value="@_localizer["Save"]" />
+                    <a asp-action="Index" class="btn btn-secondary d-inline-block ml-3">@_localizer["Cancel"]</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

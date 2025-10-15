@@ -1,0 +1,18 @@
+﻿@model IEnumerable<SelectListItem>
+
+
+@if (Model != null && Model.Any())
+{
+    string currentGroup = string.Empty;
+    foreach (var item in Model.GroupBy(c => c.Group.Name))
+    {
+        <optgroup label="@item.Key">
+            @foreach (var list in item)
+            {
+
+                <option value="@list.Value"> @list.Text</option>
+            }
+        </optgroup>
+
+    }
+}

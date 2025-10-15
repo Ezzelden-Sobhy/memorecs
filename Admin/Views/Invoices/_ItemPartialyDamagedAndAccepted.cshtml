@@ -1,0 +1,53 @@
+﻿@model PrepareInvoiceItemAcceptAndDamageVM?
+
+<form id="return_invoice_item_accepted_damaged" asp-action="UpdateInvoiceItem">
+    <div class="modal-header">
+        <h5 class="modal-title" id="productItemLabel">
+            @Model.ProductName
+        </h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+        @Html.HiddenFor(e => e.Id)
+        @Html.HiddenFor(e => e.InvoiceId)
+        @Html.HiddenFor(e => e.WarehouseItemId)
+        @if (Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyAccepted || Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamagedAndAccepted)
+        {
+            <div class="form-group row">
+                <label asp-for="Accepted" class="col-lg-12 col-form-label"></label>
+                <div class=" col-lg-12">
+                    <input asp-for="Accepted" min="0" class="form-control"/>
+                    <small><span asp-validation-for="Accepted" class="form-text text-danger"></span></small>
+                </div>
+            </div>
+        }
+    
+        @if (Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamaged || Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamagedAndAccepted)
+        {
+            <div class="form-group row">
+                <label asp-for="Damaged" class="col-lg-12 col-form-label"></label>
+                <div class=" col-lg-12">
+                    <input asp-for="Damaged" min="0" class="form-control"/>
+                    <small><span asp-validation-for="Damaged" class="form-text text-danger"></span></small>
+                </div>
+            </div>
+        }   
+            
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close </button>
+        @if (Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyAccepted || Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamaged || Model.InvoiceStatus == InvoiceStatus.ReturnPartiallyDamagedAndAccepted)
+        {
+            <button type="button" id="save_item" class="btn btn-primary">
+                <i class="fa fa-refresh fa-spin d-none"></i>
+                Submit
+            </button>
+        }
+      
+    </div>
+</form>

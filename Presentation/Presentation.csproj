@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net7.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Content Include=".well-known\demoatharwat.txt" />
+      <Content Remove="wwwroot\is_cache\122c\3f181e0fbf3c94624678368cf9710528715972cd1a00df3e4d3ccb1e2938522c.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Application\Application.csproj" />
+      <ProjectReference Include="..\Data\Data.csproj" />
+      <ProjectReference Include="..\Domain\Domain.csproj" />
+      <ProjectReference Include="..\IoC\IoC.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="7.0.16" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\is_cache\05a3\" />
+      <Folder Include="wwwroot\is_cache\094f\" />
+      <Folder Include="wwwroot\is_cache\1185\" />
+      <Folder Include="wwwroot\is_cache\122c\" />
+    </ItemGroup>
+
+</Project>

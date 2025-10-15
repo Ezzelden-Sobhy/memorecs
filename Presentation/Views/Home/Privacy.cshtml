@@ -1,0 +1,28 @@
+﻿@using Application.ViewModels.Block
+
+@{
+    ViewData["Title"] = "Privacy Policy";
+    ViewData["HomeBanner"] = "false";
+
+    var block = (BlockLightVM?)ViewData["Block"];
+
+}
+
+<div class="partenrs__page py-100 wow animate__animated animate__slideInUp">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-xl-10 col-lg-11 mx-auto">
+                <div class="row">
+                    @if (block is { Content: not null })
+                    {
+                        <div>
+                            @Html.Raw(block.Content)
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

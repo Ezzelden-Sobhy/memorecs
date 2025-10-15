@@ -1,0 +1,36 @@
+﻿@using Application.ViewModels.Record
+@using Domain.Models
+@{
+    var record = (RecordVM?)ViewData["Record"];
+}
+
+<div class="container text-center" style="height: 50vh">
+    <div class="mt-30">
+        <div class="heading text-secondary animate__animated animate__slideInUp"
+             data-wow-delay=".2s">
+            <h1>Voice Recording</h1>
+        </div>
+        <div class="mt-30 wow animate__animated animate__slideInUp" data-wow-delay=".4s">
+            <img src="~/images/record.svg" alt="record" width="113"/>
+        </div>
+        <div class="d-flex gap-20 mt-30 justify-content-center listen__save">
+            <button id="play" class="btn btn-outline-primary" style="display: none">
+                Listen
+            </button>
+            <button id="save" class="btn btn-primary align-items-center gap-5"
+                    style="display: none">
+                <span class="fa fa-refresh fa-spin d-none"></span> Save
+            </button>
+        </div>
+        <div
+            class="d-flex align-items-center justify-content-center gap-5 wow animate__animated animate__slideInUp"
+            data-wow-delay=".6s">
+            <div id="progress" class="my-20 fw-bold">00:00</div>
+            <div> -</div>
+            <div>@Extantion.FormatDuration(record?.RecordDuration ?? 1)</div>
+        </div>
+    </div>
+    <div id="mic" style="display: none"></div>
+</div>
+
+
